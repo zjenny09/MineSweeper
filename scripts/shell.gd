@@ -19,6 +19,7 @@ const MENU_PAPER_PRESSED_PATH := ART.MENU_SECONDARY_PRESSED
 const MENU_FONT_PATH := ART.UI_FONT
 const LANGUAGE_CHINESE := "zh_CN"
 const LANGUAGE_ENGLISH := "en"
+const DIFFICULTY_NAMES := ["TXT_0960", "TXT_0961", "TXT_0962"]
 const LEVEL_SELECT_BACKGROUND_PATH := ART.LEVEL_SELECT_DESKTOP_BACKGROUND
 const LEVEL_SELECT_MAP_PATH := ART.LEVEL_SELECT_LAND_MAP
 const LEVEL_SELECT_INFO_PATH := ART.LEVEL_SELECT_BOTTOM_INFO_BAR
@@ -98,6 +99,7 @@ const MECHANIC_GUIDE_FIRST_LEVELS := {
 @onready var level_info_artwork: TextureRect = %LevelInfoArtwork
 @onready var selected_level_label: Label = %SelectedLevelLabel
 @onready var selected_level_status_label: Label = %SelectedLevelStatusLabel
+@onready var selected_level_rules_label: Label = %SelectedLevelRulesLabel
 @onready var selected_best_time_label: Label = %SelectedBestTimeLabel
 @onready var level_back_button: Button = %LevelBackButton
 @onready var level_help_button: Button = %LevelHelpButton
@@ -111,6 +113,7 @@ const MECHANIC_GUIDE_FIRST_LEVELS := {
 @onready var sfx_toggle_button: CheckButton = %SfxToggleButton
 @onready var display_mode_option: OptionButton = %DisplayModeOption
 @onready var operation_mode_option: OptionButton = %OperationModeOption
+@onready var difficulty_option: OptionButton = %DifficultyOption
 @onready var language_option: OptionButton = %LanguageOption
 @onready var settings_help_button: Button = %SettingsHelpButton
 @onready var settings_badge_book_button: Button = %SettingsBadgeBookButton
@@ -697,6 +700,7 @@ func _start_universe_mode(persist_guides: bool = true) -> void:
 	_persist_universe_progress = persist_guides
 	active_game = UNIVERSE_GAME_SCENE.instantiate() as Control
 	active_game.set("auto_start", false)
+	active_game.set("difficulty", save_store.get_difficulty())
 	game_host.add_child(active_game)
 	active_game.level_select_requested.connect(_on_universe_return_to_sky)
 	active_game.main_menu_requested.connect(show_main_menu)
@@ -815,6 +819,7 @@ func _connect_controls() -> void:
 	sfx_toggle_button.toggled.connect(_on_sfx_toggled)
 	display_mode_option.item_selected.connect(_on_display_mode_selected)
 	operation_mode_option.item_selected.connect(_on_operation_mode_selected)
+	difficulty_option.item_selected.connect(_on_difficulty_selected)
 	language_option.item_selected.connect(_on_language_selected)
 
 
@@ -836,6 +841,7 @@ func _start_level_number(
 	var game_scene := SKY_GAME_SCENE if level_number >= 15 else GAME_SCENE
 	active_game = game_scene.instantiate() as Control
 	active_game.set("auto_start", false)
+	active_game.set("difficulty", save_store.get_difficulty())
 	game_host.add_child(active_game)
 	active_game.level_started.connect(_on_game_level_started)
 	active_game.level_completed.connect(_on_game_level_completed)
@@ -1307,9 +1313,16 @@ func _on_level_marker_pressed(level_number: int) -> void:
 
 
 func _update_level_selection_info() -> void:
-	var level: Dictionary = GreenSweeperLevels.get_level_by_number(_selected_level_number)
+	var level := GreenSweeperLevels.get_level_by_number(
+		_selected_level_number, save_store.get_difficulty()
+	)
 	if level.is_empty():
 		return
+	selected_level_rules_label.text = "%s · %s %d" % [
+		tr(DIFFICULTY_NAMES[save_store.get_difficulty()]),
+		tr("TXT_0154"),
+		level.core_count,
+	]
 	selected_level_label.text = tr("TXT_0060") % [
 		_selected_level_number,
 		tr(str(level.name)),
@@ -1413,6 +1426,10 @@ func _refresh_settings_options() -> void:
 		1
 	)
 	operation_mode_option.select(save_store.get_operation_mode())
+	difficulty_option.clear()
+	for difficulty in DIFFICULTY_NAMES.size():
+		difficulty_option.add_item(tr(DIFFICULTY_NAMES[difficulty]), difficulty)
+	_refresh_difficulty_option()
 	language_option.clear()
 	language_option.add_item(tr("TXT_0029"), 0)
 	language_option.add_item(tr("TXT_0460"), 1)
@@ -1480,6 +1497,27 @@ func _on_operation_mode_selected(index: int) -> void:
 	save_store.save_data()
 
 
+func _is_round_live() -> bool:
+	return is_instance_valid(active_game) and active_game.call("is_round_live")
+
+
+func _refresh_difficulty_option() -> void:
+	difficulty_option.select(difficulty_option.get_item_index(save_store.get_difficulty()))
+	difficulty_option.disabled = _is_round_live()
+	difficulty_option.tooltip_text = tr("TXT_0963") if difficulty_option.disabled else ""
+	difficulty_option.accessibility_name = tr("TXT_0959")
+
+
+func _on_difficulty_selected(index: int) -> void:
+	if _is_round_live():
+		_refresh_difficulty_option()
+		return
+	save_store.set_difficulty(difficulty_option.get_item_id(index))
+	if is_instance_valid(active_game):
+		active_game.set("difficulty", save_store.get_difficulty())
+	save_store.save_data()
+
+
 func _on_language_selected(index: int) -> void:
 	var language := LANGUAGE_ENGLISH if index == 1 else LANGUAGE_CHINESE
 	if save_store.get_language() == language:
@@ -1538,6 +1576,8 @@ func _show_only(page: Control) -> void:
 	main_menu.visible = page == main_menu
 	level_select.visible = page == level_select
 	settings_page.visible = page == settings_page
+	if settings_page.visible:
+		_refresh_difficulty_option()
 	help_page.visible = page == help_page
 	game_host.visible = page == game_host
 	if is_instance_valid(badge_book):

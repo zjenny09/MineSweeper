@@ -40,6 +40,7 @@ var _hint_blank := false
 var _hint_layout_y := 89.0
 var _action_layout_y := 62.0
 var _dialogue_mode := false
+var _dialogue_requires_action := false
 var _dialogue_id := &""
 var _dialogue_pages: Array[Dictionary] = []
 var _dialogue_page_index := 0
@@ -217,6 +218,7 @@ func show_for_cell(
 	hint_text: String = "",
 	show_next_button: bool = false
 ) -> void:
+	_dialogue_requires_action = false
 	if not is_instance_valid(cell):
 		hide_guide()
 		return
@@ -248,6 +250,7 @@ func show_dialogue(
 	keyboard_mode: bool = false,
 	target: Variant = null
 ) -> void:
+	_dialogue_requires_action = false
 	if dialogue_id.is_empty() or pages.is_empty():
 		return
 	_dialogue_pages.clear()
@@ -273,6 +276,12 @@ func show_dialogue(
 
 func is_dialogue_mode() -> bool:
 	return _dialogue_mode
+
+
+func set_dialogue_requires_action(required: bool) -> void:
+	_dialogue_requires_action = required
+	if _dialogue_mode:
+		_refresh_copy()
 
 
 func set_dialogue_target(target: Variant) -> void:
@@ -322,6 +331,7 @@ func hide_guide() -> void:
 	_target_cell = null
 	target_cell_index = -1
 	_dialogue_mode = false
+	_dialogue_requires_action = false
 	_dialogue_id = &""
 	_dialogue_pages.clear()
 	_dialogue_page_index = 0
@@ -451,8 +461,10 @@ func _refresh_copy() -> void:
 	if TranslationServer.get_locale().begins_with("en"):
 		_flow_english_lines()
 	if _dialogue_mode:
-		next_button.visible = true
-		next_button.disabled = false
+		var show_next := not _dialogue_requires_action \
+			or _dialogue_page_index < _dialogue_pages.size() - 1
+		next_button.visible = show_next
+		next_button.disabled = not show_next
 		if not _dialogue_button_key.is_empty():
 			next_button.text = tr(_dialogue_button_key)
 		else:
@@ -462,9 +474,9 @@ func _refresh_copy() -> void:
 				else tr("TXT_0248")
 			)
 		exit_button.text = tr("TXT_0249")
-		next_button_artwork.visible = true
-		exit_button_artwork.visible = true
-		exit_button.visible = true
+		next_button_artwork.visible = show_next
+		exit_button_artwork.visible = not _dialogue_requires_action
+		exit_button.visible = not _dialogue_requires_action
 		return
 	next_button.text = tr("TXT_0250")
 	exit_button.text = tr("TXT_0251")
@@ -571,6 +583,8 @@ func _update_dialogue_page() -> void:
 
 
 func _complete_dialogue() -> void:
+	if _dialogue_requires_action:
+		return
 	var completed_id := _dialogue_id
 	hide_guide()
 	dialogue_completed.emit(completed_id)

@@ -318,22 +318,31 @@ func _test_schema_seven_cleared_migration() -> void:
 
 func _test_scan_limits_and_grant() -> void:
 	var store = SaveStore.new(TEST_PATH)
+	_check(store.get_difficulty() == GreenSweeperLevels.Difficulty.NORMAL, "new saves start on Normal")
 	store.set_scan_energy(-4)
 	_check(store.get_scan_energy() == 0, "scan energy should clamp at zero")
 	store.set_scan_energy(30)
-	_check(store.get_scan_energy() == 12, "scan energy should clamp at twelve")
-	store.set_scan_energy(3)
+	_check(store.get_scan_energy() == 8, "a Normal meter holds eight charges")
+	store.set_difficulty(GreenSweeperLevels.Difficulty.HELL)
 	_check(store.claim_level_one_scan_grant(), "the unclaimed grant should fill the meter")
-	_check(store.get_scan_energy() == 12, "claiming the grant should atomically fill twelve energy")
-	store.set_scan_energy(4)
-	_check(not store.claim_level_one_scan_grant(), "the level-one grant should only be claimable once")
-	_check(store.get_scan_energy() == 4, "a repeated grant claim should not refill energy")
+	_check(store.get_scan_energy() == 16, "the one-time grant fills a Hell meter")
+	_check(store.save_data(), "a full Hell meter can be saved")
+	var loaded = SaveStore.new(TEST_PATH)
+	loaded.load_data()
+	_check(loaded.get_difficulty() == GreenSweeperLevels.Difficulty.HELL and loaded.get_scan_energy() == 16, "Hell energy above twelve survives reload")
+	loaded.set_difficulty(GreenSweeperLevels.Difficulty.NORMAL)
+	_check(loaded.get_scan_energy() == 8, "switching to Normal clamps carried energy")
+	loaded.set_scan_energy(4)
+	_check(not loaded.claim_level_one_scan_grant(), "a difficulty change cannot reclaim the grant")
+	_check(loaded.get_scan_energy() == 4, "a repeated grant claim should not refill energy")
 
 
 func _test_legacy_display_migration() -> void:
 	_cleanup()
 	var legacy_store = SaveStore.new(TEST_PATH)
 	var legacy_data: Dictionary = legacy_store.get_data()
+	legacy_data["settings"].erase("difficulty")
+	legacy_data["scan"]["energy"] = 12
 	legacy_data["settings"].erase("window_mode")
 	legacy_data["settings"].erase("operation_mode")
 	legacy_data["settings"]["fullscreen"] = false
@@ -342,6 +351,7 @@ func _test_legacy_display_migration() -> void:
 	file.close()
 	var loaded = SaveStore.new(TEST_PATH)
 	loaded.load_data()
+	_check(loaded.get_difficulty() == GreenSweeperLevels.Difficulty.HARD and loaded.get_scan_energy() == 12, "older saves keep the original difficulty and full meter")
 	_check(loaded.get_window_mode() == 1, "legacy windowed saves should migrate to maximized window")
 	_check(loaded.get_operation_mode() == 0, "legacy saves should default to mouse operation")
 	legacy_data["settings"]["fullscreen"] = true
@@ -438,14 +448,14 @@ func _test_corrupt_file_falls_back() -> void:
 func _test_unlocking() -> void:
 	var store = SaveStore.new(TEST_PATH)
 	_check(store.is_level_unlocked(1), "first level should always be unlocked")
-	_check(not store.is_level_unlocked(2), "second level should initially be locked")
+	_check(store.is_level_unlocked(2) == SaveStore.TEST_ALL_LEVELS_UNLOCKED, "initial access to level 2 follows the playtest unlock setting")
 	store.record_completion(1, 1000)
 	_check(store.is_level_unlocked(2), "completing level 1 should unlock level 2")
-	_check(not store.is_level_unlocked(3), "level 3 should remain locked")
+	_check(store.is_level_unlocked(3) == SaveStore.TEST_ALL_LEVELS_UNLOCKED, "a level beyond campaign progress follows the playtest unlock setting")
 	_check(not store.is_level_unlocked(0), "invalid level should not be unlocked")
-	for number in range(6, 11):
+	for number in range(8, 15):
 		_check(store.is_level_unlocked(number), "ocean level %d should remain directly available" % number)
-	_check(not store.is_level_unlocked(11), "out-of-range level should not be unlocked")
+	_check(not store.is_level_unlocked(22), "a level beyond the campaign should not be unlocked")
 
 
 func _test_best_time_only_improves() -> void:

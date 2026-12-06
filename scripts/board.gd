@@ -154,6 +154,7 @@ var ocean_shared_edge_count := 0
 var reef_edge_count := 0
 var active_tidal_zone_index := 0
 var tidal_zone_count := 0
+var tidal_safe_patch_size := TIDAL_SAFE_PATCH_SIZE
 var _pollution_animation_active := false
 var _pollution_elapsed := 0.0
 var _pollution_origin_index := -1
@@ -454,6 +455,7 @@ func _configure_ocean_mechanics(level: Dictionary) -> void:
 	reef_edge_count = 0
 	active_tidal_zone_index = 0
 	tidal_zone_count = 0
+	tidal_safe_patch_size = int(level.get("tidal_safe_patch_size", TIDAL_SAFE_PATCH_SIZE))
 	_reset_array(tidal_zone_indices, 0)
 	var reef_layout := _randomized_reef_segments(level.get("reef_segments", []))
 	_configure_reef_segments(reef_layout)
@@ -1780,8 +1782,25 @@ func _randomize_boss_anchor_nodes() -> void:
 				],
 			},
 		],
+		[
+			{
+				"segments": [
+					Vector2i(tree_start_column + 1, tree_start_row + 3),
+					Vector2i(tree_start_column, tree_start_row + 4),
+					Vector2i(tree_start_column, tree_start_row + 5),
+					Vector2i(tree_start_column - 1, tree_start_row + 6),
+					Vector2i(tree_start_column, tree_start_row + 6),
+				],
+				"nodules": [
+					Vector2i(tree_start_column + 1, tree_start_row + 4),
+					Vector2i(tree_start_column - 1, tree_start_row + 5),
+					Vector2i(tree_start_column + 1, tree_start_row + 6),
+				],
+			},
+		],
 	]
-	for root_group_index in root_variants.size():
+	assert(_random_pollution_node_count <= root_variants.size())
+	for root_group_index in _random_pollution_node_count:
 		var variants: Array = root_variants[root_group_index]
 		var root_layout: Dictionary = variants[
 			_random.randi_range(0, variants.size() - 1)
@@ -1801,7 +1820,7 @@ func _randomize_boss_anchor_nodes() -> void:
 	_configure_boss_root_connections()
 	assert(
 		pollution_node_count == _random_pollution_node_count,
-		"The boss board requires three root systems."
+		"The boss board needs every configured root system."
 	)
 
 
@@ -3055,14 +3074,21 @@ func _reveal_mobile_current_cell(local_index: int) -> void:
 	if game_state == GameState.READY:
 		if mobile_current_mines[local_index]:
 			var clicked_group := _mobile_current_group_for_local(local_index)
+			var destination := -1
 			for candidate in mobile_current_shape.size():
 				if candidate == local_index or mobile_current_mines[candidate] \
-						or mobile_current_flagged[candidate] \
+						or mobile_current_revealed[candidate] \
 						or _mobile_current_group_for_local(candidate) != clicked_group:
 					continue
+				if not mobile_current_flagged[candidate]:
+					destination = candidate
+					break
+				if opening_assist_mode != OpeningAssist.NONE:
+					destination = candidate
+			if destination >= 0:
 				mobile_current_mines[local_index] = false
-				mobile_current_mines[candidate] = true
-				break
+				mobile_current_mines[destination] = true
+		opening_assist_mode = OpeningAssist.NONE
 		_calculate_adjacent_counts()
 		_calculate_mobile_current_adjacent_counts()
 		game_state = GameState.PLAYING
@@ -4433,7 +4459,7 @@ func _apply_opening_assist(cell_index: int) -> void:
 	for candidate_index in cell_count:
 		if (
 			not mines[candidate_index]
-			and not flagged[candidate_index]
+			and not revealed[candidate_index]
 			and (not mobile_current_enabled or not mobile_current_route_cells[candidate_index])
 			and (not drifting_mine_enabled or not drifting_mine_route_cells[candidate_index])
 			and not obstacles[candidate_index]
@@ -4481,8 +4507,11 @@ func _apply_opening_assist(cell_index: int) -> void:
 				)
 			):
 				continue
+			if not flagged[relocation_index]:
+				selected_index = relocation_index
+				break
+			# A preplaced flag may be the only legal destination across a reef.
 			selected_index = relocation_index
-			break
 		assert(selected_index >= 0, "Opening assistance needs a valid relocation position.")
 		mines[selected_index] = true
 		relocated_count += 1
@@ -5349,7 +5378,7 @@ func _reveal_tidal_safe_patch(zone_index: int) -> int:
 	var pending: Array[int] = [lowest_number_index]
 	var queued := {lowest_number_index: true}
 	var revealed_count := 0
-	while not pending.is_empty() and revealed_count < TIDAL_SAFE_PATCH_SIZE:
+	while not pending.is_empty() and revealed_count < tidal_safe_patch_size:
 		var cell_index: int = pending.pop_front()
 		if revealed[cell_index]:
 			continue

@@ -9,7 +9,6 @@ const TWELVE_LEVEL_SCHEMA_VERSION := 4
 const FOURTEEN_LEVEL_SCHEMA_VERSION := 5
 const TWENTY_ONE_LEVEL_SCHEMA_VERSION := 6
 const DEFAULT_SAVE_PATH := "user://save_v1.json"
-const SCAN_CAPACITY := 12
 const WINDOW_MODE_WINDOWED := 0
 const WINDOW_MODE_MAXIMIZED := 1
 const WINDOW_MODE_FULLSCREEN := 2
@@ -194,7 +193,8 @@ func get_scan_energy() -> int:
 
 
 func set_scan_energy(value: int) -> void:
-	_data["scan"]["energy"] = clampi(value, 0, SCAN_CAPACITY)
+	var capacity := GreenSweeperLevels.scan_capacity(get_difficulty())
+	_data["scan"]["energy"] = clampi(value, 0, capacity)
 
 
 func has_claimed_level_one_scan_grant() -> bool:
@@ -205,7 +205,7 @@ func claim_level_one_scan_grant() -> bool:
 	if has_claimed_level_one_scan_grant():
 		return false
 	_data["scan"]["level_one_grant_claimed"] = true
-	_data["scan"]["energy"] = SCAN_CAPACITY
+	_data["scan"]["energy"] = GreenSweeperLevels.scan_capacity(get_difficulty())
 	return true
 
 
@@ -237,6 +237,19 @@ func set_window_mode(value: int) -> void:
 func set_operation_mode(value: int) -> void:
 	var mode := value if value >= OPERATION_MODE_MOUSE and value <= OPERATION_MODE_KEYBOARD else OPERATION_MODE_MOUSE
 	_data["settings"]["operation_mode"] = mode
+
+
+func _is_valid_difficulty(value: int) -> bool:
+	return value >= GreenSweeperLevels.Difficulty.NORMAL and value <= GreenSweeperLevels.Difficulty.HELL
+
+
+func get_difficulty() -> int:
+	return int(_data["settings"]["difficulty"])
+
+
+func set_difficulty(value: int) -> void:
+	_data["settings"]["difficulty"] = value if _is_valid_difficulty(value) else GreenSweeperLevels.Difficulty.HARD
+	set_scan_energy(get_scan_energy())
 
 
 func set_language(value: String) -> void:
@@ -318,6 +331,7 @@ func _make_default_data() -> Dictionary:
 			"fullscreen": false,
 			"window_mode": WINDOW_MODE_MAXIMIZED,
 			"operation_mode": OPERATION_MODE_MOUSE,
+			"difficulty": GreenSweeperLevels.Difficulty.NORMAL,
 			"language": LANGUAGE_CHINESE,
 		},
 	}
@@ -350,10 +364,18 @@ func _normalize_data(source: Dictionary) -> Dictionary:
 					and guide_id not in normalized["mechanic_guides_seen"]:
 				normalized["mechanic_guides_seen"].append(guide_id)
 
+	var source_settings: Dictionary = source["settings"]
+	# Existing saves predate the selector and used the Hard rules.
+	var difficulty := _normalized_int(
+		source_settings.get("difficulty"), GreenSweeperLevels.Difficulty.HARD
+	)
+	normalized["settings"]["difficulty"] = difficulty
+
 	var source_scan = source.get("scan")
 	if source_scan is Dictionary:
 		var scan_energy := _normalized_int(source_scan.get("energy"), 0)
-		normalized["scan"]["energy"] = clampi(scan_energy, 0, SCAN_CAPACITY)
+		var capacity := GreenSweeperLevels.scan_capacity(difficulty)
+		normalized["scan"]["energy"] = clampi(scan_energy, 0, capacity)
 		var grant_claimed = source_scan.get("level_one_grant_claimed")
 		if grant_claimed is bool:
 			normalized["scan"]["level_one_grant_claimed"] = grant_claimed
@@ -402,36 +424,34 @@ func _normalize_data(source: Dictionary) -> Dictionary:
 				normalized["levels"][target_key]["completed"] = true
 				normalized["levels"][target_key]["best_time_ms"] = best_time
 
-	var source_settings = source.get("settings")
-	if source_settings is Dictionary:
-		var volume = source_settings.get("master_volume")
-		if (typeof(volume) == TYPE_INT or typeof(volume) == TYPE_FLOAT) and is_finite(float(volume)):
-			normalized["settings"]["master_volume"] = clampf(float(volume), 0.0, 1.0)
-		var bgm_enabled = source_settings.get("bgm_enabled")
-		if bgm_enabled is bool:
-			normalized["settings"]["bgm_enabled"] = bgm_enabled
-		var sfx_enabled = source_settings.get("sfx_enabled")
-		if sfx_enabled is bool:
-			normalized["settings"]["sfx_enabled"] = sfx_enabled
-		var mode := _normalized_int(source_settings.get("window_mode"), -1)
-		if mode < WINDOW_MODE_WINDOWED or mode > WINDOW_MODE_FULLSCREEN:
-			var legacy_fullscreen = source_settings.get("fullscreen")
-			mode = WINDOW_MODE_FULLSCREEN if legacy_fullscreen is bool and legacy_fullscreen else WINDOW_MODE_MAXIMIZED
-		normalized["settings"]["window_mode"] = mode
-		normalized["settings"]["fullscreen"] = mode == WINDOW_MODE_FULLSCREEN
-		var operation_mode := _normalized_int(
-			source_settings.get("operation_mode"),
-			OPERATION_MODE_MOUSE
-		)
-		if operation_mode < OPERATION_MODE_MOUSE or operation_mode > OPERATION_MODE_KEYBOARD:
-			operation_mode = OPERATION_MODE_MOUSE
-		normalized["settings"]["operation_mode"] = operation_mode
-		var language := str(source_settings.get("language", LANGUAGE_CHINESE))
-		normalized["settings"]["language"] = (
-			LANGUAGE_ENGLISH
-			if language == LANGUAGE_ENGLISH
-			else LANGUAGE_CHINESE
-		)
+	var volume = source_settings.get("master_volume")
+	if (typeof(volume) == TYPE_INT or typeof(volume) == TYPE_FLOAT) and is_finite(float(volume)):
+		normalized["settings"]["master_volume"] = clampf(float(volume), 0.0, 1.0)
+	var bgm_enabled = source_settings.get("bgm_enabled")
+	if bgm_enabled is bool:
+		normalized["settings"]["bgm_enabled"] = bgm_enabled
+	var sfx_enabled = source_settings.get("sfx_enabled")
+	if sfx_enabled is bool:
+		normalized["settings"]["sfx_enabled"] = sfx_enabled
+	var mode := _normalized_int(source_settings.get("window_mode"), -1)
+	if mode < WINDOW_MODE_WINDOWED or mode > WINDOW_MODE_FULLSCREEN:
+		var legacy_fullscreen = source_settings.get("fullscreen")
+		mode = WINDOW_MODE_FULLSCREEN if legacy_fullscreen is bool and legacy_fullscreen else WINDOW_MODE_MAXIMIZED
+	normalized["settings"]["window_mode"] = mode
+	normalized["settings"]["fullscreen"] = mode == WINDOW_MODE_FULLSCREEN
+	var operation_mode := _normalized_int(
+		source_settings.get("operation_mode"),
+		OPERATION_MODE_MOUSE
+	)
+	if operation_mode < OPERATION_MODE_MOUSE or operation_mode > OPERATION_MODE_KEYBOARD:
+		operation_mode = OPERATION_MODE_MOUSE
+	normalized["settings"]["operation_mode"] = operation_mode
+	var language := str(source_settings.get("language", LANGUAGE_CHINESE))
+	normalized["settings"]["language"] = (
+		LANGUAGE_ENGLISH
+		if language == LANGUAGE_ENGLISH
+		else LANGUAGE_CHINESE
+	)
 
 	return normalized
 
@@ -479,12 +499,20 @@ func _is_valid_serialized_data(value: Variant) -> bool:
 		for guide_id in mechanic_guides:
 			if not guide_id is String or guide_id.is_empty():
 				return false
+	var settings = serialized.get("settings")
+	if not settings is Dictionary:
+		return false
+	var difficulty := _normalized_int(
+		settings.get("difficulty", GreenSweeperLevels.Difficulty.HARD), -1
+	)
+	if not _is_valid_difficulty(difficulty):
+		return false
 	if schema_version >= SCAN_SCHEMA_VERSION:
 		var scan = serialized.get("scan")
 		if not scan is Dictionary:
 			return false
 		var scan_energy := _normalized_int(scan.get("energy"), -1)
-		if scan_energy < 0 or scan_energy > SCAN_CAPACITY:
+		if scan_energy < 0 or scan_energy > GreenSweeperLevels.scan_capacity(difficulty):
 			return false
 		if not scan.get("level_one_grant_claimed") is bool:
 			return false
@@ -535,9 +563,6 @@ func _is_valid_serialized_data(value: Variant) -> bool:
 		elif best_time != -1:
 			return false
 
-	var settings = serialized.get("settings")
-	if not settings is Dictionary:
-		return false
 	var volume = settings.get("master_volume")
 	if not (typeof(volume) == TYPE_INT or typeof(volume) == TYPE_FLOAT):
 		return false

@@ -1,6 +1,12 @@
 class_name GreenSweeperLevels
 extends RefCounted
 
+enum Difficulty { NORMAL, HARD, HELL }
+
+# Hard uses the original level definitions below.
+const NORMAL_CORES := [5, 7, 8, 11, 12, 15, 18, 7, 9, 13, 16, 19, 23, 27, 6, 7, 14, 24, 25, 38, 54]
+const HELL_CORES := [5, 8, 10, 13, 14, 19, 22, 7, 10, 15, 18, 23, 27, 32, 6, 8, 16, 28, 43, 62, 83]
+
 const LEVEL_1 := {
 	"number": 1,
 	"name": "TXT_0073",
@@ -148,6 +154,7 @@ const OCEAN_LEVEL_6 := {
 	"core_count": 25,
 	"first_move_guide": false,
 	"topology": &"hex_pointy_odd_r",
+	"tidal_safe_patch_size": 7,
 	"reef_segments": [
 		{"divider": 5, "start_row": 2, "end_row": 7},
 	],
@@ -171,6 +178,7 @@ const OCEAN_LEVEL_7 := {
 	"first_move_guide": false,
 	"topology": &"hex_pointy_odd_r",
 	"boss": true,
+	"tidal_safe_patch_size": 7,
 	"reef_segments": [
 		{"divider": 3, "start_row": 1, "end_row": 4},
 		{"divider": 8, "start_row": 6, "end_row": 10},
@@ -316,6 +324,59 @@ static func level_number_from_index(level_index: int) -> int:
 	return level_index + 1 if level_index >= 0 and level_index < PLAYABLE_LEVELS.size() else -1
 
 
-static func get_level_by_number(level_number: int) -> Dictionary:
+static func scan_capacity(difficulty: int) -> int:
+	match difficulty:
+		Difficulty.NORMAL: return 8
+		Difficulty.HELL: return 16
+		_: return 12
+
+
+static func get_level_by_number(level_number: int, difficulty: int = Difficulty.HARD) -> Dictionary:
 	var level_index := level_index_from_number(level_number)
-	return PLAYABLE_LEVELS[level_index] if level_index >= 0 else {}
+	if level_index < 0:
+		return {}
+	var level: Dictionary = PLAYABLE_LEVELS[level_index].duplicate(true)
+	level.difficulty = difficulty
+	if difficulty == Difficulty.NORMAL:
+		level.core_count = NORMAL_CORES[level_index]
+	elif difficulty == Difficulty.HELL:
+		level.core_count = HELL_CORES[level_index]
+	else:
+		level.difficulty = Difficulty.HARD
+		return level
+	var normal := difficulty == Difficulty.NORMAL
+	match level_number:
+		5:
+			level.pollution_reset_seconds = 65.0 if normal else 35.0
+		6:
+			level.pollution_reset_seconds = 60.0 if normal else 30.0
+		7:
+			level.pollution_reset_seconds = 90.0 if normal else 45.0
+			level.pollution_node_count = 3 if normal else 4
+		11:
+			level.mobile_current.step_seconds = 10.0 if normal else 6.0
+		12:
+			level.mobile_current.step_seconds = 9.0 if normal else 4.0
+			if not normal:
+				# One shallow group leaves a clear row between all four horizontal routes.
+				level.mobile_current.shape = [
+					Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1),
+					Vector2i(0, 3), Vector2i(1, 3), Vector2i(0, 4), Vector2i(1, 4),
+					Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6),
+					Vector2i(0, 8), Vector2i(1, 8), Vector2i(0, 9), Vector2i(1, 9),
+				]
+				level.mobile_current.group_ids = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]
+				level.mobile_current.core_count = 8
+		13, 14:
+			if not normal:
+				level.tidal_safe_patch_size = 4
+		19, 20, 21:
+			if normal:
+				var smaller_sphere: Dictionary = PLAYABLE_LEVELS[level_index - 1]
+				level.face_count = smaller_sphere.face_count
+				level.structure_name = smaller_sphere.structure_name
+				level.topology = smaller_sphere.topology
+				level.storm_guard_trigger_chance = 1.0
+			elif level.has("boss_eye_count"):
+				level.boss_eye_count += 1
+	return level

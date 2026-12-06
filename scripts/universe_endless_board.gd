@@ -68,7 +68,7 @@ func _ready() -> void:
 	set_process(true)
 
 
-func new_expedition(seed_value: int = 0) -> void:
+func new_expedition(seed_value: int = 0, difficulty: int = GreenSweeperLevels.Difficulty.HARD) -> void:
 	archived_regions.clear()
 	hovered_node = -1
 	_camera_x = 0.0
@@ -82,7 +82,7 @@ func new_expedition(seed_value: int = 0) -> void:
 	if _warp_active:
 		_warp_active = false
 		warp_changed.emit(false)
-	model.new_expedition(seed_value)
+	model.new_expedition(seed_value, difficulty)
 	region_started.emit(model.region_index, model.wormhole_edges.size())
 	_emit_voyage_stats()
 	queue_redraw()

@@ -33,6 +33,7 @@ signal universe_board_cleared
 signal universe_milestone_finished
 
 @export var auto_start := true
+var difficulty: int = GreenSweeperLevels.Difficulty.HARD
 
 @onready var board = %UniverseBoard
 @onready var parallax_stars: Control = %ParallaxStars
@@ -119,6 +120,14 @@ func _ready() -> void:
 	set_process(true)
 	if auto_start:
 		start_endless()
+	else:
+		var capacity: int = UniverseGraphModel.SHIELD_CAPACITIES[difficulty]
+		_on_shield_changed(capacity, capacity)
+
+
+func is_round_live() -> bool:
+	return is_instance_valid(board) and not board.model.positions.is_empty() \
+			and board.model.state != UniverseGraphModel.State.LOST
 
 
 func start_endless(_initial_scan_energy: int = 0) -> void:
@@ -327,7 +336,7 @@ func _start_new_universe() -> void:
 	_elapsed_ms = 0
 	_segment_started_ms = int(Time.get_ticks_msec())
 	_timer_running = true
-	board.new_expedition()
+	board.new_expedition(0, difficulty)
 	if not _active_mechanic_guide_id.is_empty():
 		call_deferred("_refresh_active_mechanic_guide_target")
 	_refresh_stats()

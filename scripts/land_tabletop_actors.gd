@@ -196,6 +196,11 @@ const SKY_MONSTER_MAX_SIZE := Vector2(117.0, 110.0)
 	victory_dot_c,
 ]
 
+@onready var _scan_tutorial_backlight := Sprite2D.new()
+
+var _scan_tutorial_robot_bounds := Rect2()
+var _scan_tutorial_body_bounds := Rect2()
+
 var _texture_cache: Dictionary = {}
 var _level_number := 1
 var _uses_ocean_ecology := false
@@ -272,6 +277,7 @@ func _ready() -> void:
 	resized.connect(_update_design_transform)
 	robot_hotspot.pressed.connect(_on_robot_hotspot_pressed)
 	scan_hint_button.pressed.connect(_on_robot_hotspot_pressed)
+	_setup_scan_tutorial_backlight()
 	_setup_actor(robot_sprite, LAND_ROBOT_PATH, LAND_ROBOT_MAX_SIZE)
 	_setup_actor(robot_failure_body, FAILURE_BODY_PATH, FAILURE_BODY_MAX_SIZE)
 	_setup_actor(
@@ -308,6 +314,7 @@ func _process(delta: float) -> void:
 		_update_ocean_robot_idle(step)
 	if _uses_sky_actors:
 		_update_sky_robot_plane_flight()
+		_update_scan_tutorial_backlight()
 	_refresh_processing()
 
 
@@ -701,6 +708,54 @@ func set_scan_activation_enabled(enabled: bool, tooltip: String) -> void:
 	_refresh_processing()
 
 
+func set_scan_tutorial_focus(enabled: bool) -> void:
+	_scan_tutorial_backlight.visible = enabled
+	if enabled:
+		_update_scan_tutorial_backlight()
+
+
+func _setup_scan_tutorial_backlight() -> void:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+	gradient.colors = PackedColorArray([
+		Color(1.0, 0.94, 0.58, 0.85),
+		Color(1.0, 0.88, 0.4, 0.65),
+		Color(0.84, 1.0, 0.58, 0.24),
+		Color(0.84, 1.0, 0.58, 0.0),
+	])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 256
+	texture.height = 256
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.0, 0.5)
+	_scan_tutorial_backlight.name = "ScanTutorialBacklight"
+	_scan_tutorial_backlight.texture = texture
+	_scan_tutorial_backlight.z_index = 0
+	_scan_tutorial_backlight.visible = false
+	robot_motion.add_child(_scan_tutorial_backlight)
+	robot_motion.move_child(_scan_tutorial_backlight, 0)
+
+
+func _update_scan_tutorial_backlight() -> void:
+	if not _scan_tutorial_backlight.visible:
+		return
+	var sprite := robot_failure_body if robot_fallen_pose.visible else robot_sprite
+	var bounds := (
+		_scan_tutorial_body_bounds
+		if sprite == robot_failure_body
+		else _scan_tutorial_robot_bounds
+	)
+	var halo_scale := bounds.size * Vector2(1.8, 1.55) / 256.0
+	var sprite_to_motion := robot_motion.global_transform.affine_inverse() * sprite.global_transform
+	_scan_tutorial_backlight.transform = sprite_to_motion * Transform2D(
+		Vector2(halo_scale.x, 0.0),
+		Vector2(0.0, halo_scale.y),
+		bounds.get_center()
+	)
+
+
 func begin_scan_targeting() -> void:
 	if _reaction_mode != ReactionMode.READY:
 		return
@@ -735,6 +790,7 @@ func play_scan_result(result: int, target_global_position: Vector2) -> void:
 
 
 func finish_scan_visuals() -> void:
+	set_scan_tutorial_focus(false)
 	_reset_scan_animation()
 	robot_hotspot.disabled = true
 	scan_hint_button.disabled = true
@@ -834,6 +890,7 @@ func _on_robot_hotspot_pressed() -> void:
 
 
 func _reset_reaction() -> void:
+	set_scan_tutorial_focus(false)
 	_reaction_mode = ReactionMode.READY
 	_reaction_time = 0.0
 	_reaction_processing = false
@@ -1325,6 +1382,7 @@ func _update_robot_charge_wave() -> void:
 	if not show_articulated_pose:
 		robot_failure_left_arm.rotation = 0.0
 		robot_failure_right_arm.rotation = 0.0
+		_update_scan_tutorial_backlight()
 		return
 	if _greeting_waving:
 		robot_failure_left_arm.rotation = 2.08 + sin(_scan_time * 5.0) * 0.3
@@ -1333,6 +1391,7 @@ func _update_robot_charge_wave() -> void:
 		robot_failure_body.modulate = Color.WHITE
 		robot_failure_left_arm_sprite.modulate = Color.WHITE
 		robot_failure_right_arm_sprite.modulate = Color.WHITE
+		_update_scan_tutorial_backlight()
 		return
 	var greeting_wave := sin(_scan_time * 2.4)
 	robot_failure_left_arm.rotation = 2.08 + greeting_wave * 0.18
@@ -1341,6 +1400,7 @@ func _update_robot_charge_wave() -> void:
 	robot_failure_body.modulate = Color.WHITE
 	robot_failure_left_arm_sprite.modulate = Color.WHITE
 	robot_failure_right_arm_sprite.modulate = Color.WHITE
+	_update_scan_tutorial_backlight()
 
 
 func _update_sky_robot_plane_flight() -> void:
@@ -1744,6 +1804,14 @@ func _setup_actor(sprite: Sprite2D, path: String, maximum_size: Vector2) -> void
 		(texture_center.x - visible_center_x) * fit_scale,
 		(texture_center.y - visible_bottom) * fit_scale
 	)
+	if sprite == robot_sprite or sprite == robot_failure_body:
+		# Cache opaque sprite-local bounds for either visible pose without
+		# reading texture images during pointer or halo updates.
+		var bounds := Rect2(Vector2(visible_rect.position) - texture_center, visible_size)
+		if sprite == robot_sprite:
+			_scan_tutorial_robot_bounds = bounds
+		else:
+			_scan_tutorial_body_bounds = bounds
 
 
 func _get_visible_rect(texture: Texture2D) -> Rect2i:

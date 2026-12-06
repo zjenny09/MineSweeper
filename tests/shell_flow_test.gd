@@ -83,11 +83,11 @@ func _test_start_pause_and_restart(shell) -> void:
 	_expect(game.board.level_number == 1, "Start begins at level 1.")
 	_expect(shell.save_store.get_last_played_level() == 1, "Starting records the continue target.")
 	_expect(shell.save_store.has_seen_first_move_guide(), "Starting the first game persists the guide state.")
-	_expect(game.get_scan_energy() == 12, "The first normal level-one entry receives a full scan grant.")
+	_expect(game.get_scan_energy() == 8, "The first Normal level-one entry receives a full scan grant.")
 	_expect(shell.save_store.has_claimed_level_one_scan_grant(), "The level-one grant is marked claimed immediately.")
 	var grant_reloaded: Variant = SAVE_STORE_SCRIPT.new(TEST_SAVE_PATH)
 	grant_reloaded.load_data()
-	_expect(grant_reloaded.get_scan_energy() == 12, "The initial grant is persisted before play continues.")
+	_expect(grant_reloaded.get_scan_energy() == 8, "The initial Normal grant is persisted before play continues.")
 
 	var number_index := -1
 	for cell_index in game.board.cell_count:

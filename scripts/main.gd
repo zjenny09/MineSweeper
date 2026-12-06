@@ -89,7 +89,6 @@ const ADAPTIVE_ASSIST_FIRST_LEVEL_INDEX := 0
 const FIRST_CLICK_MINE_STREAK_THRESHOLD := 2
 const EARLY_LOSS_STREAK_THRESHOLD := 3
 const EARLY_LOSS_MOVE_LIMIT := 5
-const SCAN_CAPACITY := 12
 const LEVEL_MECHANIC_GUIDES := {
 	3: {
 		"id": &"land_obstacles",
@@ -148,7 +147,7 @@ const SCAN_GUIDE := {
 	"id": &"eco_scan",
 	"pages": [
 		{"title": "TXT_0269", "text": "TXT_0270", "hint": "TXT_0273"},
-		{"title": "TXT_0271", "text": "TXT_0272", "hint": "TXT_0398"},
+		{"title": "TXT_0271", "text": "TXT_0272", "keyboard_text": "TXT_0958", "hint": "TXT_0398"},
 	],
 }
 
@@ -287,6 +286,11 @@ enum ScanPhase {
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var exit_game_button: Button = %ExitGameButton
 
+var difficulty: int = GreenSweeperLevels.Difficulty.HARD:
+	set(value):
+		difficulty = value
+		_scan_energy = mini(_scan_energy, GreenSweeperLevels.scan_capacity(value))
+var _round_difficulty: int = GreenSweeperLevels.Difficulty.HARD
 var current_level_index := 0
 var _first_click_mine_streaks: Dictionary = {}
 var _early_loss_streaks: Dictionary = {}
@@ -308,10 +312,14 @@ var _tutorial_last_revealed_index := -1
 var _runtime_texture_cache: Dictionary = {}
 var _scan_phase: int = ScanPhase.INACTIVE
 var _scan_energy := 0
-var _scan_threshold := SCAN_CAPACITY
+var _scan_threshold: int:
+	get:
+		return GreenSweeperLevels.scan_capacity(difficulty)
 var _ordinary_reveal_seen := false
 var _scan_target_index := -1
 var _scan_target_global_position := Vector2.ZERO
+var _scan_tutorial_pending := false
+var _scan_tutorial_bonus_pending := false
 var _seen_mechanic_guides: Dictionary = {}
 var _queued_mechanic_guides: Array[StringName] = []
 var _active_mechanic_guide_id := &""
@@ -706,7 +714,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	if not _active_mechanic_guide_id.is_empty() \
-			and event.is_action_pressed("ui_cancel"):
+			and event.is_action_pressed("ui_cancel") \
+			and not (_scan_tutorial_pending and _scan_phase == ScanPhase.TARGETING):
 		set_session_paused(not _session_paused)
 		get_viewport().set_input_as_handled()
 		return
@@ -755,7 +764,7 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	_queued_mechanic_guides.clear()
 	first_move_guide.hide_guide()
 	if initial_scan_energy >= 0:
-		_scan_energy = clampi(initial_scan_energy, 0, SCAN_CAPACITY)
+		_scan_energy = clampi(initial_scan_energy, 0, _scan_threshold)
 	current_level_index = clampi(
 		level_index,
 		0,
@@ -805,25 +814,11 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	_completion_emitted = false
 	set_session_paused(false)
 	_reset_timer()
-	var level: Dictionary = GreenSweeperLevels.PLAYABLE_LEVELS[current_level_index].duplicate(true)
-	level["first_move_guide"] = bool(level.get("first_move_guide", false)) \
-			and _first_move_guide_enabled
-	_pending_opening_assist_mode = _take_opening_assist_mode(current_level_index)
-	board.set_opening_assist_mode(_pending_opening_assist_mode)
-	board.load_level(level)
+	_load_current_level()
 	board.scale = Vector2.ONE
 	board.set_interaction_enabled(true)
 	_initialize_scan_ability()
-	subtitle_label.text = tr("TXT_0095") % [
-		board.level_number,
-		tr(board.level_name),
-	]
-	level_summary_label.text = tr("TXT_0099") % [
-		board.column_count,
-		board.row_count,
-		tr("TXT_0102") if board.topology == &"hex_pointy_odd_r" else tr("TXT_0101"),
-		board.core_count,
-	]
+	_refresh_level_summary()
 	_on_pollution_nodes_changed(
 		board.cleansed_pollution_node_count,
 		board.pollution_node_count
@@ -855,9 +850,8 @@ func restart_level() -> void:
 	_tutorial_number_index = -1
 	_tutorial_target_index = -1
 	_tutorial_last_revealed_index = -1
-	_pending_opening_assist_mode = _take_opening_assist_mode(current_level_index)
-	board.set_opening_assist_mode(_pending_opening_assist_mode)
-	board.new_game()
+	_load_current_level()
+	_refresh_level_summary()
 	_initialize_scan_ability()
 	if not _active_mechanic_guide_id.is_empty():
 		board.set_tooltips_enabled(false)
@@ -867,6 +861,16 @@ func restart_level() -> void:
 		board.clear_guide_cell()
 	_refresh_instructions()
 	_refresh_first_move_guide()
+
+
+func _load_current_level() -> void:
+	_round_difficulty = difficulty
+	var level := GreenSweeperLevels.get_level_by_number(current_level_index + 1, difficulty)
+	level["first_move_guide"] = bool(level.get("first_move_guide", false)) \
+			and _first_move_guide_enabled
+	_pending_opening_assist_mode = _take_opening_assist_mode(current_level_index)
+	board.set_opening_assist_mode(_pending_opening_assist_mode)
+	board.load_level(level)
 
 
 func _refresh_active_mechanic_guide_target() -> void:
@@ -879,14 +883,15 @@ func _refresh_active_mechanic_guide_target() -> void:
 
 
 func _take_opening_assist_mode(level_index: int) -> int:
-	if level_index < ADAPTIVE_ASSIST_FIRST_LEVEL_INDEX \
-			or level_index >= GreenSweeperLevels.PLAYABLE_LEVELS.size():
-		return MinesweeperBoard.OpeningAssist.NONE
-	var early_loss_streak := int(_early_loss_streaks.get(level_index, 0))
-	if early_loss_streak >= EARLY_LOSS_STREAK_THRESHOLD:
-		return MinesweeperBoard.OpeningAssist.OPEN_REGION
-	var first_click_streak := int(_first_click_mine_streaks.get(level_index, 0))
-	if first_click_streak >= FIRST_CLICK_MINE_STREAK_THRESHOLD:
+	if level_index >= ADAPTIVE_ASSIST_FIRST_LEVEL_INDEX \
+			and level_index < GreenSweeperLevels.PLAYABLE_LEVELS.size():
+		var early_loss_streak := int(_early_loss_streaks.get(level_index, 0))
+		if early_loss_streak >= EARLY_LOSS_STREAK_THRESHOLD:
+			return MinesweeperBoard.OpeningAssist.OPEN_REGION
+		var first_click_streak := int(_first_click_mine_streaks.get(level_index, 0))
+		if first_click_streak >= FIRST_CLICK_MINE_STREAK_THRESHOLD:
+			return MinesweeperBoard.OpeningAssist.SAFE_FIRST
+	if difficulty == GreenSweeperLevels.Difficulty.NORMAL:
 		return MinesweeperBoard.OpeningAssist.SAFE_FIRST
 	return MinesweeperBoard.OpeningAssist.NONE
 
@@ -931,6 +936,7 @@ func set_operation_mode(mode: int) -> void:
 	_operation_mode = 1 if mode == 1 else 0
 	land_board.set_operation_mode(_operation_mode)
 	ocean_board.set_operation_mode(_operation_mode)
+	first_move_guide.set_keyboard_mode(_operation_mode == 1)
 	_refresh_scan_ui()
 	_refresh_first_move_guide()
 
@@ -939,19 +945,22 @@ func get_operation_mode() -> int:
 	return _operation_mode
 
 
+func _refresh_level_summary() -> void:
+	var level := GreenSweeperLevels.get_level_by_number(current_level_index + 1, _round_difficulty)
+	var size: Vector2i = level["size"]
+	subtitle_label.text = tr("TXT_0095") % [level["number"], tr(str(level["name"]))]
+	level_summary_label.text = tr("TXT_0099") % [
+		size.x,
+		size.y,
+		tr("TXT_0102") if level.get("topology", &"square") == &"hex_pointy_odd_r" else tr("TXT_0101"),
+		level["core_count"],
+	]
+
+
 func refresh_localized_interface() -> void:
 	if not is_instance_valid(board):
 		return
-	subtitle_label.text = tr("TXT_0095") % [
-		board.level_number,
-		tr(board.level_name),
-	]
-	level_summary_label.text = tr("TXT_0099") % [
-		board.column_count,
-		board.row_count,
-		tr("TXT_0102") if board.topology == &"hex_pointy_odd_r" else tr("TXT_0101"),
-		board.core_count,
-	]
+	_refresh_level_summary()
 	_refresh_instructions()
 	_refresh_scan_ui()
 	_on_pollution_nodes_changed(
@@ -1067,11 +1076,28 @@ func _on_sprout_greeting_completed(guide_id: StringName) -> void:
 
 
 func _on_sprout_scan_intro_completed(guide_id: StringName) -> void:
-	if guide_id != &"eco_scan" or _tutorial_step != TutorialStep.SCAN_INTRO:
+	if guide_id != &"eco_scan" or _tutorial_step != TutorialStep.SCAN_INTRO \
+			or _scan_tutorial_pending:
 		return
 	_active_mechanic_guide_id = &""
 	_revalidate_tutorial_frontier()
 	_refresh_first_move_guide()
+
+
+func _show_scan_tutorial_guide() -> void:
+	_scan_tutorial_pending = true
+	_active_mechanic_guide_id = &"eco_scan"
+	board.set_interaction_enabled(false)
+	board.set_tooltips_enabled(false)
+	land_tabletop_actors.set_scan_paused(_session_paused)
+	first_move_guide.show_dialogue(
+		&"eco_scan",
+		SCAN_GUIDE["pages"],
+		_operation_mode == 1,
+		_mechanic_guide_target(&"eco_scan")
+	)
+	first_move_guide.set_dialogue_requires_action(true)
+	_refresh_scan_ui()
 
 
 func _show_level_mechanic_guide() -> void:
@@ -1090,6 +1116,9 @@ func _request_mechanic_guide(guide_data: Dictionary) -> void:
 	if first_move_guide.visible:
 		if guide_id not in _queued_mechanic_guides:
 			_queued_mechanic_guides.append(guide_id)
+		return
+	if guide_id == &"eco_scan" and board.level_number == 1:
+		_show_scan_tutorial_guide()
 		return
 	_active_mechanic_guide_id = guide_id
 	board.set_tooltips_enabled(false)
@@ -1119,7 +1148,7 @@ func _mechanic_guide_target(guide_id: StringName) -> Variant:
 
 
 func _on_board_interacted() -> void:
-	if _active_mechanic_guide_id.is_empty() \
+	if _scan_tutorial_pending or _active_mechanic_guide_id.is_empty() \
 			or not first_move_guide.is_dialogue_mode():
 		return
 	first_move_guide.complete_dialogue()
@@ -1129,6 +1158,8 @@ func _on_mechanic_dialogue_completed(guide_id: StringName) -> void:
 	if guide_id == &"sprout_greeting":
 		return
 	if guide_id.is_empty():
+		return
+	if guide_id == &"eco_scan" and _scan_tutorial_pending:
 		return
 	_seen_mechanic_guides[guide_id] = true
 	mechanic_guide_completed.emit(guide_id)
@@ -1234,13 +1265,7 @@ func _refresh_first_move_guide() -> void:
 			show_next = true
 		TutorialStep.SCAN_INTRO:
 			if _scan_phase == ScanPhase.READY:
-				_active_mechanic_guide_id = &"eco_scan"
-				first_move_guide.show_dialogue(
-					&"eco_scan",
-					SCAN_GUIDE.get("pages", []),
-					_operation_mode == 1,
-					_mechanic_guide_target(&"eco_scan")
-				)
+				_show_scan_tutorial_guide()
 				return
 			_tutorial_step = TutorialStep.MARK_CORE
 			_refresh_first_move_guide()
@@ -1335,10 +1360,14 @@ func _on_chord_completed(_cell_index: int, newly_revealed_count: int) -> void:
 
 
 func _clear_scan_ability() -> void:
+	if _scan_tutorial_pending:
+		_active_mechanic_guide_id = &""
+		first_move_guide.hide_guide()
+	_scan_tutorial_pending = false
+	_scan_tutorial_bonus_pending = false
 	if is_instance_valid(board):
 		board.set_scan_target_mode(false)
 	_scan_phase = ScanPhase.INACTIVE
-	_scan_threshold = SCAN_CAPACITY
 	_ordinary_reveal_seen = false
 	_scan_target_index = -1
 	_scan_target_global_position = Vector2.ZERO
@@ -1354,7 +1383,6 @@ func _clear_scan_ability() -> void:
 
 
 func _initialize_scan_ability() -> void:
-	_scan_threshold = SCAN_CAPACITY
 	_scan_energy = clampi(_scan_energy, 0, _scan_threshold)
 	_ordinary_reveal_seen = false
 	_scan_target_index = -1
@@ -1387,7 +1415,11 @@ func _award_scan_energy() -> void:
 		or _scan_energy >= _scan_threshold
 	):
 		return
-	_scan_energy += 1
+	if _scan_tutorial_bonus_pending:
+		_scan_tutorial_bonus_pending = false
+		_scan_energy = _scan_threshold
+	else:
+		_scan_energy += 1
 	scan_energy_changed.emit(_scan_energy)
 	if (
 		_ordinary_reveal_seen
@@ -1417,9 +1449,15 @@ func _request_scan_mode() -> void:
 		_refresh_scan_ui()
 		return
 	_scan_phase = ScanPhase.TARGETING
+	if _scan_tutorial_pending:
+		board.set_interaction_enabled(true)
+		first_move_guide.visible = false
 	board.set_scan_target_mode(true)
 	if not board.scan_target_mode:
 		_scan_phase = ScanPhase.READY
+		if _scan_tutorial_pending:
+			board.set_interaction_enabled(false)
+			first_move_guide.visible = not _session_paused
 		_refresh_scan_ui()
 		return
 	land_tabletop_actors.begin_scan_targeting()
@@ -1461,6 +1499,11 @@ func _on_scan_completed(
 	_scan_target_index = -1
 	land_tabletop_actors.set_scan_meter(0, _scan_threshold, false, false)
 	land_tabletop_actors.play_scan_result(result, _scan_target_global_position)
+	if _scan_tutorial_pending:
+		_scan_tutorial_pending = false
+		_scan_tutorial_bonus_pending = board.game_state == MinesweeperBoard.GameState.PLAYING
+		first_move_guide.set_dialogue_requires_action(false)
+		first_move_guide.complete_dialogue()
 	_refresh_scan_ui()
 
 
@@ -1471,12 +1514,20 @@ func _cancel_scan_targeting() -> void:
 	_scan_phase = ScanPhase.READY
 	_scan_target_index = -1
 	land_tabletop_actors.cancel_scan_targeting()
+	if _scan_tutorial_pending:
+		board.set_interaction_enabled(false)
+		first_move_guide.visible = not _session_paused
 	_refresh_scan_ui()
 
 
 func _finish_scan_ability() -> void:
 	if _scan_phase == ScanPhase.INACTIVE:
 		return
+	_scan_tutorial_bonus_pending = false
+	if _scan_tutorial_pending:
+		_scan_tutorial_pending = false
+		_active_mechanic_guide_id = &""
+		first_move_guide.hide_guide()
 	board.set_scan_target_mode(false)
 	_scan_phase = ScanPhase.FINISHED
 	_scan_target_index = -1
@@ -1516,6 +1567,9 @@ func _refresh_scan_ui() -> void:
 	land_tabletop_actors.set_scan_activation_enabled(
 		activation_enabled,
 		tooltip
+	)
+	land_tabletop_actors.set_scan_tutorial_focus(
+		_scan_tutorial_pending and not _session_paused
 	)
 	if is_instance_valid(board):
 		_refresh_instructions()
@@ -1560,6 +1614,12 @@ func get_scan_phase() -> int:
 	return _scan_phase
 
 
+func is_round_live() -> bool:
+	return is_instance_valid(board) and board.game_state in [
+		MinesweeperBoard.GameState.READY, MinesweeperBoard.GameState.PLAYING,
+	]
+
+
 func get_scan_energy() -> int:
 	return _scan_energy
 
@@ -1582,13 +1642,7 @@ func _on_tutorial_next_requested() -> void:
 		TutorialStep.NUMBER_INFO:
 			if _scan_phase == ScanPhase.READY:
 				_tutorial_step = TutorialStep.SCAN_INTRO
-				_active_mechanic_guide_id = &"eco_scan"
-				first_move_guide.show_dialogue(
-					&"eco_scan",
-					SCAN_GUIDE.get("pages", []),
-					_operation_mode == 1,
-					_mechanic_guide_target(&"eco_scan")
-				)
+				_show_scan_tutorial_guide()
 				return
 			_revalidate_tutorial_frontier()
 			_refresh_first_move_guide()
@@ -1602,6 +1656,8 @@ func _on_tutorial_next_requested() -> void:
 
 func _on_tutorial_exit_requested() -> void:
 	if board.level_number != 1:
+		return
+	if _scan_tutorial_pending:
 		return
 	_tutorial_dismissed_for_session = true
 	_tutorial_step = TutorialStep.INACTIVE
@@ -1743,9 +1799,12 @@ func set_session_paused(paused: bool) -> void:
 		_pause_timer()
 	else:
 		_resume_timer_if_playing()
-	board.set_interaction_enabled(not paused)
+	var scan_intro_reading := _scan_tutorial_pending and _scan_phase != ScanPhase.TARGETING
+	board.set_interaction_enabled(not paused and not scan_intro_reading)
 	board.set_tooltips_enabled(not paused and not guide_active)
-	land_tabletop_actors.set_scan_paused(paused or guide_active)
+	land_tabletop_actors.set_scan_paused(paused or (guide_active and not _scan_tutorial_pending))
+	if _scan_tutorial_pending:
+		first_move_guide.visible = not paused and _scan_phase == ScanPhase.READY
 	pause_overlay.visible = paused
 	_refresh_scan_ui()
 	if paused:

@@ -1043,12 +1043,24 @@ text = "TXT_0071"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="SelectedLevelRulesLabel" type="Label" parent="LevelSelect/LevelInfoRoot"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 650.0
+offset_top = 25.0
+offset_right = 860.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.1059, 0.302, 0.176, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="LevelSelectHint" type="Label" parent="LevelSelect/LevelInfoRoot"]
 layout_mode = 0
 offset_left = 660.0
-offset_top = 30.0
+offset_top = 58.0
 offset_right = 850.0
-offset_bottom = 90.0
+offset_bottom = 100.0
 theme_override_colors/font_color = Color(0.3569, 0.2863, 0.2078, 0.9)
 theme_override_font_sizes/font_size = 13
 text = "TXT_0072"
@@ -1139,13 +1151,13 @@ theme_override_styles/panel = SubResource("StyleBox_panel")
 [node name="Margin" type="MarginContainer" parent="Settings/Center/Panel" unique_id=1166118933]
 layout_mode = 2
 theme_override_constants/margin_left = 54
-theme_override_constants/margin_top = 46
+theme_override_constants/margin_top = 28
 theme_override_constants/margin_right = 54
-theme_override_constants/margin_bottom = 46
+theme_override_constants/margin_bottom = 28
 
 [node name="VBox" type="VBoxContainer" parent="Settings/Center/Panel/Margin" unique_id=1669362670]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 9
 
 [node name="Title" type="Label" parent="Settings/Center/Panel/Margin/VBox" unique_id=1053242006]
 layout_mode = 2
@@ -1232,6 +1244,23 @@ theme_override_font_sizes/font_size = 17
 text = "TXT_0025"
 
 [node name="OperationModeOption" type="OptionButton" parent="Settings/Center/Panel/Margin/VBox/OperationModeRow" unique_id=631579745]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Settings/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="DifficultyTitle" type="Label" parent="Settings/Center/Panel/Margin/VBox/DifficultyRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "TXT_0959"
+
+[node name="DifficultyOption" type="OptionButton" parent="Settings/Center/Panel/Margin/VBox/DifficultyRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2

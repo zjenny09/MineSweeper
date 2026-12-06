@@ -322,7 +322,7 @@ func _rebuild_sphere(face_count: int) -> void:
 	_build_shared_edges()
 	_connect_neighbors_from_shared_edges()
 	_active_face_count = _faces.size()
-	_validate_topology()
+	_validate_topology(requested_face_count)
 
 
 func _create_generated_sphere(face_count: int) -> bool:
@@ -466,8 +466,8 @@ func _point_key(point: Vector3) -> String:
 	]
 
 
-func _validate_topology() -> void:
-	if _faces.size() != _active_face_count:
+func _validate_topology(requested_face_count: int) -> void:
+	if _faces.size() != requested_face_count:
 		push_error("Sky sphere face count does not match the selected structure.")
 	var pentagon_count := 0
 	var hexagon_count := 0
@@ -480,9 +480,8 @@ func _validate_topology() -> void:
 			hexagon_count += 1
 		if side_count not in [5, 6] or neighbor_count != side_count:
 			push_error("Sky sphere faces must be pentagons or hexagons with matching adjacency.")
-	if _active_face_count == BASE_FACE_COUNT \
-			and (pentagon_count != 12 or hexagon_count != 20):
-		push_error("Base sky sphere topology is not a truncated icosahedron.")
+	if pentagon_count != 12 or hexagon_count != requested_face_count - 12:
+		push_error("Sky sphere must contain twelve pentagons and hexagons for its remaining faces.")
 	for edge in _shared_edges:
 		if (edge["faces"] as Array).size() != 2:
 			push_error("Sky sphere contains a non-shared edge.")

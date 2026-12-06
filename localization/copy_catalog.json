@@ -40,7 +40,7 @@
         "scenes/main.tscn:1487",
         "scenes/shell.tscn:818",
         "scenes/sky_level_15_prototype.tscn:1309",
-        "scripts/shell.gd:1406"
+        "scripts/shell.gd:1411"
       ],
       "note": "",
       "review": "待复核"
@@ -56,7 +56,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1400"
+        "scripts/shell.gd:1405"
       ],
       "note": "",
       "review": "待复核"
@@ -96,7 +96,7 @@
         "scenes/main.tscn:1538",
         "scenes/shell.tscn:1154",
         "scenes/sky_level_15_prototype.tscn:1348",
-        "scenes/universe_endless.tscn:329"
+        "scenes/universe_endless.tscn:328"
       ],
       "note": "",
       "review": "待复核"
@@ -123,7 +123,7 @@
         "scenes/main.tscn:1589",
         "scenes/shell.tscn:799",
         "scenes/sky_level_15_prototype.tscn:1387",
-        "scenes/universe_endless.tscn:344"
+        "scenes/universe_endless.tscn:343"
       ],
       "note": "",
       "review": "待复核"
@@ -136,7 +136,7 @@
       "en": "Play your first game to enable Continue",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1407"
+        "scripts/shell.gd:1412"
       ],
       "note": "",
       "review": "待复核"
@@ -149,7 +149,7 @@
       "en": "Regenerate the last level you played",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1404"
+        "scripts/shell.gd:1409"
       ],
       "note": "",
       "review": "待复核"
@@ -216,7 +216,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1468"
+        "scripts/shell.gd:1478"
       ],
       "note": "",
       "review": "待复核"
@@ -244,7 +244,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1471"
+        "scripts/shell.gd:1481"
       ],
       "note": "",
       "review": "待复核"
@@ -257,8 +257,8 @@
       "en": "On",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1469",
-        "scripts/shell.gd:1472"
+        "scripts/shell.gd:1479",
+        "scripts/shell.gd:1482"
       ],
       "note": "",
       "review": "待复核"
@@ -271,8 +271,8 @@
       "en": "Off",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1469",
-        "scripts/shell.gd:1472"
+        "scripts/shell.gd:1479",
+        "scripts/shell.gd:1482"
       ],
       "note": "",
       "review": "待复核"
@@ -298,7 +298,7 @@
       "en": "Windowed (1280 × 720)",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1412"
+        "scripts/shell.gd:1417"
       ],
       "note": "",
       "review": "待复核"
@@ -311,7 +311,7 @@
       "en": "Maximized Window",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1413"
+        "scripts/shell.gd:1418"
       ],
       "note": "",
       "review": "待复核"
@@ -324,7 +324,7 @@
       "en": "Borderless Fullscreen",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1414"
+        "scripts/shell.gd:1419"
       ],
       "note": "",
       "review": "待复核"
@@ -350,7 +350,7 @@
       "en": "Mouse",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1417"
+        "scripts/shell.gd:1422"
       ],
       "note": "",
       "review": "待复核"
@@ -363,7 +363,7 @@
       "en": "Keyboard Controls",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1419"
+        "scripts/shell.gd:1424"
       ],
       "note": "",
       "review": "待复核"
@@ -376,7 +376,7 @@
       "en": "Language",
       "placeholders": [],
       "sources": [
-        "scenes/shell.tscn:1249"
+        "scenes/shell.tscn:1266"
       ],
       "note": "",
       "review": "待复核"
@@ -389,7 +389,7 @@
       "en": "Simplified Chinese",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1424"
+        "scripts/shell.gd:1434"
       ],
       "note": "",
       "review": "待复核"
@@ -402,7 +402,7 @@
       "en": "Settings save automatically · Landscape baseline: 1280 × 720 · Controls mode applies only to Land, Ocean, and Sky",
       "placeholders": [],
       "sources": [
-        "scenes/shell.tscn:1262"
+        "scenes/shell.tscn:1279"
       ],
       "note": "",
       "review": "待复核"
@@ -442,7 +442,7 @@
       "en": "Back to Welcome Screen",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:339"
+        "scenes/universe_endless.tscn:338"
       ],
       "note": "",
       "review": "待复核"
@@ -454,12 +454,7 @@
       "zh_CN": "返回关卡",
       "en": "Back to Level",
       "placeholders": [],
-      "sources": [
-        "scenes/shell.tscn:1077",
-        "scripts/shell.gd:498",
-        "scripts/shell.gd:772",
-        "scripts/shell.gd:1502"
-      ],
+      "sources": [],
       "note": "",
       "review": "待复核"
     },
@@ -485,7 +480,7 @@
       "en": "Back to Land",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:329"
+        "scripts/shell.gd:330"
       ],
       "note": "",
       "review": "待复核"
@@ -498,7 +493,7 @@
       "en": "Back to Ocean",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:322"
+        "scripts/shell.gd:323"
       ],
       "note": "",
       "review": "待复核"
@@ -511,9 +506,9 @@
       "en": "Back to Sky",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:246",
-        "scenes/universe_endless.tscn:400",
-        "scripts/shell.gd:336"
+        "scenes/universe_endless.tscn:245",
+        "scenes/universe_endless.tscn:399",
+        "scripts/shell.gd:337"
       ],
       "note": "",
       "review": "待复核"
@@ -527,7 +522,7 @@
       "placeholders": [],
       "sources": [
         "scenes/shell.tscn:1107",
-        "scripts/shell.gd:338"
+        "scripts/shell.gd:339"
       ],
       "note": "",
       "review": "待复核"
@@ -541,7 +536,7 @@
       "placeholders": [],
       "sources": [
         "scenes/shell.tscn:1099",
-        "scripts/shell.gd:331"
+        "scripts/shell.gd:332"
       ],
       "note": "",
       "review": "待复核"
@@ -554,8 +549,8 @@
       "en": "Enter Universe Chapter",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:495",
-        "scripts/sky_level_prototype.gd:656"
+        "scripts/sky_level_prototype.gd:499",
+        "scripts/sky_level_prototype.gd:664"
       ],
       "note": "",
       "review": "待复核"
@@ -568,7 +563,7 @@
       "en": "Enter the Endless Universe",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:324"
+        "scripts/shell.gd:325"
       ],
       "note": "",
       "review": "待复核"
@@ -581,7 +576,7 @@
       "en": "← Land",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:328"
+        "scripts/shell.gd:329"
       ],
       "note": "",
       "review": "待复核"
@@ -594,7 +589,7 @@
       "en": "← Ocean",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:321"
+        "scripts/shell.gd:322"
       ],
       "note": "",
       "review": "待复核"
@@ -607,7 +602,7 @@
       "en": "← Sky",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:335"
+        "scripts/shell.gd:336"
       ],
       "note": "",
       "review": "待复核"
@@ -620,7 +615,7 @@
       "en": "Ocean →",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:337"
+        "scripts/shell.gd:338"
       ],
       "note": "",
       "review": "待复核"
@@ -633,7 +628,7 @@
       "en": "Sky →",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:330"
+        "scripts/shell.gd:331"
       ],
       "note": "",
       "review": "待复核"
@@ -646,7 +641,7 @@
       "en": "Universe →",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:323"
+        "scripts/shell.gd:324"
       ],
       "note": "",
       "review": "待复核"
@@ -685,8 +680,8 @@
       "en": "Next\nChapter",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:994",
-        "scripts/main.gd:1822"
+        "scripts/main.gd:1003",
+        "scripts/main.gd:1881"
       ],
       "note": "",
       "review": "待复核"
@@ -699,10 +694,10 @@
       "en": "Next Level",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1000",
-        "scripts/main.gd:1830",
-        "scripts/sky_level_prototype.gd:493",
-        "scripts/sky_level_prototype.gd:654"
+        "scripts/main.gd:1009",
+        "scripts/main.gd:1889",
+        "scripts/sky_level_prototype.gd:497",
+        "scripts/sky_level_prototype.gd:662"
       ],
       "note": "",
       "review": "待复核"
@@ -715,8 +710,8 @@
       "en": "Back to\nMap",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:997",
-        "scripts/main.gd:1826"
+        "scripts/main.gd:1006",
+        "scripts/main.gd:1885"
       ],
       "note": "",
       "review": "待复核"
@@ -730,7 +725,7 @@
       "placeholders": [],
       "sources": [
         "scenes/shell.tscn:928",
-        "scripts/shell.gd:333"
+        "scripts/shell.gd:334"
       ],
       "note": "",
       "review": "待复核"
@@ -743,7 +738,7 @@
       "en": "Ocean Expedition",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:326"
+        "scripts/shell.gd:327"
       ],
       "note": "",
       "review": "待复核"
@@ -756,7 +751,7 @@
       "en": "Sky Expedition",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:319"
+        "scripts/shell.gd:320"
       ],
       "note": "",
       "review": "待复核"
@@ -812,7 +807,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1315"
+        "scripts/shell.gd:1325"
       ],
       "note": "",
       "review": "待复核"
@@ -828,7 +823,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1221"
+        "scripts/shell.gd:1214"
       ],
       "note": "",
       "review": "待复核"
@@ -844,7 +839,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/shell.gd:1118"
+        "scripts/shell.gd:1111"
       ],
       "note": "",
       "review": "待复核"
@@ -872,7 +867,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1332"
+        "scripts/shell.gd:1342"
       ],
       "note": "",
       "review": "待复核"
@@ -898,7 +893,7 @@
       "en": "Locked",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1325"
+        "scripts/shell.gd:1335"
       ],
       "note": "",
       "review": "待复核"
@@ -911,7 +906,7 @@
       "en": "Unlocked",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1331"
+        "scripts/shell.gd:1341"
       ],
       "note": "",
       "review": "待复核"
@@ -924,7 +919,7 @@
       "en": "In Progress",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1329"
+        "scripts/shell.gd:1339"
       ],
       "note": "",
       "review": "待复核"
@@ -937,7 +932,7 @@
       "en": "Completed",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1327"
+        "scripts/shell.gd:1337"
       ],
       "note": "",
       "review": "待复核"
@@ -952,7 +947,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/shell.gd:1335"
+        "scripts/shell.gd:1345"
       ],
       "note": "",
       "review": "待复核"
@@ -966,7 +961,7 @@
       "placeholders": [],
       "sources": [
         "scenes/shell.tscn:1042",
-        "scripts/shell.gd:1337",
+        "scripts/shell.gd:1347",
         "scripts/ui_help_catalog.gd:325"
       ],
       "note": "",
@@ -994,7 +989,7 @@
       "placeholders": [],
       "sources": [
         "scripts/land_sticker_sets.gd:5",
-        "scripts/level_data.gd:6"
+        "scripts/level_data.gd:12"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -1008,7 +1003,7 @@
       "placeholders": [],
       "sources": [
         "scripts/land_sticker_sets.gd:6",
-        "scripts/level_data.gd:14"
+        "scripts/level_data.gd:20"
       ],
       "note": "",
       "review": "待复核"
@@ -1022,7 +1017,7 @@
       "placeholders": [],
       "sources": [
         "scripts/land_sticker_sets.gd:7",
-        "scripts/level_data.gd:22"
+        "scripts/level_data.gd:28"
       ],
       "note": "",
       "review": "待复核"
@@ -1036,7 +1031,7 @@
       "placeholders": [],
       "sources": [
         "scripts/land_sticker_sets.gd:8",
-        "scripts/level_data.gd:32"
+        "scripts/level_data.gd:38"
       ],
       "note": "",
       "review": "待复核"
@@ -1062,7 +1057,7 @@
       "en": "Deep Forest",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:52"
+        "scripts/level_data.gd:58"
       ],
       "note": "",
       "review": "待复核"
@@ -1075,7 +1070,7 @@
       "en": "Ancient Grove",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:63"
+        "scripts/level_data.gd:69"
       ],
       "note": "",
       "review": "待复核"
@@ -1088,7 +1083,7 @@
       "en": "Seagrass",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:83"
+        "scripts/level_data.gd:89"
       ],
       "note": "",
       "review": "待复核"
@@ -1101,7 +1096,7 @@
       "en": "Coral Reef",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:92"
+        "scripts/level_data.gd:98"
       ],
       "note": "",
       "review": "待复核"
@@ -1114,7 +1109,7 @@
       "en": "Sea Anemone",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:74"
+        "scripts/level_data.gd:80"
       ],
       "note": "",
       "review": "待复核"
@@ -1127,7 +1122,7 @@
       "en": "Jellyfish",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:105"
+        "scripts/level_data.gd:111"
       ],
       "note": "",
       "review": "待复核"
@@ -1140,7 +1135,7 @@
       "en": "Fish Shoal",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:125"
+        "scripts/level_data.gd:131"
       ],
       "note": "",
       "review": "待复核"
@@ -1153,7 +1148,7 @@
       "en": "Ocean Trench",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:146"
+        "scripts/level_data.gd:152"
       ],
       "note": "",
       "review": "待复核"
@@ -1166,7 +1161,7 @@
       "en": "Whale Fall",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:168"
+        "scripts/level_data.gd:174"
       ],
       "note": "",
       "review": "待复核"
@@ -1179,7 +1174,7 @@
       "en": "Cloud Crown",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:196"
+        "scripts/level_data.gd:202"
       ],
       "note": "",
       "review": "待复核"
@@ -1192,7 +1187,7 @@
       "en": "Wind Ring",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:205"
+        "scripts/level_data.gd:211"
       ],
       "note": "",
       "review": "待复核"
@@ -1205,7 +1200,7 @@
       "en": "Rainbow Bridge",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:214"
+        "scripts/level_data.gd:220"
       ],
       "note": "",
       "review": "待复核"
@@ -1218,7 +1213,7 @@
       "en": "Floating Isles",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:225"
+        "scripts/level_data.gd:231"
       ],
       "note": "",
       "review": "待复核"
@@ -1231,7 +1226,7 @@
       "en": "Cloud Ridge",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:236"
+        "scripts/level_data.gd:242"
       ],
       "note": "",
       "review": "待复核"
@@ -1244,7 +1239,7 @@
       "en": "Storm Eye",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:249"
+        "scripts/level_data.gd:255"
       ],
       "note": "",
       "review": "待复核"
@@ -1257,7 +1252,7 @@
       "en": "Sky Palace",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:263"
+        "scripts/level_data.gd:269"
       ],
       "note": "",
       "review": "待复核"
@@ -1286,10 +1281,9 @@
         "%s"
       ],
       "sources": [
-        "scripts/main.gd:817",
-        "scripts/main.gd:945",
-        "scripts/sky_level_prototype.gd:424",
-        "scripts/sky_level_prototype.gd:467"
+        "scripts/main.gd:951",
+        "scripts/sky_level_prototype.gd:415",
+        "scripts/sky_level_prototype.gd:471"
       ],
       "note": "",
       "review": "待复核"
@@ -1316,9 +1310,7 @@
       "zh_CN": "第15关 · 云冠",
       "en": "Level 15 · Cloud Crown",
       "placeholders": [],
-      "sources": [
-        "scripts/sky_level_prototype.gd:306"
-      ],
+      "sources": [],
       "note": "",
       "review": "待复核"
     },
@@ -1348,8 +1340,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:821",
-        "scripts/main.gd:949"
+        "scripts/main.gd:952"
       ],
       "note": "",
       "review": "待复核"
@@ -1366,8 +1357,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_level_prototype.gd:425",
-        "scripts/sky_level_prototype.gd:471"
+        "scripts/sky_level_prototype.gd:416",
+        "scripts/sky_level_prototype.gd:475"
       ],
       "note": "",
       "review": "待复核"
@@ -1380,8 +1371,7 @@
       "en": "Board",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:824",
-        "scripts/main.gd:952"
+        "scripts/main.gd:955"
       ],
       "note": "",
       "review": "待复核"
@@ -1394,8 +1384,7 @@
       "en": "Hex Board",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:824",
-        "scripts/main.gd:952"
+        "scripts/main.gd:955"
       ],
       "note": "",
       "review": "待复核"
@@ -1408,7 +1397,6 @@
       "en": "12 Pentagons + 20 Hexagons\nPollution Cores 6",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:307",
         "scripts/sky_prototype_host.gd:61"
       ],
       "note": "",
@@ -1422,7 +1410,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:199"
+        "scripts/level_data.gd:205"
       ],
       "note": "",
       "review": "待复核"
@@ -1435,7 +1423,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:208"
+        "scripts/level_data.gd:214"
       ],
       "note": "",
       "review": "待复核"
@@ -1448,7 +1436,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:217"
+        "scripts/level_data.gd:223"
       ],
       "note": "",
       "review": "待复核"
@@ -1461,7 +1449,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:228"
+        "scripts/level_data.gd:234"
       ],
       "note": "",
       "review": "待复核"
@@ -1474,7 +1462,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:239"
+        "scripts/level_data.gd:245"
       ],
       "note": "",
       "review": "待复核"
@@ -1487,7 +1475,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:252"
+        "scripts/level_data.gd:258"
       ],
       "note": "",
       "review": "待复核"
@@ -1500,7 +1488,7 @@
       "en": "Cloud Sphere",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:266"
+        "scripts/level_data.gd:272"
       ],
       "note": "",
       "review": "待复核"
@@ -1515,8 +1503,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_level_prototype.gd:396",
-        "scripts/sky_level_prototype.gd:466"
+        "scripts/sky_level_prototype.gd:400",
+        "scripts/sky_level_prototype.gd:470"
       ],
       "note": "",
       "review": "待复核"
@@ -1579,7 +1567,7 @@
       "en": "Reveal every safe cell\nRestore the ecology",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1907"
+        "scripts/main.gd:1966"
       ],
       "note": "",
       "review": "待复核"
@@ -1595,7 +1583,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1902"
+        "scripts/main.gd:1961"
       ],
       "note": "",
       "review": "待复核"
@@ -1611,7 +1599,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1897",
+        "scripts/main.gd:1956",
         "scripts/ui_help_catalog.gd:63"
       ],
       "note": "",
@@ -1625,7 +1613,7 @@
       "en": "Identify two buoy groups · Two mines each\nAny buoy crossing the boundary means failure",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1892"
+        "scripts/main.gd:1951"
       ],
       "note": "",
       "review": "待复核"
@@ -1638,7 +1626,7 @@
       "en": "Clear both rings\nResolve cells around the center",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1884"
+        "scripts/main.gd:1943"
       ],
       "note": "",
       "review": "待复核"
@@ -1651,7 +1639,7 @@
       "en": "Drifting Mines Intercepted\nContinue clearing the remaining safe cells",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1916"
+        "scripts/main.gd:1975"
       ],
       "note": "",
       "review": "待复核"
@@ -1664,8 +1652,8 @@
       "en": "Drifting Source Purified\nContinue clearing the remaining pollution",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1882",
-        "scripts/main.gd:1921"
+        "scripts/main.gd:1941",
+        "scripts/main.gd:1980"
       ],
       "note": "",
       "review": "待复核"
@@ -1681,7 +1669,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1927",
+        "scripts/main.gd:1986",
         "scripts/ui_help_catalog.gd:133",
         "scripts/ui_help_catalog.gd:174"
       ],
@@ -1696,9 +1684,8 @@
       "en": "Reveal every safe cloud face",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:308",
-        "scripts/sky_level_prototype.gd:430",
-        "scripts/sky_level_prototype.gd:487"
+        "scripts/sky_level_prototype.gd:421",
+        "scripts/sky_level_prototype.gd:491"
       ],
       "note": "",
       "review": "待复核"
@@ -1726,8 +1713,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_level_prototype.gd:433",
-        "scripts/sky_level_prototype.gd:710"
+        "scripts/sky_level_prototype.gd:424",
+        "scripts/sky_level_prototype.gd:725"
       ],
       "note": "",
       "review": "待复核"
@@ -1743,8 +1730,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_level_prototype.gd:479",
-        "scripts/sky_level_prototype.gd:636",
+        "scripts/sky_level_prototype.gd:483",
+        "scripts/sky_level_prototype.gd:644",
         "scripts/ui_help_catalog.gd:221",
         "scripts/ui_help_catalog.gd:260"
       ],
@@ -1759,8 +1746,8 @@
       "en": "Reveal every safe cloud face\nBreeze and Shield may help",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:437",
-        "scripts/sky_level_prototype.gd:483"
+        "scripts/sky_level_prototype.gd:428",
+        "scripts/sky_level_prototype.gd:487"
       ],
       "note": "",
       "review": "待复核"
@@ -1773,8 +1760,8 @@
       "en": "Reveal every safe cloud face\nA Breeze may lend a hand",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:439",
-        "scripts/sky_level_prototype.gd:485"
+        "scripts/sky_level_prototype.gd:430",
+        "scripts/sky_level_prototype.gd:489"
       ],
       "note": "",
       "review": "待复核"
@@ -1790,8 +1777,8 @@
         "scenes/main.tscn:271",
         "scenes/main.tscn:857",
         "scenes/sky_level_15_prototype.tscn:839",
-        "scripts/main.gd:983",
-        "scripts/main.gd:1798"
+        "scripts/main.gd:992",
+        "scripts/main.gd:1857"
       ],
       "note": "",
       "review": "待复核"
@@ -1804,8 +1791,8 @@
       "en": "Clearing",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:987",
-        "scripts/main.gd:1811"
+        "scripts/main.gd:996",
+        "scripts/main.gd:1870"
       ],
       "note": "",
       "review": "待复核"
@@ -1818,10 +1805,10 @@
       "en": "Clearing in Progress",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:503",
-        "scripts/sky_level_prototype.gd:823",
-        "scripts/sky_sphere_board.gd:575",
-        "scripts/sky_sphere_board.gd:1813",
+        "scripts/sky_level_prototype.gd:507",
+        "scripts/sky_level_prototype.gd:838",
+        "scripts/sky_sphere_board.gd:574",
+        "scripts/sky_sphere_board.gd:1812",
         "scripts/ui_help_catalog.gd:65",
         "scripts/ui_help_catalog.gd:135",
         "scripts/ui_help_catalog.gd:223"
@@ -1837,7 +1824,7 @@
       "en": "Free Clearing",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1615"
+        "scripts/main.gd:1671"
       ],
       "note": "",
       "review": "待复核"
@@ -1850,8 +1837,8 @@
       "en": "Guide Active",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:983",
-        "scripts/main.gd:1798"
+        "scripts/main.gd:992",
+        "scripts/main.gd:1857"
       ],
       "note": "",
       "review": "待复核"
@@ -1864,7 +1851,7 @@
       "en": "Guide Complete",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1733"
+        "scripts/main.gd:1789"
       ],
       "note": "",
       "review": "待复核"
@@ -1888,8 +1875,8 @@
       "en": "Purification Complete",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:999",
-        "scripts/main.gd:1829"
+        "scripts/main.gd:1008",
+        "scripts/main.gd:1888"
       ],
       "note": "",
       "review": "待复核"
@@ -1904,8 +1891,8 @@
         "%s"
       ],
       "sources": [
-        "scripts/main.gd:1002",
-        "scripts/main.gd:1833"
+        "scripts/main.gd:1011",
+        "scripts/main.gd:1892"
       ],
       "note": "",
       "review": "待复核"
@@ -1918,8 +1905,8 @@
       "en": "Ancient Grove Purified!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:993",
-        "scripts/main.gd:1821"
+        "scripts/main.gd:1002",
+        "scripts/main.gd:1880"
       ],
       "note": "",
       "review": "待复核"
@@ -1932,8 +1919,8 @@
       "en": "Ocean Purified!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:996",
-        "scripts/main.gd:1825"
+        "scripts/main.gd:1005",
+        "scripts/main.gd:1884"
       ],
       "note": "",
       "review": "待复核"
@@ -1946,8 +1933,8 @@
       "en": "Sphere Purified",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:577",
-        "scripts/sky_sphere_board.gd:1815"
+        "scripts/sky_sphere_board.gd:576",
+        "scripts/sky_sphere_board.gd:1814"
       ],
       "note": "",
       "review": "待复核"
@@ -1960,8 +1947,8 @@
       "en": "Play Again",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1003",
-        "scripts/main.gd:1834"
+        "scripts/main.gd:1012",
+        "scripts/main.gd:1893"
       ],
       "note": "",
       "review": "待复核"
@@ -1974,11 +1961,11 @@
       "en": "Regenerate",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:445",
-        "scripts/sky_level_prototype.gd:498",
-        "scripts/sky_level_prototype.gd:501",
-        "scripts/sky_level_prototype.gd:660",
-        "scripts/sky_level_prototype.gd:703"
+        "scripts/sky_level_prototype.gd:436",
+        "scripts/sky_level_prototype.gd:502",
+        "scripts/sky_level_prototype.gd:505",
+        "scripts/sky_level_prototype.gd:668",
+        "scripts/sky_level_prototype.gd:718"
       ],
       "note": "",
       "review": "待复核"
@@ -1996,8 +1983,8 @@
         "scenes/main.tscn:1504",
         "scenes/sky_level_15_prototype.tscn:979",
         "scenes/sky_level_15_prototype.tscn:1322",
-        "scripts/main.gd:656",
-        "scripts/main.gd:678"
+        "scripts/main.gd:664",
+        "scripts/main.gd:686"
       ],
       "note": "",
       "review": "待复核"
@@ -2012,10 +1999,10 @@
       "sources": [
         "scenes/main.tscn:1017",
         "scenes/sky_level_15_prototype.tscn:1027",
-        "scripts/main.gd:658",
-        "scripts/main.gd:680",
-        "scripts/main.gd:984",
-        "scripts/main.gd:1800"
+        "scripts/main.gd:666",
+        "scripts/main.gd:688",
+        "scripts/main.gd:993",
+        "scripts/main.gd:1859"
       ],
       "note": "",
       "review": "待复核"
@@ -2028,10 +2015,10 @@
       "en": "Restart",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:988",
-        "scripts/main.gd:1011",
-        "scripts/main.gd:1813",
-        "scripts/main.gd:1853"
+        "scripts/main.gd:997",
+        "scripts/main.gd:1020",
+        "scripts/main.gd:1872",
+        "scripts/main.gd:1912"
       ],
       "note": "",
       "review": "待复核"
@@ -2047,8 +2034,8 @@
         "scenes/main.tscn:380",
         "scenes/main.tscn:966",
         "scenes/sky_level_15_prototype.tscn:918",
-        "scripts/main.gd:657",
-        "scripts/main.gd:679"
+        "scripts/main.gd:665",
+        "scripts/main.gd:687"
       ],
       "note": "",
       "review": "待复核"
@@ -2062,10 +2049,10 @@
       "placeholders": [],
       "sources": [
         "scenes/main.tscn:416",
-        "scripts/main.gd:985",
-        "scripts/main.gd:989",
-        "scripts/main.gd:1801",
-        "scripts/main.gd:1814"
+        "scripts/main.gd:994",
+        "scripts/main.gd:998",
+        "scripts/main.gd:1860",
+        "scripts/main.gd:1873"
       ],
       "note": "",
       "review": "待复核"
@@ -2081,13 +2068,13 @@
         "scenes/main.tscn:464",
         "scenes/main.tscn:1080",
         "scenes/sky_level_15_prototype.tscn:968",
-        "scripts/main.gd:659",
-        "scripts/main.gd:681",
-        "scripts/main.gd:991",
-        "scripts/main.gd:1012",
-        "scripts/main.gd:1018",
-        "scripts/main.gd:1818",
-        "scripts/main.gd:1844"
+        "scripts/main.gd:667",
+        "scripts/main.gd:689",
+        "scripts/main.gd:1000",
+        "scripts/main.gd:1021",
+        "scripts/main.gd:1027",
+        "scripts/main.gd:1877",
+        "scripts/main.gd:1903"
       ],
       "note": "",
       "review": "待复核"
@@ -2114,8 +2101,8 @@
       "en": "Oops! Pollution is out of control!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1009",
-        "scripts/main.gd:1850"
+        "scripts/main.gd:1018",
+        "scripts/main.gd:1909"
       ],
       "note": "",
       "review": "待复核"
@@ -2130,8 +2117,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1007",
-        "scripts/main.gd:1848"
+        "scripts/main.gd:1016",
+        "scripts/main.gd:1907"
       ],
       "note": "",
       "review": "待复核"
@@ -2146,7 +2133,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1944"
+        "scripts/main.gd:2003"
       ],
       "note": "",
       "review": "待复核"
@@ -2173,7 +2160,9 @@
       "zh_CN": "污染核心",
       "en": "Pollution Cores",
       "placeholders": [],
-      "sources": [],
+      "sources": [
+        "scripts/shell.gd:1322"
+      ],
       "note": "",
       "review": "待复核"
     },
@@ -2216,7 +2205,7 @@
       "en": "LMB Reveal · RMB Flag\nDouble-click: Expand",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1036"
+        "scripts/main.gd:1045"
       ],
       "note": "",
       "review": "待复核"
@@ -2229,7 +2218,7 @@
       "en": "Arrows/WASD: Move\nJ: Reveal / Expand\nK: Flag",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1036"
+        "scripts/main.gd:1045"
       ],
       "note": "",
       "review": "待复核"
@@ -2493,8 +2482,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1793",
-        "scripts/main.gd:1932"
+        "scripts/main.gd:1852",
+        "scripts/main.gd:1991"
       ],
       "note": "",
       "review": "待复核"
@@ -2510,8 +2499,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1806",
-        "scripts/main.gd:1934"
+        "scripts/main.gd:1865",
+        "scripts/main.gd:1993"
       ],
       "note": "",
       "review": "待复核"
@@ -2524,8 +2513,8 @@
       "en": "Scan Not Ready",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1353",
-        "scripts/main.gd:1504"
+        "scripts/main.gd:1382",
+        "scripts/main.gd:1555"
       ],
       "note": "",
       "review": "待复核"
@@ -2538,7 +2527,7 @@
       "en": "Reveal one cell before using Eco Scan",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1507"
+        "scripts/main.gd:1558"
       ],
       "note": "",
       "review": "待复核"
@@ -2565,8 +2554,8 @@
       "en": "C: Scan",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1042",
-        "scripts/sky_level_prototype.gd:842"
+        "scripts/main.gd:1051",
+        "scripts/sky_level_prototype.gd:857"
       ],
       "note": "陆地、海洋、天空共用的键盘模式探测就绪提示；鼠标模式使用TXT_0498。",
       "review": "待复核"
@@ -2590,7 +2579,7 @@
       "en": "Choose a hidden cell · Cancel with Esc, Right Click, or C; Keyboard mode also accepts K",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1511"
+        "scripts/main.gd:1562"
       ],
       "note": "",
       "review": "待复核"
@@ -2603,7 +2592,7 @@
       "en": "Choose a hidden cell · Esc, Right Click, or C to cancel",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:867"
+        "scripts/sky_level_prototype.gd:882"
       ],
       "note": "",
       "review": "待复核"
@@ -2616,8 +2605,8 @@
       "en": "Scanning",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1513",
-        "scripts/sky_level_prototype.gd:869"
+        "scripts/main.gd:1564",
+        "scripts/sky_level_prototype.gd:884"
       ],
       "note": "",
       "review": "待复核"
@@ -2630,8 +2619,8 @@
       "en": "This game is over",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1515",
-        "scripts/sky_level_prototype.gd:871"
+        "scripts/main.gd:1566",
+        "scripts/sky_level_prototype.gd:886"
       ],
       "note": "",
       "review": "待复核"
@@ -2644,7 +2633,7 @@
       "en": "Unavailable",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1526"
+        "scripts/main.gd:1580"
       ],
       "note": "",
       "review": "待复核"
@@ -2660,7 +2649,7 @@
         "scenes/main.tscn:345",
         "scenes/main.tscn:931",
         "scenes/sky_level_15_prototype.tscn:884",
-        "scripts/main.gd:1529"
+        "scripts/main.gd:1583"
       ],
       "note": "",
       "review": "待复核"
@@ -2673,7 +2662,7 @@
       "en": "Scan Ready",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1533"
+        "scripts/main.gd:1587"
       ],
       "note": "",
       "review": "待复核"
@@ -2686,7 +2675,7 @@
       "en": "Choose a Cell",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1535"
+        "scripts/main.gd:1589"
       ],
       "note": "",
       "review": "待复核"
@@ -2699,7 +2688,7 @@
       "en": "Scanning",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1537"
+        "scripts/main.gd:1591"
       ],
       "note": "",
       "review": "待复核"
@@ -2712,7 +2701,7 @@
       "en": "Game Over",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1539"
+        "scripts/main.gd:1593"
       ],
       "note": "",
       "review": "待复核"
@@ -2763,8 +2752,8 @@
       "en": "Choose a Cell · Esc to Cancel",
       "placeholders": [],
       "sources": [
-        "scripts/land_tabletop_actors.gd:696",
-        "scripts/land_tabletop_actors.gd:710"
+        "scripts/land_tabletop_actors.gd:703",
+        "scripts/land_tabletop_actors.gd:765"
       ],
       "note": "",
       "review": "待复核"
@@ -2778,8 +2767,8 @@
       "placeholders": [],
       "sources": [
         "scenes/land_tabletop_actors.tscn:174",
-        "scripts/land_tabletop_actors.gd:290",
-        "scripts/sky_level_prototype.gd:862"
+        "scripts/land_tabletop_actors.gd:296",
+        "scripts/sky_level_prototype.gd:877"
       ],
       "note": "",
       "review": "待复核"
@@ -2792,7 +2781,7 @@
       "en": "Choose a hidden cell for Eco Scan",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:786"
+        "scripts/sky_level_prototype.gd:801"
       ],
       "note": "",
       "review": "待复核"
@@ -2805,7 +2794,7 @@
       "en": "Scan Result: Pollution Core",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:812"
+        "scripts/sky_level_prototype.gd:827"
       ],
       "note": "",
       "review": "待复核"
@@ -2818,7 +2807,7 @@
       "en": "Scan Result: Safe Face",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:812"
+        "scripts/sky_level_prototype.gd:827"
       ],
       "note": "",
       "review": "待复核"
@@ -3082,7 +3071,7 @@
       "en": "Drag: Rotate\nLMB Reveal · RMB Flag\nDouble-click: Expand",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:836"
+        "scripts/sky_level_prototype.gd:851"
       ],
       "note": "",
       "review": "待复核"
@@ -3095,7 +3084,7 @@
       "en": "Arrows Select · WASD Rotate\nJ Reveal/Expand · K Flag\nR Center",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:836",
+        "scripts/sky_level_prototype.gd:851",
         "scripts/sky_prototype_host.gd:68"
       ],
       "note": "",
@@ -3109,13 +3098,13 @@
       "en": "Rotate the Cloud Sphere and choose where to start",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:311",
-        "scripts/sky_level_prototype.gd:444",
-        "scripts/sky_level_prototype.gd:500",
+        "scripts/sky_level_prototype.gd:314",
+        "scripts/sky_level_prototype.gd:435",
+        "scripts/sky_level_prototype.gd:504",
         "scripts/sky_prototype_host.gd:71",
-        "scripts/sky_sphere_board.gd:573",
-        "scripts/sky_sphere_board.gd:645",
-        "scripts/sky_sphere_board.gd:1811"
+        "scripts/sky_sphere_board.gd:572",
+        "scripts/sky_sphere_board.gd:644",
+        "scripts/sky_sphere_board.gd:1810"
       ],
       "note": "",
       "review": "待复核"
@@ -3128,8 +3117,8 @@
       "en": "Pollution has spread. Regenerate and try again",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:579",
-        "scripts/sky_sphere_board.gd:1817"
+        "scripts/sky_sphere_board.gd:578",
+        "scripts/sky_sphere_board.gd:1816"
       ],
       "note": "",
       "review": "待复核"
@@ -3142,8 +3131,8 @@
       "en": "Unlimited",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:1701",
-        "scripts/sky_sphere_board.gd:1745"
+        "scripts/sky_sphere_board.gd:1700",
+        "scripts/sky_sphere_board.gd:1744"
       ],
       "note": "",
       "review": "待复核"
@@ -3158,8 +3147,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:1703",
-        "scripts/sky_sphere_board.gd:1747"
+        "scripts/sky_sphere_board.gd:1702",
+        "scripts/sky_sphere_board.gd:1746"
       ],
       "note": "",
       "review": "待复核"
@@ -3172,7 +3161,7 @@
       "en": "A Breeze is helping!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:1693"
+        "scripts/sky_sphere_board.gd:1692"
       ],
       "note": "",
       "review": "待复核"
@@ -3187,7 +3176,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:1714"
+        "scripts/sky_sphere_board.gd:1713"
       ],
       "note": "",
       "review": "待复核"
@@ -3202,7 +3191,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:1720"
+        "scripts/sky_sphere_board.gd:1719"
       ],
       "note": "",
       "review": "待复核"
@@ -3215,7 +3204,7 @@
       "en": "Cloud Shield is helping!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:1732"
+        "scripts/sky_sphere_board.gd:1731"
       ],
       "note": "",
       "review": "待复核"
@@ -3230,7 +3219,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:1750"
+        "scripts/sky_sphere_board.gd:1749"
       ],
       "note": "",
       "review": "待复核"
@@ -3243,8 +3232,8 @@
       "en": "Keep clearing for the first Storm Eye.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_sphere_board.gd:562",
-        "scripts/sky_sphere_board.gd:1768"
+        "scripts/sky_sphere_board.gd:561",
+        "scripts/sky_sphere_board.gd:1767"
       ],
       "note": "",
       "review": "待复核"
@@ -3260,8 +3249,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:565",
-        "scripts/sky_sphere_board.gd:1770"
+        "scripts/sky_sphere_board.gd:564",
+        "scripts/sky_sphere_board.gd:1769"
       ],
       "note": "",
       "review": "待复核"
@@ -3277,8 +3266,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:556",
-        "scripts/sky_sphere_board.gd:1780"
+        "scripts/sky_sphere_board.gd:555",
+        "scripts/sky_sphere_board.gd:1779"
       ],
       "note": "",
       "review": "待复核"
@@ -3294,7 +3283,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/sky_sphere_board.gd:1796"
+        "scripts/sky_sphere_board.gd:1795"
       ],
       "note": "",
       "review": "待复核"
@@ -3309,8 +3298,8 @@
       "sources": [
         "scenes/main.tscn:1314",
         "scenes/sky_level_15_prototype.tscn:667",
-        "scripts/first_move_guide.gd:64",
-        "scripts/first_move_guide.gd:385"
+        "scripts/first_move_guide.gd:69",
+        "scripts/first_move_guide.gd:448"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3323,7 +3312,7 @@
       "en": "Ren found a safe starting point!",
       "placeholders": [],
       "sources": [
-        "scripts/first_move_guide.gd:385"
+        "scripts/first_move_guide.gd:448"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3337,7 +3326,7 @@
       "placeholders": [],
       "sources": [
         "scenes/mechanic_dialogue.tscn:83",
-        "scripts/first_move_guide.gd:508"
+        "scripts/first_move_guide.gd:575"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3352,9 +3341,9 @@
       "sources": [
         "scenes/main.tscn:1326",
         "scenes/sky_level_15_prototype.tscn:679",
-        "scripts/first_move_guide.gd:65",
-        "scripts/first_move_guide.gd:313",
-        "scripts/first_move_guide.gd:510"
+        "scripts/first_move_guide.gd:70",
+        "scripts/first_move_guide.gd:361",
+        "scripts/first_move_guide.gd:577"
       ],
       "note": "",
       "review": "待复核"
@@ -3367,7 +3356,7 @@
       "en": "Press J to start here",
       "placeholders": [],
       "sources": [
-        "scripts/first_move_guide.gd:313"
+        "scripts/first_move_guide.gd:361"
       ],
       "note": "",
       "review": "待复核"
@@ -3382,9 +3371,9 @@
       "sources": [
         "scenes/main.tscn:1338",
         "scenes/sky_level_15_prototype.tscn:691",
-        "scripts/first_move_guide.gd:66",
-        "scripts/first_move_guide.gd:396",
-        "scripts/first_move_guide.gd:511"
+        "scripts/first_move_guide.gd:71",
+        "scripts/first_move_guide.gd:459",
+        "scripts/first_move_guide.gd:578"
       ],
       "note": "",
       "review": "待复核"
@@ -3397,7 +3386,7 @@
       "en": "Continue",
       "placeholders": [],
       "sources": [
-        "scripts/first_move_guide.gd:405"
+        "scripts/first_move_guide.gd:472"
       ],
       "note": "",
       "review": "待复核"
@@ -3411,8 +3400,8 @@
       "placeholders": [],
       "sources": [
         "scenes/mechanic_dialogue.tscn:122",
-        "scripts/first_move_guide.gd:407",
-        "scripts/main.gd:1207"
+        "scripts/first_move_guide.gd:474",
+        "scripts/main.gd:1238"
       ],
       "note": "",
       "review": "待复核"
@@ -3426,7 +3415,7 @@
       "placeholders": [],
       "sources": [
         "scenes/mechanic_dialogue.tscn:142",
-        "scripts/first_move_guide.gd:409"
+        "scripts/first_move_guide.gd:476"
       ],
       "note": "",
       "review": "待复核"
@@ -3441,7 +3430,7 @@
       "sources": [
         "scenes/main.tscn:1373",
         "scenes/sky_level_15_prototype.tscn:727",
-        "scripts/first_move_guide.gd:414"
+        "scripts/first_move_guide.gd:481"
       ],
       "note": "",
       "review": "待复核"
@@ -3456,7 +3445,7 @@
       "sources": [
         "scenes/main.tscn:1404",
         "scenes/sky_level_15_prototype.tscn:758",
-        "scripts/first_move_guide.gd:415"
+        "scripts/first_move_guide.gd:482"
       ],
       "note": "",
       "review": "待复核"
@@ -3482,7 +3471,7 @@
       "en": "Ren: These Cells Are Obstacles",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:97"
+        "scripts/main.gd:96"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3495,7 +3484,7 @@
       "en": "Obstacle cells cannot be revealed, marked, or scanned",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:97"
+        "scripts/main.gd:96"
       ],
       "note": "",
       "review": "待复核"
@@ -3508,7 +3497,7 @@
       "en": "They don't contain Pollution Cores either",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:97"
+        "scripts/main.gd:96"
       ],
       "note": "",
       "review": "待复核"
@@ -3521,7 +3510,7 @@
       "en": "Ren: Everything Else Still Works the Same",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:98"
+        "scripts/main.gd:97"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3534,7 +3523,7 @@
       "en": "Leave obstacles alone and purify the other cells",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:98"
+        "scripts/main.gd:97"
       ],
       "note": "",
       "review": "待复核"
@@ -3547,7 +3536,7 @@
       "en": "Ren: Oh! A Pollution Nodule!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:104"
+        "scripts/main.gd:103"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3560,7 +3549,7 @@
       "en": "You can't click a nodule directly, but it's a Pollution Core too",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:104"
+        "scripts/main.gd:103"
       ],
       "note": "",
       "review": "待复核"
@@ -3573,7 +3562,7 @@
       "en": "Ren: Let's Start Around It!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:105"
+        "scripts/main.gd:104"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3586,7 +3575,7 @@
       "en": "Reveal every safe cell around the nodule and mark every Pollution Core",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:105"
+        "scripts/main.gd:104"
       ],
       "note": "",
       "review": "待复核"
@@ -3599,7 +3588,7 @@
       "en": "Get every neighbor right and we'll cleanse the nodule!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:105"
+        "scripts/main.gd:104"
       ],
       "note": "",
       "review": "待复核"
@@ -3612,7 +3601,7 @@
       "en": "Ren: Pollution's got the old tree too!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:113"
+        "scripts/main.gd:112"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3621,11 +3610,11 @@
       "id": "TXT_0264",
       "category": "陆地与海洋引导",
       "status": "运行",
-      "zh_CN": "古树还不能直接净化，先帮它清理三条树根吧。",
-      "en": "We can't cleanse the tree yet. Let's start with its three roots.",
+      "zh_CN": "先把古树的每条树根都清理干净吧。",
+      "en": "Let's cleanse each of the old tree's roots.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:113"
+        "scripts/main.gd:112"
       ],
       "note": "",
       "review": "待复核"
@@ -3638,7 +3627,7 @@
       "en": "Look! The arrow points to a nodule group. Let's start there.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:113"
+        "scripts/main.gd:112"
       ],
       "note": "",
       "review": "待复核"
@@ -3651,7 +3640,7 @@
       "en": "Ren: Let's cleanse the whole root together!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:114"
+        "scripts/main.gd:113"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3664,7 +3653,7 @@
       "en": "Like cleansing a single Pollution Nodule.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:114"
+        "scripts/main.gd:113"
       ],
       "note": "",
       "review": "待复核"
@@ -3673,11 +3662,11 @@
       "id": "TXT_0268",
       "category": "陆地与海洋引导",
       "status": "运行",
-      "zh_CN": "三条树根都清干净，古树就能跟着恢复啦！",
-      "en": "Once all three roots are clean, the tree can recover too!",
+      "zh_CN": "树根全部清干净，古树就能恢复啦！",
+      "en": "Once every root is clean, the tree can recover!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:114"
+        "scripts/main.gd:113"
       ],
       "note": "",
       "review": "待复核"
@@ -3690,7 +3679,7 @@
       "en": "Ren: Eco probe is fully charged!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:150"
+        "scripts/main.gd:149"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3703,7 +3692,7 @@
       "en": "Revealing cells and marking both charge it",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:150"
+        "scripts/main.gd:149"
       ],
       "note": "",
       "review": "待复核"
@@ -3712,26 +3701,26 @@
       "id": "TXT_0271",
       "category": "陆地与海洋引导",
       "status": "运行",
-      "zh_CN": "小芽：点击我选一个格子探测",
-      "en": "Ren: Click me to pick a cell to probe",
+      "zh_CN": "小芽：亲自试一次探测吧！",
+      "en": "Ren: Try a probe for yourself!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:151"
+        "scripts/main.gd:150"
       ],
-      "note": "机器人英文名定为 Ren，替换 Sprout。",
+      "note": "第一关探测引导须实际完成一次；下一次有效操作补满一次探测。",
       "review": "待复核"
     },
     {
       "id": "TXT_0272",
       "category": "陆地与海洋引导",
       "status": "运行",
-      "zh_CN": "选中的格子会直接处理好",
-      "en": "The chosen cell is resolved instantly",
+      "zh_CN": "点击小芽，再选一个格子探测。",
+      "en": "Click Ren, then choose a cell to probe.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:151"
+        "scripts/main.gd:150"
       ],
-      "note": "",
+      "note": "第一关探测引导须实际完成一次；下一次有效操作补满一次探测。",
       "review": "待复核"
     },
     {
@@ -3742,7 +3731,7 @@
       "en": "Unused energy carries over to the next level",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:150"
+        "scripts/main.gd:149"
       ],
       "note": "",
       "review": "待复核"
@@ -3755,7 +3744,7 @@
       "en": "Ren: We've reached the seafloor!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:122"
+        "scripts/main.gd:121"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3768,7 +3757,7 @@
       "en": "The cells here are hexagons, and each has six neighbors.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:122"
+        "scripts/main.gd:121"
       ],
       "note": "",
       "review": "待复核"
@@ -3781,7 +3770,7 @@
       "en": "Reveal what you know is safe, and flag the Pollution Cores you find.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:123"
+        "scripts/main.gd:122"
       ],
       "note": "",
       "review": "待复核"
@@ -3794,7 +3783,7 @@
       "en": "Ren: The numbers still help us!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:123"
+        "scripts/main.gd:122"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3807,7 +3796,7 @@
       "en": "Revealing, flagging and expanding are still the familiar controls.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:135"
+        "scripts/main.gd:134"
       ],
       "note": "",
       "review": "待复核"
@@ -3820,7 +3809,7 @@
       "en": "Ren: Look! A coral reef!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:129"
+        "scripts/main.gd:128"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3833,7 +3822,7 @@
       "en": "When a coral reef blocks the edge between two cells, they aren't neighbors anymore.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:129"
+        "scripts/main.gd:128"
       ],
       "note": "",
       "review": "待复核"
@@ -3879,7 +3868,7 @@
       "en": "Let's go around the ends of the coral reef!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:129"
+        "scripts/main.gd:128"
       ],
       "note": "",
       "review": "待复核"
@@ -3892,7 +3881,7 @@
       "en": "Ren: These buoys keep drifting right!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:135"
+        "scripts/main.gd:134"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3905,7 +3894,7 @@
       "en": "Each group has four buoys, but only two hide Pollution Cores.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:135"
+        "scripts/main.gd:134"
       ],
       "note": "",
       "review": "待复核"
@@ -3951,7 +3940,7 @@
       "en": "Ren: Let's stop the buoys together!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:136"
+        "scripts/main.gd:135"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -3964,7 +3953,7 @@
       "en": "The buoys stop drifting once they're all revealed or flagged.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:136"
+        "scripts/main.gd:135"
       ],
       "note": "",
       "review": "待复核"
@@ -3977,7 +3966,7 @@
       "en": "If unsolved buoys drift past the right containment boundary, you lose.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:136"
+        "scripts/main.gd:135"
       ],
       "note": "",
       "review": "待复核"
@@ -3990,7 +3979,7 @@
       "en": "Ren: Let's clear one patch at a time!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:142"
+        "scripts/main.gd:141"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4003,7 +3992,7 @@
       "en": "Clear the pollution here before the tide recedes from the next zone.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:142"
+        "scripts/main.gd:141"
       ],
       "note": "",
       "review": "待复核"
@@ -4016,7 +4005,7 @@
       "en": "Zones still under water can't be revealed, flagged or scanned.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:142"
+        "scripts/main.gd:141"
       ],
       "note": "",
       "review": "待复核"
@@ -4029,7 +4018,7 @@
       "en": "Ren: Check the numbers after the tide!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:143"
+        "scripts/main.gd:142"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4042,7 +4031,7 @@
       "en": "While the next zone is underwater, cells across its border aren't neighbors.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:143"
+        "scripts/main.gd:142"
       ],
       "note": "",
       "review": "待复核"
@@ -4055,7 +4044,7 @@
       "en": "When the tide recedes, border numbers update, but the Pollution Cores stay in place.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:143"
+        "scripts/main.gd:142"
       ],
       "note": "",
       "review": "待复核"
@@ -4068,7 +4057,7 @@
       "en": "Ren: We've Reached the Sky!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:27"
+        "scripts/sky_level_prototype.gd:26"
       ],
       "note": "第15关第1页中文按用户定稿，保留云球称呼；英文同步。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4081,7 +4070,7 @@
       "en": "The sky's Pollution Cores hide in the Cloud Sphere. There's more to explore on the far side, too.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:27"
+        "scripts/sky_level_prototype.gd:26"
       ],
       "note": "第15关第1页中文按用户定稿，保留云球称呼；英文同步。",
       "review": "待复核"
@@ -4094,7 +4083,7 @@
       "en": "Only cells sharing an edge count as neighbors.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:27"
+        "scripts/sky_level_prototype.gd:26"
       ],
       "note": "第15关第1页中文按用户定稿，保留云球称呼；英文同步。",
       "review": "待复核"
@@ -4107,7 +4096,7 @@
       "en": "Ren: Let's Take a Look Around!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:28"
+        "scripts/sky_level_prototype.gd:27"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4120,7 +4109,7 @@
       "en": "Hold the left mouse button and drag to rotate the Cloud Sphere.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:28"
+        "scripts/sky_level_prototype.gd:27"
       ],
       "note": "第15关第2页鼠标操作正文；键盘模式使用TXT_0957。",
       "review": "待复核"
@@ -4133,7 +4122,7 @@
       "en": "Revealing, flagging, and expanding work just as before.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:28"
+        "scripts/sky_level_prototype.gd:27"
       ],
       "note": "",
       "review": "待复核"
@@ -4146,7 +4135,7 @@
       "en": "Ren: Look, a Breeze!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:34"
+        "scripts/sky_level_prototype.gd:33"
       ],
       "note": "第17关两页微风引导按用户定稿：第1页介绍帮助与转向，第2页说明翻开或标记的结果。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4159,7 +4148,7 @@
       "en": "The Breeze is here to help you.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:34"
+        "scripts/sky_level_prototype.gd:33"
       ],
       "note": "第17关两页微风引导按用户定稿：第1页介绍帮助与转向，第2页说明翻开或标记的结果。",
       "review": "待复核"
@@ -4172,7 +4161,7 @@
       "en": "When a Breeze blows by, the Cloud Sphere turns toward the cell it found.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:34"
+        "scripts/sky_level_prototype.gd:33"
       ],
       "note": "第17关两页微风引导按用户定稿：第1页介绍帮助与转向，第2页说明翻开或标记的结果。",
       "review": "待复核"
@@ -4185,7 +4174,7 @@
       "en": "Ren: See What the Breeze Found!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:35"
+        "scripts/sky_level_prototype.gd:34"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4198,7 +4187,7 @@
       "en": "It revealed a safe cell, or it may have flagged a Pollution Core.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:35"
+        "scripts/sky_level_prototype.gd:34"
       ],
       "note": "第17关两页微风引导按用户定稿：第1页介绍帮助与转向，第2页说明翻开或标记的结果。",
       "review": "待复核"
@@ -4211,7 +4200,7 @@
       "en": "The Breeze won't help every time. Let's keep following the numbers.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:35"
+        "scripts/sky_level_prototype.gd:34"
       ],
       "note": "",
       "review": "待复核"
@@ -4224,7 +4213,7 @@
       "en": "Ren: The sphere keeps growing!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:41"
+        "scripts/sky_level_prototype.gd:40"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4237,7 +4226,7 @@
       "en": "Let the Cloud Shield protect you.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:41"
+        "scripts/sky_level_prototype.gd:40"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。",
       "review": "待复核"
@@ -4250,7 +4239,7 @@
       "en": "If you hit a Pollution Core, the Cloud Shield may appear.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:41"
+        "scripts/sky_level_prototype.gd:40"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。",
       "review": "待复核"
@@ -4263,7 +4252,7 @@
       "en": "Ren: The Cloud Shield Flags It Too!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:42"
+        "scripts/sky_level_prototype.gd:41"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4276,7 +4265,7 @@
       "en": "A Pollution Core you hit gets flagged by the Cloud Shield automatically.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:42"
+        "scripts/sky_level_prototype.gd:41"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。",
       "review": "待复核"
@@ -4289,7 +4278,7 @@
       "en": "It appears at most once per game, so stay careful.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:42"
+        "scripts/sky_level_prototype.gd:41"
       ],
       "note": "第19关两页云盾引导按用户定稿：第1页介绍球变大与概率保护，第2页说明自动标记及每局最多一次。",
       "review": "待复核"
@@ -4302,7 +4291,7 @@
       "en": "Ren: What's spinning? A Storm Eye!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:48"
+        "scripts/sky_level_prototype.gd:47"
       ],
       "note": "第20关两页雷眼引导按用户定稿：第1页认识雷眼与背面箭头，第2页说明净化条件与提前通关。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4315,7 +4304,7 @@
       "en": "A Storm Eye is a special Pollution Core. Try to resolve it first.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:48"
+        "scripts/sky_level_prototype.gd:47"
       ],
       "note": "第20关两页雷眼引导按用户定稿：第1页认识雷眼与背面箭头，第2页说明净化条件与提前通关。",
       "review": "待复核"
@@ -4328,7 +4317,7 @@
       "en": "If one appears on the far side of the Cloud Sphere, follow the arrow to find it.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:48"
+        "scripts/sky_level_prototype.gd:47"
       ],
       "note": "第20关两页雷眼引导按用户定稿：第1页认识雷眼与背面箭头，第2页说明净化条件与提前通关。",
       "review": "待复核"
@@ -4341,7 +4330,7 @@
       "en": "Ren: Let's Cleanse the Storm Eye!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:49"
+        "scripts/sky_level_prototype.gd:48"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -4354,7 +4343,7 @@
       "en": "Once every surrounding cell is correctly revealed or flagged, the Storm Eye is cleansed.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:49"
+        "scripts/sky_level_prototype.gd:48"
       ],
       "note": "第20关两页雷眼引导按用户定稿：第1页认识雷眼与背面箭头，第2页说明净化条件与提前通关。",
       "review": "待复核"
@@ -4367,7 +4356,7 @@
       "en": "Cleanse every Storm Eye in this level to finish early!",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:49"
+        "scripts/sky_level_prototype.gd:48"
       ],
       "note": "第20关两页雷眼引导按用户定稿：第1页认识雷眼与背面箭头，第2页说明净化条件与提前通关。",
       "review": "待复核"
@@ -4454,8 +4443,8 @@
       "id": "TXT_0329",
       "category": "宇宙引导",
       "status": "运行",
-      "zh_CN": "小芽：星舰有两层护盾",
-      "en": "Ren: The Starship Has Two Shield Layers",
+      "zh_CN": "小芽：看看星舰还剩几层护盾。",
+      "en": "Ren: Check your shield layers.",
       "placeholders": [],
       "sources": [
         "scripts/universe_endless.gd:13"
@@ -4480,8 +4469,8 @@
       "id": "TXT_0331",
       "category": "宇宙引导",
       "status": "运行",
-      "zh_CN": "两层护盾都用完后，再误触才会结束远征。",
-      "en": "After both layers are gone, the next polluted core ends the expedition.",
+      "zh_CN": "护盾耗尽后，再误触污染就会结束远征。",
+      "en": "Once the shields run out, the next polluted core ends the expedition.",
       "placeholders": [],
       "sources": [
         "scripts/universe_endless.gd:13"
@@ -4580,7 +4569,7 @@
       "sources": [
         "scripts/ui_help_catalog.gd:301",
         "scripts/ui_help_catalog.gd:316",
-        "scripts/universe_endless.gd:377"
+        "scripts/universe_endless.gd:386"
       ],
       "note": "",
       "review": "待复核"
@@ -4592,9 +4581,7 @@
       "zh_CN": "航行护盾\n2/2",
       "en": "Voyage Shield\n2/2",
       "placeholders": [],
-      "sources": [
-        "scenes/universe_endless.tscn:145"
-      ],
+      "sources": [],
       "note": "",
       "review": "待复核"
     },
@@ -4610,7 +4597,7 @@
       ],
       "sources": [
         "scripts/ui_help_catalog.gd:307",
-        "scripts/universe_endless.gd:383"
+        "scripts/universe_endless.gd:392"
       ],
       "note": "",
       "review": "待复核"
@@ -4623,7 +4610,7 @@
       "en": "Pollution Flags 0/0",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:153"
+        "scenes/universe_endless.tscn:152"
       ],
       "note": "",
       "review": "待复核"
@@ -4641,7 +4628,7 @@
         "scripts/ui_help_catalog.gd:300",
         "scripts/ui_help_catalog.gd:308",
         "scripts/ui_help_catalog.gd:315",
-        "scripts/universe_endless.gd:417"
+        "scripts/universe_endless.gd:426"
       ],
       "note": "",
       "review": "待复核"
@@ -4669,7 +4656,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/universe_endless.gd:418"
+        "scripts/universe_endless.gd:427"
       ],
       "note": "",
       "review": "待复核"
@@ -4698,7 +4685,7 @@
       ],
       "sources": [
         "scripts/ui_help_catalog.gd:309",
-        "scripts/universe_endless.gd:419"
+        "scripts/universe_endless.gd:428"
       ],
       "note": "",
       "review": "待复核"
@@ -4726,7 +4713,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/universe_endless.gd:420"
+        "scripts/universe_endless.gd:429"
       ],
       "note": "",
       "review": "待复核"
@@ -4756,8 +4743,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/universe_endless.gd:139",
-        "scripts/universe_endless.gd:409"
+        "scripts/universe_endless.gd:148",
+        "scripts/universe_endless.gd:418"
       ],
       "note": "",
       "review": "待复核"
@@ -4770,7 +4757,7 @@
       "en": "This expedition reached 0 light-years",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:389"
+        "scenes/universe_endless.tscn:388"
       ],
       "note": "",
       "review": "待复核"
@@ -4783,7 +4770,7 @@
       "en": "Voyage Paused",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:313"
+        "scenes/universe_endless.tscn:312"
       ],
       "note": "",
       "review": "待复核"
@@ -4796,7 +4783,7 @@
       "en": "Pause Voyage",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:236"
+        "scenes/universe_endless.tscn:235"
       ],
       "note": "",
       "review": "待复核"
@@ -4809,7 +4796,7 @@
       "en": "Resume Voyage",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:319"
+        "scenes/universe_endless.tscn:318"
       ],
       "note": "",
       "review": "待复核"
@@ -4822,7 +4809,7 @@
       "en": "New Universe",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:241"
+        "scenes/universe_endless.tscn:240"
       ],
       "note": "",
       "review": "待复核"
@@ -4835,8 +4822,8 @@
       "en": "Start a New Universe",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:324",
-        "scenes/universe_endless.tscn:395"
+        "scenes/universe_endless.tscn:323",
+        "scenes/universe_endless.tscn:394"
       ],
       "note": "",
       "review": "待复核"
@@ -4849,7 +4836,7 @@
       "en": "Expedition Interrupted",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:381"
+        "scenes/universe_endless.tscn:380"
       ],
       "note": "",
       "review": "待复核"
@@ -4862,8 +4849,8 @@
       "en": "Voyage Interrupted · The starship hit a Pollution Core",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:121",
-        "scripts/universe_graph_model.gd:200"
+        "scripts/universe_graph_model.gd:127",
+        "scripts/universe_graph_model.gd:206"
       ],
       "note": "",
       "review": "待复核"
@@ -4879,7 +4866,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/universe_graph_model.gd:113"
+        "scripts/universe_graph_model.gd:119"
       ],
       "note": "",
       "review": "待复核"
@@ -4892,7 +4879,7 @@
       "en": "All pollution flags for this region are already in use",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:135"
+        "scripts/universe_graph_model.gd:141"
       ],
       "note": "",
       "review": "待复核"
@@ -4905,7 +4892,7 @@
       "en": "A pollution flag is misplaced, so the star chain did not expand",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:1094"
+        "scripts/universe_graph_model.gd:1100"
       ],
       "note": "",
       "review": "待复核"
@@ -4918,8 +4905,8 @@
       "en": "Nebula Cleared · The universe ahead is unfolding",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:198",
-        "scripts/universe_graph_model.gd:1121"
+        "scripts/universe_graph_model.gd:204",
+        "scripts/universe_graph_model.gd:1127"
       ],
       "note": "",
       "review": "待复核"
@@ -4932,7 +4919,7 @@
       "en": "Nebula Cleared · One shield layer restored · The universe ahead is unfolding",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:1119"
+        "scripts/universe_graph_model.gd:1125"
       ],
       "note": "",
       "review": "待复核"
@@ -4947,7 +4934,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/universe_graph_model.gd:305"
+        "scripts/universe_graph_model.gd:311"
       ],
       "note": "",
       "review": "待复核"
@@ -4968,7 +4955,7 @@
         "%s"
       ],
       "sources": [
-        "scripts/universe_graph_model.gd:318"
+        "scripts/universe_graph_model.gd:324"
       ],
       "note": "",
       "review": "待复核"
@@ -5014,8 +5001,8 @@
       "en": "Nebula Cluster",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:37",
-        "scripts/universe_graph_model.gd:58"
+        "scripts/universe_graph_model.gd:41",
+        "scripts/universe_graph_model.gd:62"
       ],
       "note": "",
       "review": "待复核"
@@ -5028,7 +5015,7 @@
       "en": "Spiral Arm",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:37"
+        "scripts/universe_graph_model.gd:41"
       ],
       "note": "",
       "review": "待复核"
@@ -5041,7 +5028,7 @@
       "en": "Star Ring",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:37"
+        "scripts/universe_graph_model.gd:41"
       ],
       "note": "",
       "review": "待复核"
@@ -5054,7 +5041,7 @@
       "en": "Twin Clusters",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:37"
+        "scripts/universe_graph_model.gd:41"
       ],
       "note": "",
       "review": "待复核"
@@ -5067,7 +5054,7 @@
       "en": "Branching Star River",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:37"
+        "scripts/universe_graph_model.gd:41"
       ],
       "note": "",
       "review": "待复核"
@@ -5080,7 +5067,7 @@
       "en": "Multi-Core Cluster",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:38"
+        "scripts/universe_graph_model.gd:42"
       ],
       "note": "",
       "review": "待复核"
@@ -5093,7 +5080,7 @@
       "en": "Three-Island Cluster",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:38"
+        "scripts/universe_graph_model.gd:42"
       ],
       "note": "",
       "review": "待复核"
@@ -5106,7 +5093,7 @@
       "en": "Stellar Radiation",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:38"
+        "scripts/universe_graph_model.gd:42"
       ],
       "note": "",
       "review": "待复核"
@@ -5119,8 +5106,8 @@
       "en": "Sparse Star Chain",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:40",
-        "scripts/universe_graph_model.gd:59"
+        "scripts/universe_graph_model.gd:44",
+        "scripts/universe_graph_model.gd:63"
       ],
       "note": "",
       "review": "待复核"
@@ -5133,7 +5120,7 @@
       "en": "Mixed Star Web",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:40"
+        "scripts/universe_graph_model.gd:44"
       ],
       "note": "",
       "review": "待复核"
@@ -5146,7 +5133,7 @@
       "en": "Dense Star Web",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:40"
+        "scripts/universe_graph_model.gd:44"
       ],
       "note": "",
       "review": "待复核"
@@ -5159,7 +5146,7 @@
       "en": "Radial Star Web",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:40"
+        "scripts/universe_graph_model.gd:44"
       ],
       "note": "",
       "review": "待复核"
@@ -5172,7 +5159,7 @@
       "en": "Multi-Star Hubs",
       "placeholders": [],
       "sources": [
-        "scripts/universe_graph_model.gd:40"
+        "scripts/universe_graph_model.gd:44"
       ],
       "note": "",
       "review": "待复核"
@@ -5185,7 +5172,7 @@
       "en": "Generating Star Map",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:272"
+        "scenes/universe_endless.tscn:271"
       ],
       "note": "",
       "review": "待复核"
@@ -5240,7 +5227,7 @@
       "en": "All buoys stopped!",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:3592"
+        "scripts/board.gd:3618"
       ],
       "note": "",
       "review": "待复核"
@@ -5264,7 +5251,7 @@
       "en": "Both pollution rings cleared · Drifting source purified",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:4879"
+        "scripts/board.gd:4908"
       ],
       "note": "",
       "review": "待复核"
@@ -5277,7 +5264,7 @@
       "en": "Look for an edge the two cells share. Touching corners doesn't count.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:122"
+        "scripts/main.gd:121"
       ],
       "note": "",
       "review": "待复核"
@@ -5290,7 +5277,7 @@
       "en": "For example, 1 means one adjacent Pollution Core",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1233"
+        "scripts/main.gd:1264"
       ],
       "note": "",
       "review": "待复核"
@@ -5303,7 +5290,7 @@
       "en": "Try revealing another cell",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1226"
+        "scripts/main.gd:1257"
       ],
       "note": "",
       "review": "待复核"
@@ -5357,7 +5344,7 @@
       "en": "Double-click this number",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1265"
+        "scripts/main.gd:1290"
       ],
       "note": "",
       "review": "待复核"
@@ -5381,7 +5368,7 @@
       "en": "Right-click to remove this wrong flag",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1256"
+        "scripts/main.gd:1281"
       ],
       "note": "",
       "review": "待复核"
@@ -5394,7 +5381,7 @@
       "en": "Right-click to place a pollution marker",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1259"
+        "scripts/main.gd:1284"
       ],
       "note": "",
       "review": "待复核"
@@ -5403,13 +5390,13 @@
       "id": "TXT_0398",
       "category": "补充与兼容文案",
       "status": "运行",
-      "zh_CN": "安全格直接翻开，污染核心自动标记；探测后需重新充能",
-      "en": "Safe cells flip open, cores get flagged; the probe recharges after use",
+      "zh_CN": "安全格翻开，污染核心自动标记；再操作一次，送你一次探测。",
+      "en": "Safe cells open; Cores are flagged. Make one valid move afterward for a bonus probe.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:151"
+        "scripts/main.gd:150"
       ],
-      "note": "",
+      "note": "第一关探测引导须实际完成一次；下一次有效操作补满一次探测。",
       "review": "待复核"
     },
     {
@@ -5420,7 +5407,7 @@
       "en": "Click Here to Try",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1219"
+        "scripts/main.gd:1250"
       ],
       "note": "",
       "review": "待复核"
@@ -5433,7 +5420,7 @@
       "en": "Left: Reveal\nRight: Pollution Flag\nClick a Revealed Number to Expand\n\nOnly Glowing Links Are Adjacent\nCurves and Wormholes Count\n\nFirst Reveal Is Always Safe\nThe First Four Boards Also Protect Neighbors\nHitting a Core Uses a Shield\nand Auto-flags It\n\nBoard Play Is Mouse-only\nEco Scan Is Unavailable\n\nDeeper Voyages\nCreate Richer Star Webs",
       "placeholders": [],
       "sources": [
-        "scenes/universe_endless.tscn:252"
+        "scenes/universe_endless.tscn:251"
       ],
       "note": "",
       "review": "待复核"
@@ -5459,7 +5446,7 @@
       "en": "Quick Expand",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1264"
+        "scripts/main.gd:1289"
       ],
       "note": "",
       "review": "待复核"
@@ -5472,7 +5459,7 @@
       "en": "Nearby numbers count it too, so don't leave it out!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:104"
+        "scripts/main.gd:103"
       ],
       "note": "",
       "review": "待复核"
@@ -5500,7 +5487,7 @@
       "en": "",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1227"
+        "scripts/main.gd:1258"
       ],
       "note": "",
       "review": "待复核"
@@ -5513,7 +5500,7 @@
       "en": "Flag every Pollution Core around the number",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1260"
+        "scripts/main.gd:1285"
       ],
       "note": "",
       "review": "待复核"
@@ -5552,7 +5539,7 @@
       "en": "Press Enter or click Next to continue",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1233"
+        "scripts/main.gd:1264"
       ],
       "note": "",
       "review": "待复核"
@@ -5565,7 +5552,7 @@
       "en": "Press K to remove this wrong flag",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1256"
+        "scripts/main.gd:1281"
       ],
       "note": "",
       "review": "待复核"
@@ -5578,7 +5565,7 @@
       "en": "Press K to place a pollution marker",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1259"
+        "scripts/main.gd:1284"
       ],
       "note": "",
       "review": "待复核"
@@ -5591,7 +5578,7 @@
       "en": "Each number tells you how many Pollution Cores are hidden in neighboring cells.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:123"
+        "scripts/main.gd:122"
       ],
       "note": "",
       "review": "待复核"
@@ -5604,7 +5591,7 @@
       "en": "Invalid launch argument; use --level=1 through --level=21 or --universe.",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:195"
+        "scripts/shell.gd:196"
       ],
       "note": "",
       "review": "待复核"
@@ -5617,7 +5604,7 @@
       "en": "Forest Edge",
       "placeholders": [],
       "sources": [
-        "scripts/level_data.gd:41"
+        "scripts/level_data.gd:47"
       ],
       "note": "",
       "review": "待复核"
@@ -5630,8 +5617,8 @@
       "en": "All flags are in use · If a mine remains, check for a wrong flag",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:2215",
-        "scripts/board.gd:3136"
+        "scripts/board.gd:2234",
+        "scripts/board.gd:3162"
       ],
       "note": "",
       "review": "待复核"
@@ -5644,7 +5631,7 @@
       "en": "Double-click it when all markers are right\nA wrong one blocks the quick expand",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1266"
+        "scripts/main.gd:1291"
       ],
       "note": "",
       "review": "待复核"
@@ -5657,7 +5644,7 @@
       "en": "Pollution Marker",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1249"
+        "scripts/main.gd:1274"
       ],
       "note": "",
       "review": "待复核"
@@ -5672,7 +5659,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3312"
+        "scripts/board.gd:3338"
       ],
       "note": "",
       "review": "待复核"
@@ -5687,7 +5674,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3656"
+        "scripts/board.gd:3682"
       ],
       "note": "",
       "review": "待复核"
@@ -5703,7 +5690,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3757"
+        "scripts/board.gd:3783"
       ],
       "note": "",
       "review": "待复核"
@@ -5718,7 +5705,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3644"
+        "scripts/board.gd:3670"
       ],
       "note": "",
       "review": "待复核"
@@ -5731,7 +5718,7 @@
       "en": "Current Surging · Unanchored pollution is drifting downstream",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:3677"
+        "scripts/board.gd:3703"
       ],
       "note": "",
       "review": "待复核"
@@ -5746,7 +5733,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3762"
+        "scripts/board.gd:3788"
       ],
       "note": "",
       "review": "待复核"
@@ -5761,7 +5748,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3241"
+        "scripts/board.gd:3267"
       ],
       "note": "",
       "review": "待复核"
@@ -5777,7 +5764,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3212"
+        "scripts/board.gd:3238"
       ],
       "note": "",
       "review": "待复核"
@@ -5790,7 +5777,7 @@
       "en": "Drifting source purified · Movement toward the filter stopped",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:3349"
+        "scripts/board.gd:3375"
       ],
       "note": "",
       "review": "待复核"
@@ -5803,7 +5790,7 @@
       "en": "The drifting source crossed the boundary before purification · Mission failed",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:3364"
+        "scripts/board.gd:3390"
       ],
       "note": "",
       "review": "待复核"
@@ -5816,7 +5803,7 @@
       "en": "Cells beneath the drift route never contain static mines and need no flags",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:2201"
+        "scripts/board.gd:2220"
       ],
       "note": "",
       "review": "待复核"
@@ -5832,7 +5819,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:5299"
+        "scripts/board.gd:5328"
       ],
       "note": "",
       "review": "待复核"
@@ -5849,7 +5836,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:5294"
+        "scripts/board.gd:5323"
       ],
       "note": "",
       "review": "待复核"
@@ -5862,7 +5849,7 @@
       "en": "Some cells are safe, others hide scary cores",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1221"
+        "scripts/main.gd:1252"
       ],
       "note": "",
       "review": "待复核"
@@ -5875,7 +5862,7 @@
       "en": "",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1257"
+        "scripts/main.gd:1282"
       ],
       "note": "",
       "review": "待复核"
@@ -5888,7 +5875,7 @@
       "en": "Move, then press J to reveal another cell",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1226"
+        "scripts/main.gd:1257"
       ],
       "note": "",
       "review": "待复核"
@@ -5935,7 +5922,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3502"
+        "scripts/board.gd:3528"
       ],
       "note": "",
       "review": "待复核"
@@ -5951,8 +5938,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3377",
-        "scripts/board.gd:3407",
+        "scripts/board.gd:3403",
+        "scripts/board.gd:3433",
         "scripts/ui_help_catalog.gd:163"
       ],
       "note": "",
@@ -5968,7 +5955,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3448"
+        "scripts/board.gd:3474"
       ],
       "note": "",
       "review": "待复核"
@@ -5983,7 +5970,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3564"
+        "scripts/board.gd:3590"
       ],
       "note": "",
       "review": "待复核"
@@ -5998,7 +5985,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:3631"
+        "scripts/board.gd:3657"
       ],
       "note": "",
       "review": "待复核"
@@ -6076,7 +6063,7 @@
       "en": "Keep using the numbers to locate Pollution Cores",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:98"
+        "scripts/main.gd:97"
       ],
       "note": "",
       "review": "待复核"
@@ -6089,7 +6076,7 @@
       "en": "Great! One more time",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1225"
+        "scripts/main.gd:1256"
       ],
       "note": "",
       "review": "待复核"
@@ -6102,7 +6089,7 @@
       "en": "Green = Safe · Number = Nearby Pollution",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1232"
+        "scripts/main.gd:1263"
       ],
       "note": "",
       "review": "待复核"
@@ -6115,8 +6102,8 @@
       "en": "Filter Boundary",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:2701",
-        "scripts/board.gd:2739"
+        "scripts/board.gd:2720",
+        "scripts/board.gd:2758"
       ],
       "note": "",
       "review": "待复核"
@@ -6129,7 +6116,7 @@
       "en": "Back",
       "placeholders": [],
       "sources": [
-        "scenes/shell.tscn:1290"
+        "scenes/shell.tscn:1307"
       ],
       "note": "",
       "review": "待复核"
@@ -6142,7 +6129,7 @@
       "en": "This Is a Number Cell",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1231"
+        "scripts/main.gd:1262"
       ],
       "note": "",
       "review": "待复核"
@@ -6155,7 +6142,7 @@
       "en": "Select the Number and Press J",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1265"
+        "scripts/main.gd:1290"
       ],
       "note": "",
       "review": "待复核"
@@ -6236,7 +6223,7 @@
       "en": "English",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:1425"
+        "scripts/shell.gd:1435"
       ],
       "note": "",
       "review": "待复核"
@@ -6251,9 +6238,9 @@
       "sources": [
         "scenes/main.tscn:1555",
         "scenes/shell.tscn:1084",
-        "scenes/shell.tscn:1273",
+        "scenes/shell.tscn:1290",
         "scenes/sky_level_15_prototype.tscn:1361",
-        "scenes/universe_endless.tscn:334"
+        "scenes/universe_endless.tscn:333"
       ],
       "note": "地图、设置页与各章节暂停菜单共用入口和标题",
       "review": "待用户确认"
@@ -6262,8 +6249,8 @@
       "id": "TXT_0462",
       "category": "完整操作说明",
       "status": "旧版",
-      "zh_CN": "【目标、数字与计数】\n基础完成条件是翻开全部安全格；漂流物、污染根瘤和雷眼等特殊机制还要求正确处理关联格。数字表示按当前章节邻接规则与该格直接相邻的污染数量，陆地污染根瘤也会计入数字。顶部X/Y表示已用标记/本关核心总数；错误标记和自动标记都会计入X，陆地不可标记根瘤不计入Y。满足数字且周围标记全部正确时，陆地、海洋和天空可双击已翻开的数字（键盘模式按J）展开其余邻格；宇宙再次左键单击已翻开的数字即可展开。\n\n【鼠标操作】\n陆地/海洋：左键翻开，右键标记，双击已翻开的数字展开。天空：左键翻开，右键标记，拖拽旋转球体，双击已翻开的数字展开。宇宙：左键翻开，右键标记，再次左键单击已翻开的数字展开。陆地、海洋和天空的生态探测充满后，按C或点击机器人，再选择一个隐藏格；右键、Esc或C可取消选格，陆地/海洋键盘模式也可按K。宇宙当前没有生态探测。非探测状态下Esc打开或关闭暂停菜单。\n\n【键盘与菜单】\n在设置中选择键盘模式后，陆地/海洋使用方向键或W S A D移动光标，J翻开或展开数字，K标记；天空使用方向键选择相邻球面格、W S A D旋转球体、J翻开或展开数字、K标记、R将当前格转到正面。C在前三章使用生态探测。键盘模式下鼠标仍可用。宇宙棋盘当前仅支持鼠标，操作方式设置不会改变宇宙操作。菜单可用方向键选择、Enter/空格确认。F11或Alt+Enter切换显示模式。\n\n【生态探测】\n陆地、海洋和天空中，每次有效翻开或展开操作，以及每个格子的首次标记，都会积累1点能量；一次操作即使展开多格也只增加1点，能量可带到下一关。每关先完成首次翻格后才能使用探测。机器人头顶三个光点表示12点充能的4/8/12三个阶段。选择隐藏格后，安全格会自动翻开，污染核心会确认并自动标记；探测随即清空能量并重新充能。宇宙不使用生态探测。\n\n【第1～7关：陆地，方格最多8邻接】\n第1关：5×5、5个核心；第2关：6×6、8个核心；第3关：8×8、9个核心，遗迹障碍不可操作且不参与邻接；第4关：9×9、12个核心，随机障碍群改变可操作区域。\n第5～7关的污染根瘤不可操作并计入邻近数字；翻开邻近安全格并正确标记邻近核心后自动净化。首次处理任一未净化根瘤时，启动本关唯一共享倒计时；普通操作不续时，净化一组会刷新完整时长。超时后，所有未净化且已有进度的根瘤向外扩张一环并重新污染该范围：安全格重新闭合，范围内标记与探测确认撤销，同样数量的核心在范围内重排；范围外开合、标记和核心位置不变，边缘数字会随重算更新。暂停、引导和交互锁定期间停表。\n第5关：10×10、13个核心、1组随机障碍、2个根瘤，共享45秒；第6关：12×12、17个核心、2组随机障碍、3个根瘤，共享40秒；第7关：13×13、20个核心、三条根系（每条3个根瘤）与污染母株，共享60秒，依次净化三条根系后净化Boss。\n\n【第8～14关：海洋，六边形最多6邻接】\n只有共享边的六边形才相邻，第10关开始出现的珊瑚墙会切断数字、零格展开和数字连锁。第8关：6×6、7个核心；第9关：8×7、10个核心；第10关：9×8、14个核心、2段墙。\n第11关：10×9、17个总核心；两组漂流物每7秒轮流右移，每组含2个安全浮标和2颗水雷。第12关：11×10、21个总核心；三组漂流物每6秒轮流右移。安全浮标需翻开，水雷需标记；解决一组只停止该组，未完成组的任一浮标越过右侧隔离边界即失败，移动后所有相关数字实时重算。\n第13关：12×11、25个核心、1段墙和2个潮区；第14关：13×12、30个核心、2段墙和3个潮区。只能操作当前亮起潮区，完成后解锁下一潮区并自动展开安全片区；已退潮区域仍可操作，边界数字会重新计算。\n\n【第15～21关：天空，球面共享边邻接】\n五边形有5个邻格，六边形有6个邻格；只有球面共享边才相邻，背面仍属于同一棋盘，每局首次翻开必定安全。第15关32面/6核心；第16关42面/8；第17关92面/15；第18关162面/26；第19关252面/40；第20关362面/58；第21关492面/78。\n第17～21关每次安全翻格有20%概率触发吹风，随机翻开安全格或自动标记核心。第19～21关另有一面云盾，误触核心时70%概率成功保护并自动标记，成功后本局消耗。第20/21关依探索进度出现3/5道雷眼，雷眼已包含在58/78总核心内；雷眼本体不可操作，处理周围安全格和普通核心后会自动击破，无需双击，击破全部雷眼即获胜。\n\n【宇宙远征】\n宇宙没有编号关卡、独立地图、生态探测或勋章本，棋盘目前仅支持鼠标。左侧显示本次远征数据，右侧可暂停、开启新宇宙或返回天空篇。只有发光连线才相邻；银灰直线、青蓝弧线和紫色虫洞都计入数字。\n每张棋盘首次净化必定安全：前两张另保护2颗邻星，第3～4张另保护1颗，之后只保护首点。星舰初始有2层护盾；误触污染先消耗1层并自动标记，护盾耗尽后再误触才失败。完成第7张棋盘恢复1层，此后每5张再恢复1层，上限2层。翻开当前棋盘全部安全星核后自动生成下一张。\n每次真正生成新棋盘——首次进入、成功推进或重新远征——终身累计立即加1；失败、暂停、退出和界面刷新不会清零或重复计数。首次生成第1000张时冻结当前远征，播放一次性透视滚动字幕并揭示奖杯，随后自动进入勋章殿堂完成放置；关闭殿堂后恢复同一张第1000棋盘。\n\n【勋章、勋章本与殿堂】\n陆地、海洋或天空任一关胜利后，该关勋章会在中央旋转放大并伴随金色辉光。任意鼠标键、Space、Enter或手柄按钮可收入对应章节勋章本。从胜利进入勋章本后，左键、Space、Enter或手柄按钮继续下一关/章节；右键或Esc返回当前胜利界面；右下按钮打开勋章殿堂。\n欢迎页、地图和设置页的勋章入口都进入勋章殿堂。殿堂没有返回按钮：左键或右键点击四个展示台之外的空白处，或按Esc返回进入前页面。陆地、海洋、天空封皮可打开对应勋章本；宇宙展示台没有按钮和勋章本。1000前按十进制展示累计值：小行星是个位、大行星是十位、小星团是百位；达到1000后永久显示旋转银河与终极奖杯，累计数字继续增长。\n\n【导航、设置与辅助】\n欢迎页“开始旅程”进入陆地地图，“勋章殿堂”进入殿堂。地图单击节点选择、再次单击进入；从暂停进入地图时“返回关卡”恢复原局，普通地图使用“进入所选关卡”。陆地篇没有上一章，章节导航不会循环。天空地图的下一章节进入宇宙，宇宙可返回天空篇。\n设置可调整总音量、BGM、音效、显示模式、前三章鼠标/键盘操作方式和中英文，并自动保存。陆地/海洋默认首翻可能触雷；同关连续2次首翻失败后，下一局保证首翻安全；连续3次在前5步内失败后，下一局直接打开安全区域。天空和宇宙每局首翻始终安全。\n陆地、海洋、天空暂停菜单可继续、重开、进入关卡选择、设置、操作说明、返回主菜单或退出；宇宙暂停菜单可继续、开启新宇宙、设置、操作说明、返回欢迎界面或退出，常驻右栏另可返回天空篇。",
-      "en": "[GOALS, NUMBERS, AND COUNTER]\nThe basic goal is to reveal every safe cell; drift groups, pollution nodules, Storm Eyes, and other special mechanics also require their related cells to be resolved. A number counts pollution directly adjacent under the current chapter's rules, and Land pollution nodules count too. The top X/Y means flags used / total cores. Wrong and automatic flags increase X; unflaggable Land nodules are excluded from Y. When every surrounding flag is correct and the count matches, double-click a revealed number in Land, Ocean, or Sky (or press J in Keyboard mode) to expand. In Universe, click a revealed number again.\n\n[MOUSE CONTROLS]\nLand/Ocean: left-click to reveal, right-click to flag, and double-click a revealed number to expand. Sky: left-click to reveal, right-click to flag, drag to rotate, and double-click a revealed number to expand. Universe: left-click to reveal, right-click to flag, and click a revealed number again to expand. In Land, Ocean, and Sky, press C or click the robot when Eco Scan is full, then choose a hidden cell. Cancel with Right Click, Esc, or C; Keyboard mode in Land/Ocean also accepts K. Universe has no Eco Scan. Outside Scan targeting, Esc toggles pause.\n\n[KEYBOARD AND MENUS]\nIn Keyboard mode, Land/Ocean use Arrows or W S A D to move, J to reveal or expand, and K to flag. Sky uses Arrows to select an adjacent face, W S A D to rotate, J to reveal or expand, K to flag, and R to center the selected face. C activates Eco Scan in the first three chapters. Mouse remains available. Universe board play is mouse-only and ignores the Controls setting. Menus use Arrows and Enter/Space. F11 or Alt+Enter changes display mode.\n\n[ECO SCAN]\nIn Land, Ocean, and Sky, each successful reveal/expand action and the first flag placed on each cell add 1 energy. One action still adds only 1 even if it opens several cells, and energy carries between levels. Each level requires one reveal before Scan can be used. The robot's three lights mark 4/8/12 energy. A scanned safe cell is revealed automatically; a Pollution Core is confirmed and flagged automatically. The charge then empties and must refill. Universe has no Eco Scan.\n\n[LEVELS 1–7: LAND, UP TO 8 SQUARE NEIGHBORS]\nLevel 1: 5×5/5 cores; Level 2: 6×6/8; Level 3: 8×8/9 with inoperable ruins ignored by adjacency; Level 4: 9×9/12 with random obstacle clusters.\nPollution nodules on Levels 5–7 cannot be operated and count in nearby numbers. Reveal safe neighbors and correctly flag polluted neighbors to cleanse them. The first action around any uncleansed nodule starts one shared timer for the level. Ordinary actions do not extend it; cleansing one group resets the full time. On timeout, every uncleansed group with progress repollutes its local area plus one outer ring: safe cells close, flags and Scan confirmations clear, and the same number of cores is redistributed inside. Outside reveal states, flags, and core positions stay unchanged; boundary numbers update. Pauses, guides, and interaction locks stop the timer.\nLevel 5: 10×10/13, 1 obstacle cluster, 2 nodules, shared 45 seconds. Level 6: 12×12/17, 2 obstacle clusters, 3 nodules, shared 40 seconds. Level 7: 13×13/20, three roots with 3 nodules each, and the mother tree, shared 60 seconds; cleanse all three roots to cleanse the boss.\n\n[LEVELS 8–14: OCEAN, UP TO 6 HEX NEIGHBORS]\nOnly hexes sharing an edge are adjacent. Coral walls first appear in Level 10 and cut number counting, zero expansion, and chording. Level 8: 6×6/7; Level 9: 8×7/10; Level 10: 9×8/14 with 2 walls.\nLevel 11: 10×9/17 total cores; two drift groups take turns moving every 7 seconds, each with 2 safe buoys and 2 mines. Level 12: 11×10/21 total; three groups move every 6 seconds. Reveal buoys and flag mines. Solving one group stops only that group; any buoy in an unresolved group crossing the right isolation boundary causes failure, and related numbers recalculate after every move.\nLevel 13: 12×11/25 with 1 wall and 2 tidal zones. Level 14: 13×12/30 with 2 walls and 3 zones. Only the lit zone can be played; completion unlocks the next and opens a safe patch. Earlier zones remain playable and boundary numbers recalculate.\n\n[LEVELS 15–21: SKY, SHARED-EDGE SPHERE ADJACENCY]\nPentagons have 5 neighbors and hexagons have 6; only shared sphere edges count, rear faces remain on the same board, and every first reveal is safe. Levels 15–21 use 32/6, 42/8, 92/15, 162/26, 252/40, 362/58, and 492/78 faces/cores.\nOn Levels 17–21, each safe reveal has a one-in-five chance to trigger Breeze Aid, revealing a safe face or auto-flagging a core. Levels 19–21 also have one Cloud Shield: a core hit has a seven-in-ten chance to be blocked and auto-flagged, consuming the shield on success. Levels 20/21 reveal 3/5 Storm Eyes as exploration advances; these Eyes are included in the 58/78 total. Eyes cannot be operated and break automatically when their safe and polluted neighbors are resolved—no double-click required. Break them all to win.\n\n[UNIVERSE EXPEDITION]\nUniverse has no numbered levels, separate map, Eco Scan, or Badge Book, and board play is mouse-only. The left panel shows expedition data; the right panel pauses, starts a new Universe, or returns to Sky. Only glowing links are adjacent; silver lines, cyan curves, and purple wormholes all count.\nEvery first reveal is safe: Boards 1–2 also protect 2 neighbors, Boards 3–4 protect 1, and later boards protect only the chosen node. The ship starts with 2 shields. Hitting pollution first consumes 1 shield and auto-flags it; a hit after shields are gone ends the expedition. Board 7 restores 1 shield, then every 5 boards restores another, up to 2. Revealing every safe star automatically generates the next board.\nEvery genuinely generated board—initial entry, successful advance, or new expedition—adds 1 to the lifetime total. Failure, pause, exit, and UI refresh never reset or duplicate it. The first generation of Board 1,000 freezes the expedition for a one-time perspective crawl and trophy reveal, then opens Badge Hall for placement. Closing the Hall resumes that same board.\n\n[BADGES, BADGE BOOKS, AND BADGE HALL]\nAfter any Land, Ocean, or Sky victory, that level's badge spins and grows at center with a golden glow. Any mouse button, Space, Enter, or a gamepad button stores it in that chapter's Badge Book. From victory, Left Click, Space, Enter, or gamepad continues to the next level/chapter; Right Click or Esc returns to victory; the bottom-right button opens Badge Hall.\nBadge entries on the welcome screen, maps, and Settings all open Badge Hall. The Hall has no Back button: left- or right-click outside the four showcases, or press Esc, to return. Land, Ocean, and Sky covers open their Badge Books; Universe has no button or Badge Book. Before 1,000, asteroids show ones, planets tens, and clusters hundreds. At 1,000, a permanently rotating galaxy and trophy replace those counters while the numeric lifetime total keeps growing.\n\n[NAVIGATION, SETTINGS, AND ASSISTS]\n“Start Journey” opens the Land map and “Badge Hall” opens the Hall. Click a map node once to select and again to enter. From pause, “Back to Level” resumes the current game; normal maps use “Enter Selected Level.” Land has no previous chapter and chapter navigation does not loop. Sky's next chapter enters Universe, and Universe can return to Sky.\nSettings control master volume, BGM, SFX, display mode, mouse/keyboard controls for the first three chapters, and language, and save automatically. Land/Ocean may hit pollution on the first reveal by default. After 2 consecutive first-reveal losses, the next attempt guarantees safety; after 3 consecutive losses within the first 5 moves, the next attempt opens a safe region. Sky and Universe always guarantee the first reveal.\nLand, Ocean, and Sky pause menus can resume, restart, open Level Select, Settings, or this guide, return to the main menu, or quit. Universe pause can resume, start a new Universe, open Settings or this guide, return to the welcome screen, or quit; its right panel separately returns to Sky.",
+      "zh_CN": "以下关卡数值以困难档为准。普通和地狱的雷数、机制和探测充能随难度调整。\n\n【目标、数字与计数】\n基础完成条件是翻开全部安全格；漂流物、污染根瘤和雷眼等特殊机制还要求正确处理关联格。数字表示按当前章节邻接规则与该格直接相邻的污染数量，陆地污染根瘤也会计入数字。顶部X/Y表示已用标记/本关核心总数；错误标记和自动标记都会计入X，陆地不可标记根瘤不计入Y。满足数字且周围标记全部正确时，陆地、海洋和天空可双击已翻开的数字（键盘模式按J）展开其余邻格；宇宙再次左键单击已翻开的数字即可展开。\n\n【鼠标操作】\n陆地/海洋：左键翻开，右键标记，双击已翻开的数字展开。天空：左键翻开，右键标记，拖拽旋转球体，双击已翻开的数字展开。宇宙：左键翻开，右键标记，再次左键单击已翻开的数字展开。陆地、海洋和天空的生态探测充满后，按C或点击机器人，再选择一个隐藏格；右键、Esc或C可取消选格，陆地/海洋键盘模式也可按K。宇宙当前没有生态探测。非探测状态下Esc打开或关闭暂停菜单。\n\n【键盘与菜单】\n在设置中选择键盘模式后，陆地/海洋使用方向键或W S A D移动光标，J翻开或展开数字，K标记；天空使用方向键选择相邻球面格、W S A D旋转球体、J翻开或展开数字、K标记、R将当前格转到正面。C在前三章使用生态探测。键盘模式下鼠标仍可用。宇宙棋盘当前仅支持鼠标，操作方式设置不会改变宇宙操作。菜单可用方向键选择、Enter/空格确认。F11或Alt+Enter切换显示模式。\n\n【生态探测】\n陆地、海洋和天空中，每次有效翻开或展开操作，以及每个格子的首次标记，都会积累1点能量；一次操作即使展开多格也只增加1点，能量可带到下一关。每关先完成首次翻格后才能使用探测。机器人头顶三个光点表示12点充能的4/8/12三个阶段。选择隐藏格后，安全格会自动翻开，污染核心会确认并自动标记；探测随即清空能量并重新充能。宇宙不使用生态探测。\n\n【第1～7关：陆地，方格最多8邻接】\n第1关：5×5、5个核心；第2关：6×6、8个核心；第3关：8×8、9个核心，遗迹障碍不可操作且不参与邻接；第4关：9×9、12个核心，随机障碍群改变可操作区域。\n第5～7关的污染根瘤不可操作并计入邻近数字；翻开邻近安全格并正确标记邻近核心后自动净化。首次处理任一未净化根瘤时，启动本关唯一共享倒计时；普通操作不续时，净化一组会刷新完整时长。超时后，所有未净化且已有进度的根瘤向外扩张一环并重新污染该范围：安全格重新闭合，范围内标记与探测确认撤销，同样数量的核心在范围内重排；范围外开合、标记和核心位置不变，边缘数字会随重算更新。暂停、引导和交互锁定期间停表。\n第5关：10×10、13个核心、1组随机障碍、2个根瘤，共享45秒；第6关：12×12、17个核心、2组随机障碍、3个根瘤，共享40秒；第7关：13×13、20个核心、三条根系（每条3个根瘤）与污染母株，共享60秒，依次净化三条根系后净化Boss。\n\n【第8～14关：海洋，六边形最多6邻接】\n只有共享边的六边形才相邻，第10关开始出现的珊瑚墙会切断数字、零格展开和数字连锁。第8关：6×6、7个核心；第9关：8×7、10个核心；第10关：9×8、14个核心、2段墙。\n第11关：10×9、17个总核心；两组漂流物每7秒轮流右移，每组含2个安全浮标和2颗水雷。第12关：11×10、21个总核心；三组漂流物每6秒轮流右移。安全浮标需翻开，水雷需标记；解决一组只停止该组，未完成组的任一浮标越过右侧隔离边界即失败，移动后所有相关数字实时重算。\n第13关：12×11、25个核心、1段墙和2个潮区；第14关：13×12、30个核心、2段墙和3个潮区。只能操作当前亮起潮区，完成后解锁下一潮区并自动展开安全片区；已退潮区域仍可操作，边界数字会重新计算。\n\n【第15～21关：天空，球面共享边邻接】\n五边形有5个邻格，六边形有6个邻格；只有球面共享边才相邻，背面仍属于同一棋盘，每局首次翻开必定安全。第15关32面/6核心；第16关42面/8；第17关92面/15；第18关162面/26；第19关252面/40；第20关362面/58；第21关492面/78。\n第17～21关每次安全翻格有20%概率触发吹风，随机翻开安全格或自动标记核心。第19～21关另有一面云盾，误触核心时70%概率成功保护并自动标记，成功后本局消耗。第20/21关依探索进度出现3/5道雷眼，雷眼已包含在58/78总核心内；雷眼本体不可操作，处理周围安全格和普通核心后会自动击破，无需双击，击破全部雷眼即获胜。\n\n【宇宙远征】\n宇宙没有编号关卡、独立地图、生态探测或勋章本，棋盘目前仅支持鼠标。左侧显示本次远征数据，右侧可暂停、开启新宇宙或返回天空篇。只有发光连线才相邻；银灰直线、青蓝弧线和紫色虫洞都计入数字。\n每张棋盘首次净化必定安全：前两张另保护2颗邻星，第3～4张另保护1颗，之后只保护首点。星舰初始有2层护盾；误触污染先消耗1层并自动标记，护盾耗尽后再误触才失败。完成第7张棋盘恢复1层，此后每5张再恢复1层，上限2层。翻开当前棋盘全部安全星核后自动生成下一张。\n每次真正生成新棋盘——首次进入、成功推进或重新远征——终身累计立即加1；失败、暂停、退出和界面刷新不会清零或重复计数。首次生成第1000张时冻结当前远征，播放一次性透视滚动字幕并揭示奖杯，随后自动进入勋章殿堂完成放置；关闭殿堂后恢复同一张第1000棋盘。\n\n【勋章、勋章本与殿堂】\n陆地、海洋或天空任一关胜利后，该关勋章会在中央旋转放大并伴随金色辉光。任意鼠标键、Space、Enter或手柄按钮可收入对应章节勋章本。从胜利进入勋章本后，左键、Space、Enter或手柄按钮继续下一关/章节；右键或Esc返回当前胜利界面；右下按钮打开勋章殿堂。\n欢迎页、地图和设置页的勋章入口都进入勋章殿堂。殿堂没有返回按钮：左键或右键点击四个展示台之外的空白处，或按Esc返回进入前页面。陆地、海洋、天空封皮可打开对应勋章本；宇宙展示台没有按钮和勋章本。1000前按十进制展示累计值：小行星是个位、大行星是十位、小星团是百位；达到1000后永久显示旋转银河与终极奖杯，累计数字继续增长。\n\n【导航、设置与辅助】\n欢迎页“开始旅程”进入陆地地图，“勋章殿堂”进入殿堂。地图单击节点选择、再次单击进入；从暂停进入地图时“返回关卡”恢复原局，普通地图使用“进入所选关卡”。陆地篇没有上一章，章节导航不会循环。天空地图的下一章节进入宇宙，宇宙可返回天空篇。\n设置可调整总音量、BGM、音效、显示模式、前三章鼠标/键盘操作方式和中英文，并自动保存。陆地/海洋默认首翻可能触雷；同关连续2次首翻失败后，下一局保证首翻安全；连续3次在前5步内失败后，下一局直接打开安全区域。天空和宇宙每局首翻始终安全。\n陆地、海洋、天空暂停菜单可继续、重开、进入关卡选择、设置、操作说明、返回主菜单或退出；宇宙暂停菜单可继续、开启新宇宙、设置、操作说明、返回欢迎界面或退出，常驻右栏另可返回天空篇。",
+      "en": "Level figures below are for Hard. Core counts, mechanics and probe capacity vary on Normal and Hell.\n\n[GOALS, NUMBERS, AND COUNTER]\nThe basic goal is to reveal every safe cell; drift groups, pollution nodules, Storm Eyes, and other special mechanics also require their related cells to be resolved. A number counts pollution directly adjacent under the current chapter's rules, and Land pollution nodules count too. The top X/Y means flags used / total cores. Wrong and automatic flags increase X; unflaggable Land nodules are excluded from Y. When every surrounding flag is correct and the count matches, double-click a revealed number in Land, Ocean, or Sky (or press J in Keyboard mode) to expand. In Universe, click a revealed number again.\n\n[MOUSE CONTROLS]\nLand/Ocean: left-click to reveal, right-click to flag, and double-click a revealed number to expand. Sky: left-click to reveal, right-click to flag, drag to rotate, and double-click a revealed number to expand. Universe: left-click to reveal, right-click to flag, and click a revealed number again to expand. In Land, Ocean, and Sky, press C or click the robot when Eco Scan is full, then choose a hidden cell. Cancel with Right Click, Esc, or C; Keyboard mode in Land/Ocean also accepts K. Universe has no Eco Scan. Outside Scan targeting, Esc toggles pause.\n\n[KEYBOARD AND MENUS]\nIn Keyboard mode, Land/Ocean use Arrows or W S A D to move, J to reveal or expand, and K to flag. Sky uses Arrows to select an adjacent face, W S A D to rotate, J to reveal or expand, K to flag, and R to center the selected face. C activates Eco Scan in the first three chapters. Mouse remains available. Universe board play is mouse-only and ignores the Controls setting. Menus use Arrows and Enter/Space. F11 or Alt+Enter changes display mode.\n\n[ECO SCAN]\nIn Land, Ocean, and Sky, each successful reveal/expand action and the first flag placed on each cell add 1 energy. One action still adds only 1 even if it opens several cells, and energy carries between levels. Each level requires one reveal before Scan can be used. The robot's three lights mark 4/8/12 energy. A scanned safe cell is revealed automatically; a Pollution Core is confirmed and flagged automatically. The charge then empties and must refill. Universe has no Eco Scan.\n\n[LEVELS 1–7: LAND, UP TO 8 SQUARE NEIGHBORS]\nLevel 1: 5×5/5 cores; Level 2: 6×6/8; Level 3: 8×8/9 with inoperable ruins ignored by adjacency; Level 4: 9×9/12 with random obstacle clusters.\nPollution nodules on Levels 5–7 cannot be operated and count in nearby numbers. Reveal safe neighbors and correctly flag polluted neighbors to cleanse them. The first action around any uncleansed nodule starts one shared timer for the level. Ordinary actions do not extend it; cleansing one group resets the full time. On timeout, every uncleansed group with progress repollutes its local area plus one outer ring: safe cells close, flags and Scan confirmations clear, and the same number of cores is redistributed inside. Outside reveal states, flags, and core positions stay unchanged; boundary numbers update. Pauses, guides, and interaction locks stop the timer.\nLevel 5: 10×10/13, 1 obstacle cluster, 2 nodules, shared 45 seconds. Level 6: 12×12/17, 2 obstacle clusters, 3 nodules, shared 40 seconds. Level 7: 13×13/20, three roots with 3 nodules each, and the mother tree, shared 60 seconds; cleanse all three roots to cleanse the boss.\n\n[LEVELS 8–14: OCEAN, UP TO 6 HEX NEIGHBORS]\nOnly hexes sharing an edge are adjacent. Coral walls first appear in Level 10 and cut number counting, zero expansion, and chording. Level 8: 6×6/7; Level 9: 8×7/10; Level 10: 9×8/14 with 2 walls.\nLevel 11: 10×9/17 total cores; two drift groups take turns moving every 7 seconds, each with 2 safe buoys and 2 mines. Level 12: 11×10/21 total; three groups move every 6 seconds. Reveal buoys and flag mines. Solving one group stops only that group; any buoy in an unresolved group crossing the right isolation boundary causes failure, and related numbers recalculate after every move.\nLevel 13: 12×11/25 with 1 wall and 2 tidal zones. Level 14: 13×12/30 with 2 walls and 3 zones. Only the lit zone can be played; completion unlocks the next and opens a safe patch. Earlier zones remain playable and boundary numbers recalculate.\n\n[LEVELS 15–21: SKY, SHARED-EDGE SPHERE ADJACENCY]\nPentagons have 5 neighbors and hexagons have 6; only shared sphere edges count, rear faces remain on the same board, and every first reveal is safe. Levels 15–21 use 32/6, 42/8, 92/15, 162/26, 252/40, 362/58, and 492/78 faces/cores.\nOn Levels 17–21, each safe reveal has a one-in-five chance to trigger Breeze Aid, revealing a safe face or auto-flagging a core. Levels 19–21 also have one Cloud Shield: a core hit has a seven-in-ten chance to be blocked and auto-flagged, consuming the shield on success. Levels 20/21 reveal 3/5 Storm Eyes as exploration advances; these Eyes are included in the 58/78 total. Eyes cannot be operated and break automatically when their safe and polluted neighbors are resolved—no double-click required. Break them all to win.\n\n[UNIVERSE EXPEDITION]\nUniverse has no numbered levels, separate map, Eco Scan, or Badge Book, and board play is mouse-only. The left panel shows expedition data; the right panel pauses, starts a new Universe, or returns to Sky. Only glowing links are adjacent; silver lines, cyan curves, and purple wormholes all count.\nEvery first reveal is safe: Boards 1–2 also protect 2 neighbors, Boards 3–4 protect 1, and later boards protect only the chosen node. The ship starts with 2 shields. Hitting pollution first consumes 1 shield and auto-flags it; a hit after shields are gone ends the expedition. Board 7 restores 1 shield, then every 5 boards restores another, up to 2. Revealing every safe star automatically generates the next board.\nEvery genuinely generated board—initial entry, successful advance, or new expedition—adds 1 to the lifetime total. Failure, pause, exit, and UI refresh never reset or duplicate it. The first generation of Board 1,000 freezes the expedition for a one-time perspective crawl and trophy reveal, then opens Badge Hall for placement. Closing the Hall resumes that same board.\n\n[BADGES, BADGE BOOKS, AND BADGE HALL]\nAfter any Land, Ocean, or Sky victory, that level's badge spins and grows at center with a golden glow. Any mouse button, Space, Enter, or a gamepad button stores it in that chapter's Badge Book. From victory, Left Click, Space, Enter, or gamepad continues to the next level/chapter; Right Click or Esc returns to victory; the bottom-right button opens Badge Hall.\nBadge entries on the welcome screen, maps, and Settings all open Badge Hall. The Hall has no Back button: left- or right-click outside the four showcases, or press Esc, to return. Land, Ocean, and Sky covers open their Badge Books; Universe has no button or Badge Book. Before 1,000, asteroids show ones, planets tens, and clusters hundreds. At 1,000, a permanently rotating galaxy and trophy replace those counters while the numeric lifetime total keeps growing.\n\n[NAVIGATION, SETTINGS, AND ASSISTS]\n“Start Journey” opens the Land map and “Badge Hall” opens the Hall. Click a map node once to select and again to enter. From pause, “Back to Level” resumes the current game; normal maps use “Enter Selected Level.” Land has no previous chapter and chapter navigation does not loop. Sky's next chapter enters Universe, and Universe can return to Sky.\nSettings control master volume, BGM, SFX, display mode, mouse/keyboard controls for the first three chapters, and language, and save automatically. Land/Ocean may hit pollution on the first reveal by default. After 2 consecutive first-reveal losses, the next attempt guarantees safety; after 3 consecutive losses within the first 5 moves, the next attempt opens a safe region. Sky and Universe always guarantee the first reveal.\nLand, Ocean, and Sky pause menus can resume, restart, open Level Select, Settings, or this guide, return to the main menu, or quit. Universe pause can resume, start a new Universe, open Settings or this guide, return to the welcome screen, or quit; its right panel separately returns to Sky.",
       "placeholders": [],
       "sources": [],
       "note": "旧版整段操作说明，已由 scripts/ui_help_catalog.gd 的逐 UI 元素目录替代；保留永久编号与双语历史，不再运行。",
@@ -6378,7 +6365,7 @@
       "sources": [
         "scenes/shell.tscn:763",
         "scenes/shell.tscn:1091",
-        "scenes/shell.tscn:1280",
+        "scenes/shell.tscn:1297",
         "scripts/ui_help_catalog.gd:333",
         "scripts/ui_help_catalog.gd:338"
       ],
@@ -6532,8 +6519,8 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:4905",
-        "scripts/board.gd:4987",
+        "scripts/board.gd:4934",
+        "scripts/board.gd:5016",
         "scripts/ui_help_catalog.gd:95"
       ],
       "note": "局部倒计时开始提示",
@@ -6549,7 +6536,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/board.gd:4985"
+        "scripts/board.gd:5014"
       ],
       "note": "最后五秒提示",
       "review": "待用户确认"
@@ -6562,7 +6549,7 @@
       "en": "Pollution spread: nearby cells are polluted again",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:5000"
+        "scripts/board.gd:5029"
       ],
       "note": "局部再污染完成提示",
       "review": "待用户确认"
@@ -6575,8 +6562,8 @@
       "en": "Ren: Watch Out—Pollution Can Spread!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:106",
-        "scripts/main.gd:115"
+        "scripts/main.gd:105",
+        "scripts/main.gd:114"
       ],
       "note": "机制引导标题；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待用户确认"
@@ -6589,7 +6576,7 @@
       "en": "Start playing and the cleansing countdown begins.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:115"
+        "scripts/main.gd:114"
       ],
       "note": "机制引导正文",
       "review": "待用户确认"
@@ -6602,7 +6589,7 @@
       "en": "Cleansing any root resets the countdown.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:115"
+        "scripts/main.gd:114"
       ],
       "note": "机制引导提示",
       "review": "待用户确认"
@@ -6648,7 +6635,7 @@
       "en": "Ren: The Old Clues Can't Be Trusted!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:116"
+        "scripts/main.gd:115"
       ],
       "note": "机制引导第三段标题；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待用户确认"
@@ -6661,7 +6648,7 @@
       "en": "Pollution spreads across two rings of cells, reshuffling every Pollution Core inside.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:116"
+        "scripts/main.gd:115"
       ],
       "note": "机制引导第三段正文",
       "review": "待用户确认"
@@ -6674,8 +6661,8 @@
       "en": "Our new clues are mixed up again—let's look for them together!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:107",
-        "scripts/main.gd:116"
+        "scripts/main.gd:106",
+        "scripts/main.gd:115"
       ],
       "note": "机制引导第三段提示",
       "review": "待用户确认"
@@ -6688,7 +6675,7 @@
       "en": "All pollution nodules are fully cleansed",
       "placeholders": [],
       "sources": [
-        "scripts/board.gd:5150"
+        "scripts/board.gd:5179"
       ],
       "note": "全部根瘤净化后替换倒计时",
       "review": "待用户确认"
@@ -6701,9 +6688,10 @@
       "en": "Enter Selected Level",
       "placeholders": [],
       "sources": [
-        "scripts/shell.gd:498",
-        "scripts/shell.gd:772",
-        "scripts/shell.gd:1502"
+        "scenes/shell.tscn:1077",
+        "scripts/shell.gd:496",
+        "scripts/shell.gd:767",
+        "scripts/shell.gd:1532"
       ],
       "note": "普通地图快捷按钮；暂停返回地图时仍使用TXT_0034",
       "review": "待用户确认"
@@ -6716,8 +6704,8 @@
       "en": "Click Ren to Scan",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1042",
-        "scripts/sky_level_prototype.gd:842"
+        "scripts/main.gd:1051",
+        "scripts/sky_level_prototype.gd:857"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -6730,8 +6718,8 @@
       "en": "Scan Charging",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1043",
-        "scripts/sky_level_prototype.gd:843"
+        "scripts/main.gd:1052",
+        "scripts/sky_level_prototype.gd:858"
       ],
       "note": "",
       "review": "待复核"
@@ -6744,7 +6732,7 @@
       "en": "Hi!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1204"
+        "scripts/main.gd:1235"
       ],
       "note": "",
       "review": "待复核"
@@ -6757,7 +6745,7 @@
       "en": "Ren will be by your side on the cleanup journey ahead!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1206"
+        "scripts/main.gd:1237"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -6770,7 +6758,7 @@
       "en": "I'm Ren, your eco robot!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1205"
+        "scripts/main.gd:1236"
       ],
       "note": "机器人英文名定为 Ren，替换 Sprout。",
       "review": "待复核"
@@ -6783,7 +6771,7 @@
       "en": "The puzzle happens right on this board",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:1220"
+        "scripts/main.gd:1251"
       ],
       "note": "",
       "review": "待复核"
@@ -6796,7 +6784,7 @@
       "en": "Once you start cleansing, all nodules share one countdown.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:106"
+        "scripts/main.gd:105"
       ],
       "note": "第五关机制引导正文；与第七关树根文案独立。",
       "review": "待用户确认"
@@ -6809,7 +6797,7 @@
       "en": "Cleanse a nodule and the countdown starts over.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:106"
+        "scripts/main.gd:105"
       ],
       "note": "第五关机制引导提示；与第七关树根文案独立。",
       "review": "待用户确认"
@@ -6822,7 +6810,7 @@
       "en": "Ren: Those Old Clues May Fool Us Now!",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:107"
+        "scripts/main.gd:106"
       ],
       "note": "第五关旧线索页标题；保留原有措辞。；机器人英文名定为 Ren，替换 Sprout。",
       "review": "待用户确认"
@@ -6835,7 +6823,7 @@
       "en": "Pollution spreads outward by two rings, reshuffling the Pollution Cores inside.",
       "placeholders": [],
       "sources": [
-        "scripts/main.gd:107"
+        "scripts/main.gd:106"
       ],
       "note": "第五关旧线索页正文；明确两圈蔓延范围。",
       "review": "待用户确认"
@@ -6862,7 +6850,7 @@
         "%d"
       ],
       "sources": [
-        "scripts/main.gd:1894"
+        "scripts/main.gd:1953"
       ],
       "note": "漂流浮标通用目标；两组且每组两雷时使用TXT_0118定稿。",
       "review": "待复核"
@@ -9139,8 +9127,8 @@
       "id": "TXT_0708",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "从第19关起，误触污染核心时，云盾有机会帮你挡下，并自动标记它。每局最多成功一次，可不是每次都能接住哦。",
-      "en": "From Level 19, the Cloud Shield may block an accidental Pollution Core reveal and flag it automatically. It can succeed at most once per game and is not guaranteed.",
+      "zh_CN": "从第19关起，云盾每局可挡下一次误触并自动标记。普通必定触发，困难和地狱有七成机会。",
+      "en": "From Level 19, the Cloud Shield can block one hit per game and flag the core. It always triggers on Normal and has a seven-in-ten chance on Hard and Hell.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:243"
@@ -9540,8 +9528,8 @@
       "id": "TXT_0742",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "远征开始有两层护盾，误触污染会消耗一层并自动标记。护盾耗尽后，再次误触就会结束远征，不能把它当作探测。",
-      "en": "An expedition starts with two shield layers. A polluted reveal spends one layer and flags the core. Revealing pollution with no shield ends the expedition, so do not use shields as probes.",
+      "zh_CN": "普通、困难、地狱分别有3、2、1层护盾。误触污染会消耗一层并自动标记。耗尽后再误触，远征就会结束。",
+      "en": "Start with 3 shields on Normal, 2 on Hard and 1 on Hell. Hitting pollution spends a shield and flags the core. Another hit with no shields ends the expedition.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:291"
@@ -10689,8 +10677,8 @@
       "id": "TXT_0843",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "古树三条根系由成组根瘤连接，按根瘤条件逐组净化。古树不能直接操作，三条根系全部净化后才会恢复。",
-      "en": "The ancient tree has three roots formed from nodule groups. Cleanse each group using the nodule rules. The tree cannot be operated directly; it recovers after all three roots are cleansed.",
+      "zh_CN": "古树的每条根系都有一组根瘤。按根瘤规则逐组净化。普通和困难有三条根系，地狱有四条，全部净化后古树就会恢复。",
+      "en": "Each root has a group of nodules. Cleanse every group to restore the tree. There are three roots on Normal and Hard, and four on Hell.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:99"
@@ -10942,8 +10930,8 @@
       "id": "TXT_0863",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "继续净化云格，雷眼会一道道出现：第20关三道，第21关五道。藏在背面时，边缘箭头会指路；雷眼本身不能翻开、标记或探测。",
-      "en": "Keep clearing cloud faces to bring out Storm Eyes one at a time: three in Level 20 and five in Level 21. Edge arrows point to eyes on the far side; eyes cannot be revealed, flagged or probed.",
+      "zh_CN": "净化云格时雷眼会逐一出现。第20、21关分别有3、5道，地狱有4、6道。边缘箭头指向背面的雷眼，雷眼本身不能翻开、标记或探测。",
+      "en": "Clearing cloud faces brings out Storm Eyes one at a time. Levels 20 and 21 have 3 and 5 eyes, or 4 and 6 on Hell. Arrows point to eyes on the far side. Eyes cannot be revealed, flagged or probed.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:247"
@@ -11157,8 +11145,8 @@
       "id": "TXT_0880",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "陆地、海洋首翻不保证安全，同关连续首翻踩雷或很早失败可获起手帮助。小芽给出可选的安全建议。天空每局、宇宙每片星云都有首翻保护。",
-      "en": "Land and Ocean first reveals are not guaranteed safe. Repeated opening mine losses or early failures in one level can grant Ren’s optional safe suggestion. Sky protects each attempt’s first reveal; Universe protects the first reveal in each nebula.",
+      "zh_CN": "普通档陆地、海洋首翻安全。困难和地狱同关连续两次首翻踩雷后，下局首翻安全。各档同关连续三局在五步内失败，可获开局区域保护。天空和宇宙每局首翻安全。",
+      "en": "First reveals are safe on Normal. On Hard and Hell, two first-reveal losses on the same Land or Ocean level protect the next first reveal. Three losses within five moves protect an opening area on any difficulty. Sky and Universe always protect the first reveal.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:346"
@@ -11231,15 +11219,15 @@
       "id": "TXT_0885",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "翻开格子、第一次标记某格都能充能。三灯全亮，就攒够了一次探测的能量；未用能量可以带到下一关。",
-      "en": "Revealing cells and flagging a cell for the first time charge Ren. Three lit lamps provide one probe use; unused energy carries over to the next level.",
+      "zh_CN": "有效翻格、展开或首次标记某格加1点。普通8点、困难12点、地狱16点充满，三灯全亮即可探测。能量可带到下一关。首关探测引导后的下一次有效操作补满一次。",
+      "en": "Each productive reveal, chord or first flag on a cell adds one charge. All three lights come on at 8 on Normal, 12 on Hard and 16 on Hell. Charge carries over. After the first probe tutorial, your next valid move refills it once.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:69",
         "scripts/ui_help_catalog.gd:139",
         "scripts/ui_help_catalog.gd:227"
       ],
-      "note": "操作说明窗口正文保持通顺完整；按用户澄清撤销压短。；机器人英文名定为 Ren，替换 Sprout。",
+      "note": "保留完整充能说明，补充首关必做探测后的单次补送规则；不改变日常充能。",
       "review": "待复核"
     },
     {
@@ -11385,8 +11373,8 @@
       "id": "TXT_0896",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "11关两组、每7秒轮一组右移，12关三组、每6秒轮一组。未完成组会继续漂移，其中任一浮标越过右界都会失败，不只检查水雷。",
-      "en": "Level 11 has two groups drifting right one turn every 7 seconds; Level 12 has three groups every 6 seconds. Unresolved groups keep drifting, and any buoy crossing the right boundary fails the run, not just mines.",
+      "zh_CN": "未解决的浮标组轮流右移，任一浮标越过右界就会失败。第11关有两组。第12关普通、困难有三组，地狱有四组。看倒计时判断下一组何时移动。",
+      "en": "Unresolved buoy groups take turns drifting right. Any buoy crossing the boundary ends the run. Level 11 has two groups. Level 12 has three on Normal and Hard, and four on Hell. Watch the timer for the next move.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:159"
@@ -11554,8 +11542,8 @@
       "id": "TXT_0947",
       "category": "UI元素操作说明",
       "status": "运行",
-      "zh_CN": "完成第7张棋盘后恢复一层护盾，此后每完成5张再恢复一层。护盾最多两层，已满时不会继续累积。",
-      "en": "Clearing Board 7 restores one shield layer. Every five boards cleared after that restores another, up to two layers; a full shield cannot store extra layers.",
+      "zh_CN": "完成第7张棋盘恢复一层，此后每完成5张再恢复一层，最多回到出发时的护盾层数。",
+      "en": "Clear board 7 to restore one shield. Every five boards after that restores one more, up to your starting capacity.",
       "placeholders": [],
       "sources": [
         "scripts/ui_help_catalog.gd:298"
@@ -11688,9 +11676,88 @@
       "en": "Press WASD to rotate the Cloud Sphere.",
       "placeholders": [],
       "sources": [
-        "scripts/sky_level_prototype.gd:28"
+        "scripts/sky_level_prototype.gd:27"
       ],
       "note": "第15关第2页键盘操作正文；按当前操作设置选择，与鼠标正文TXT_0303共用标题和小字。",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0958",
+      "category": "陆地引导",
+      "status": "运行",
+      "zh_CN": "按C，再选一个格子探测。",
+      "en": "Press C, then choose a cell to probe.",
+      "placeholders": [],
+      "sources": [
+        "scripts/main.gd:150"
+      ],
+      "note": "生态探测引导的键盘正文；鼠标正文复用TXT_0272。",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0959",
+      "category": "设置",
+      "status": "运行",
+      "zh_CN": "难度",
+      "en": "Difficulty",
+      "placeholders": [],
+      "sources": [
+        "scenes/shell.tscn:1249",
+        "scripts/shell.gd:1508"
+      ],
+      "note": "",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0960",
+      "category": "设置",
+      "status": "运行",
+      "zh_CN": "普通",
+      "en": "Normal",
+      "placeholders": [],
+      "sources": [
+        "scripts/shell.gd:1429"
+      ],
+      "note": "",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0961",
+      "category": "设置",
+      "status": "运行",
+      "zh_CN": "困难",
+      "en": "Hard",
+      "placeholders": [],
+      "sources": [
+        "scripts/shell.gd:1430"
+      ],
+      "note": "",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0962",
+      "category": "设置",
+      "status": "运行",
+      "zh_CN": "地狱",
+      "en": "Hell",
+      "placeholders": [],
+      "sources": [
+        "scripts/shell.gd:1431"
+      ],
+      "note": "",
+      "review": "待复核"
+    },
+    {
+      "id": "TXT_0963",
+      "category": "设置",
+      "status": "运行",
+      "zh_CN": "本局结束或返回主菜单后，可以更改难度。",
+      "en": "Finish this round or return to the main menu to change difficulty.",
+      "placeholders": [],
+      "sources": [
+        "scripts/shell.gd:1507"
+      ],
+      "note": "",
       "review": "待复核"
     }
   ]

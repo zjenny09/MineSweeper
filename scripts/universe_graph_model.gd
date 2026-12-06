@@ -17,7 +17,11 @@ enum State {
 }
 
 const MIN_NODE_DISTANCE := 42.0
-const SHIELD_CAPACITY := 2
+const SHIELD_CAPACITIES := {
+	GreenSweeperLevels.Difficulty.NORMAL: 3,
+	GreenSweeperLevels.Difficulty.HARD: 2,
+	GreenSweeperLevels.Difficulty.HELL: 1,
+}
 const EARLY_REGION_NODE_COUNTS := [40, 46, 53, 60, 68, 76, 84]
 const EARLY_REGION_DENSITIES := [0.10, 0.12, 0.14, 0.16, 0.18, 0.20, 0.22]
 const EARLY_REGION_TOPOLOGIES := [0, 1, 1, 2, 3, 4, 4]
@@ -58,13 +62,14 @@ var shape_cluster_count := 1
 var shape_name := "TXT_0368"
 var topology_name := "TXT_0376"
 var world_seed := 0
-var shield_remaining := SHIELD_CAPACITY
+var shield_capacity: int = SHIELD_CAPACITIES[GreenSweeperLevels.Difficulty.HARD]
+var shield_remaining := shield_capacity
 
 var _rng := RandomNumberGenerator.new()
 var _recent_shape_indices: Array[int] = []
 
 
-func new_expedition(seed_value: int = 0) -> void:
+func new_expedition(seed_value: int = 0, difficulty: int = GreenSweeperLevels.Difficulty.HARD) -> void:
 	if seed_value == 0:
 		_rng.randomize()
 		world_seed = int(_rng.randi())
@@ -74,8 +79,9 @@ func new_expedition(seed_value: int = 0) -> void:
 	region_index = 0
 	purified_stars = 0
 	_recent_shape_indices.clear()
-	shield_remaining = SHIELD_CAPACITY
-	shield_changed.emit(shield_remaining, SHIELD_CAPACITY)
+	shield_capacity = SHIELD_CAPACITIES[difficulty]
+	shield_remaining = shield_capacity
+	shield_changed.emit(shield_remaining, shield_capacity)
 	_generate_region()
 
 
@@ -106,12 +112,12 @@ func reveal_node(node_index: int) -> void:
 						flagged[candidate] = 0
 						break
 			flagged[node_index] = 1
-			shield_changed.emit(shield_remaining, SHIELD_CAPACITY)
+			shield_changed.emit(shield_remaining, shield_capacity)
 			shield_used.emit(node_index, shield_remaining)
 			flags_changed.emit(get_used_flags(), mine_count)
 			status_changed.emit(
 				tr("TXT_0359")
-				% [shield_remaining, SHIELD_CAPACITY]
+				% [shield_remaining, shield_capacity]
 			)
 			changed.emit()
 			return
@@ -1110,10 +1116,10 @@ func _check_region_complete() -> void:
 		region_index >= 6
 		and (region_index - 6) % 5 == 0
 	)
-	if reaches_shield_checkpoint and shield_remaining < SHIELD_CAPACITY:
+	if reaches_shield_checkpoint and shield_remaining < shield_capacity:
 		shield_remaining += 1
 		shield_restored = true
-		shield_changed.emit(shield_remaining, SHIELD_CAPACITY)
+		shield_changed.emit(shield_remaining, shield_capacity)
 	state = State.REGION_COMPLETE
 	status_changed.emit(
 		tr("TXT_0363")

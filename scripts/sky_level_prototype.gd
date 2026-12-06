@@ -17,7 +17,6 @@ const SKY_SPHERE_BOARD_SCRIPT := preload("res://scripts/sky_sphere_board.gd")
 const BADGE_CELEBRATION_SCENE := preload("res://scenes/badge_celebration.tscn")
 const LEVELS := preload("res://scripts/level_data.gd")
 const ART := preload("res://scripts/art_catalog.gd")
-const SCAN_CAPACITY := 12
 const SKY_INTERFACE_DESIGN_SIZE := Vector2(1280.0, 720.0)
 
 const SKY_MECHANIC_GUIDES := {
@@ -95,6 +94,14 @@ enum ScanPhase {
 @onready var tabletop_actors := find_child("LandTabletopActors", true, false) as Control
 @onready var first_move_guide := find_child("FirstMoveGuide", true, false) as FirstMoveGuide
 
+var difficulty: int = LEVELS.Difficulty.HARD:
+	set(value):
+		difficulty = value
+		_scan_energy = mini(_scan_energy, LEVELS.scan_capacity(value))
+var _round_difficulty: int = LEVELS.Difficulty.HARD
+var _scan_threshold: int:
+	get:
+		return LEVELS.scan_capacity(difficulty)
 var current_level_index := 14
 var _sky_board: Control
 var _elapsed_before_segment_ms := 0
@@ -303,11 +310,7 @@ func _prepare_copied_interface() -> void:
 		if node != null:
 			node.visible = false
 	_apply_sky_button_art()
-	subtitle_label.text = tr("TXT_0097")
-	level_summary_label.text = tr("TXT_0103")
-	objective_label.text = tr("TXT_0123")
 	_refresh_instructions()
-	flags_label.text = "0/6"
 	status_label.text = tr("TXT_0228")
 	pause_overlay.visible = false
 	_update_timer_label()
@@ -388,17 +391,14 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 		14,
 		LEVELS.PLAYABLE_LEVELS.size() - 1
 	)
-	var level: Dictionary = LEVELS.PLAYABLE_LEVELS[current_level_index]
+	_round_difficulty = difficulty
+	var level := LEVELS.get_level_by_number(current_level_index + 1, difficulty)
 	var level_number := int(level["number"])
 	var core_count := int(level["core_count"])
 	var face_count := int(level.get("face_count", 32))
 	var structure_name := str(
 		level.get("structure_name", tr("TXT_0111") % face_count)
 	)
-	var breeze_uses := int(level.get("breeze_assists", 0))
-	var breeze_chance := float(level.get("breeze_trigger_chance", 0.0))
-	var storm_guard_uses := int(level.get("storm_guard_assists", 0))
-	var storm_guard_chance := float(level.get("storm_guard_trigger_chance", 0.0))
 	var boss_eye_count := int(level.get("boss_eye_count", 0))
 	_cleared_boss_eyes = 0
 	_total_boss_eyes = boss_eye_count
@@ -410,17 +410,8 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	_set_paused(false)
 	_reset_timer()
 	if initial_scan_energy >= 0:
-		_scan_energy = clampi(initial_scan_energy, 0, SCAN_CAPACITY)
-	_sky_board.call(
-		"configure_level",
-		core_count,
-		face_count,
-		breeze_uses,
-		breeze_chance,
-		storm_guard_uses,
-		storm_guard_chance,
-		boss_eye_count
-	)
+		_scan_energy = clampi(initial_scan_energy, 0, _scan_threshold)
+	_configure_board(level)
 	subtitle_label.text = tr("TXT_0095") % [level_number, tr(str(level["name"]))]
 	level_summary_label.text = tr("TXT_0100") % [
 		tr(structure_name),
@@ -433,9 +424,9 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 			tr("TXT_0125")
 			% boss_eye_count
 		)
-	elif storm_guard_uses != 0:
+	elif int(level.get("storm_guard_assists", 0)) != 0:
 		objective_label.text = tr("TXT_0127")
-	elif breeze_uses != 0:
+	elif int(level.get("breeze_assists", 0)) != 0:
 		objective_label.text = tr("TXT_0128")
 	_used_flags = 0
 	_maximum_flags = core_count
@@ -449,6 +440,19 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	call_deferred("_show_level_mechanic_guide")
 
 
+func _configure_board(level: Dictionary) -> void:
+	_sky_board.call(
+		"configure_level",
+		int(level["core_count"]),
+		int(level.get("face_count", 32)),
+		int(level.get("breeze_assists", 0)),
+		float(level.get("breeze_trigger_chance", 0.0)),
+		int(level.get("storm_guard_assists", 0)),
+		float(level.get("storm_guard_trigger_chance", 0.0)),
+		int(level.get("boss_eye_count", 0))
+	)
+
+
 func set_operation_mode(mode: int) -> void:
 	_operation_mode = 1 if mode == 1 else 0
 	if is_instance_valid(_sky_board):
@@ -459,7 +463,7 @@ func set_operation_mode(mode: int) -> void:
 
 
 func refresh_localized_interface() -> void:
-	var level: Dictionary = LEVELS.PLAYABLE_LEVELS[current_level_index]
+	var level := LEVELS.get_level_by_number(current_level_index + 1, _round_difficulty)
 	var level_number := int(level["number"])
 	var core_count := int(level["core_count"])
 	var face_count := int(level.get("face_count", 32))
@@ -544,6 +548,10 @@ func _show_level_mechanic_guide() -> void:
 	if not guide_data is Dictionary:
 		return
 	var guide_id := StringName(str(guide_data.get("id", "")))
+	if guide_id == &"storm_shield":
+		var level := LEVELS.get_level_by_number(level_number, _round_difficulty)
+		if int(level.get("storm_guard_assists", 0)) == 0:
+			return
 	var pages = guide_data.get("pages", [])
 	if guide_id.is_empty() or not pages is Array or pages.is_empty() \
 			or _seen_mechanic_guides.has(guide_id):
@@ -695,13 +703,20 @@ func _on_main_menu_pressed() -> void:
 	main_menu_requested.emit()
 
 
+func is_round_live() -> bool:
+	return not _round_finished
+
+
 func _restart_sky_board() -> void:
+	if _round_difficulty != difficulty:
+		start_level(current_level_index, _scan_energy)
+		return
 	_round_finished = false
 	_round_started = false
 	_gameplay_state = 0
 	tabletop_actors.call("play_reaction", false, false)
 	restart_button_label.text = tr("TXT_0142")
-	var level: Dictionary = LEVELS.PLAYABLE_LEVELS[current_level_index]
+	var level := LEVELS.get_level_by_number(current_level_index + 1, difficulty)
 	var boss_eye_count := int(level.get("boss_eye_count", 0))
 	_cleared_boss_eyes = 0
 	_total_boss_eyes = boss_eye_count
@@ -711,7 +726,7 @@ func _restart_sky_board() -> void:
 			% boss_eye_count
 		)
 	_reset_timer()
-	_sky_board.call("new_game")
+	_configure_board(level)
 	_initialize_scan_ability()
 
 
@@ -746,14 +761,14 @@ func _on_first_reveal() -> void:
 	if _scan_phase == ScanPhase.LOCKED_FIRST_REVEAL:
 		_scan_phase = (
 			ScanPhase.READY
-			if _scan_energy >= SCAN_CAPACITY
+			if _scan_energy >= _scan_threshold
 			else ScanPhase.CHARGING
 		)
 	_refresh_scan_ui()
 
 
 func _initialize_scan_ability() -> void:
-	_scan_energy = clampi(_scan_energy, 0, SCAN_CAPACITY)
+	_scan_energy = clampi(_scan_energy, 0, _scan_threshold)
 	_scan_phase = ScanPhase.LOCKED_FIRST_REVEAL
 	_scan_target_global_position = Vector2.ZERO
 	if is_instance_valid(_sky_board):
@@ -765,12 +780,12 @@ func _initialize_scan_ability() -> void:
 func _award_scan_energy() -> void:
 	if _scan_phase in [ScanPhase.FINISHED, ScanPhase.RESOLVING]:
 		return
-	_scan_energy = mini(SCAN_CAPACITY, _scan_energy + 1)
+	_scan_energy = mini(_scan_threshold, _scan_energy + 1)
 	scan_energy_changed.emit(_scan_energy)
 	if _round_started:
 		_scan_phase = (
 			ScanPhase.READY
-			if _scan_energy >= SCAN_CAPACITY
+			if _scan_energy >= _scan_threshold
 			else ScanPhase.CHARGING
 		)
 	_refresh_scan_ui()
@@ -849,7 +864,7 @@ func _refresh_scan_ui() -> void:
 	tabletop_actors.call(
 		"set_scan_meter",
 		_scan_energy,
-		SCAN_CAPACITY,
+		_scan_threshold,
 		locked,
 		finished,
 		true
