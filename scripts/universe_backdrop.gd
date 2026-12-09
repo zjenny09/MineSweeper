@@ -2,6 +2,7 @@ extends Control
 
 const STAR_COUNT := 220
 const LAYER_SPEEDS := [4.0, 11.0, 25.0]
+const IDLE_REDRAW_INTERVAL := 1.0 / 30.0
 
 var _star_positions := PackedVector2Array()
 var _star_sizes := PackedFloat32Array()
@@ -11,6 +12,7 @@ var _elapsed := 0.0
 var _speed_multiplier := 1.0
 var _target_speed_multiplier := 1.0
 var _rng := RandomNumberGenerator.new()
+var _redraw_accumulator := 0.0
 
 
 func _ready() -> void:
@@ -22,7 +24,15 @@ func _ready() -> void:
 		_star_sizes.append(_rng.randf_range(0.55, 1.55) + float(layer) * 0.35)
 		_star_phases.append(_rng.randf_range(0.0, TAU))
 		_star_layers.append(layer)
-	set_process(true)
+	visibility_changed.connect(_sync_processing)
+	_sync_processing()
+
+
+func _sync_processing() -> void:
+	set_process(is_visible_in_tree())
+	if is_visible_in_tree():
+		_redraw_accumulator = 0.0
+		queue_redraw()
 
 
 func set_warp_active(active: bool) -> void:
@@ -30,13 +40,24 @@ func set_warp_active(active: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	_elapsed += delta
+	if not is_visible_in_tree():
+		set_process(false)
+		return
+	var step := maxf(0.0, delta)
+	_elapsed += step
 	_speed_multiplier = move_toward(
 		_speed_multiplier,
 		_target_speed_multiplier,
-		delta * (3.8 if _target_speed_multiplier > 1.0 else 1.8)
+		step * (3.8 if _target_speed_multiplier > 1.0 else 1.8)
 	)
-	queue_redraw()
+	if _speed_multiplier > 1.05:
+		_redraw_accumulator = 0.0
+		queue_redraw()
+	else:
+		_redraw_accumulator += step
+		if _redraw_accumulator >= IDLE_REDRAW_INTERVAL:
+			_redraw_accumulator = fmod(_redraw_accumulator, IDLE_REDRAW_INTERVAL)
+			queue_redraw()
 
 
 func _draw() -> void:

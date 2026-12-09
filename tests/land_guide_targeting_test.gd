@@ -92,9 +92,9 @@ func _check_live_transforms(game, guide: FirstMoveGuide, board: MinesweeperBoard
 
 
 func _check_scan_target(game, guide: FirstMoveGuide) -> void:
-	var robot: Control = game.land_tabletop_actors.find_child("RobotHotspot", true, false)
+	var emblem: Control = game.get("_active_top_scan_emblem")
 	guide.show_dialogue(&"eco_scan", game.SCAN_GUIDE["pages"], false, game._mechanic_guide_target(&"eco_scan"))
-	await _check_target(guide, robot, "scan keeps the authored robot target")
+	await _check_target(guide, emblem, "scan points to the top-center scan emblem")
 	guide.hide_guide()
 
 

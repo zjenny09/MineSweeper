@@ -740,7 +740,7 @@ msgstr "Scan Not Ready"
 
 #. 扫描与格子提示 | 运行
 msgid "TXT_0185"
-msgstr "Reveal one cell before using Eco Scan"
+msgstr "Reveal one cell first to unlock Eco Scan"
 
 #. 扫描与格子提示 | 旧版
 msgid "TXT_0186"
@@ -776,7 +776,7 @@ msgstr "Unavailable"
 
 #. 扫描与格子提示 | 运行
 msgid "TXT_0194"
-msgstr "Available after first reveal"
+msgstr "Reveal 1 cell first"
 
 #. 扫描与格子提示 | 运行
 msgid "TXT_0195"
@@ -812,7 +812,7 @@ msgstr "Choose a Cell · Esc to Cancel"
 
 #. 扫描与格子提示 | 运行
 msgid "TXT_0203"
-msgstr "Eco Scan becomes available after the first reveal"
+msgstr "Reveal one cell first to unlock Eco Scan"
 
 #. 扫描与格子提示 | 运行
 msgid "TXT_0204"
@@ -1084,11 +1084,11 @@ msgstr "Revealing cells and marking both charge it"
 
 #. 陆地与海洋引导 | 运行
 msgid "TXT_0271"
-msgstr "Ren: Try a probe for yourself!"
+msgstr "Ren: Give Eco Scan a try!"
 
 #. 陆地与海洋引导 | 运行
 msgid "TXT_0272"
-msgstr "Click Ren, then choose a cell to probe."
+msgstr "Click the top-center Ren badge (or press C), then pick any hidden cell."
 
 #. 陆地与海洋引导 | 运行
 msgid "TXT_0273"
@@ -1592,7 +1592,7 @@ msgstr "Right-click to place a pollution marker"
 
 #. 补充与兼容文案 | 运行
 msgid "TXT_0398"
-msgstr "Safe cells open; Cores are flagged. Make one valid move afterward for a bonus probe."
+msgstr "Safe cells open; Cores are flagged automatically.\nGo ahead—your very next move refills it for free!"
 
 #. 补充与兼容文案 | 运行
 msgid "TXT_0399"
@@ -1972,7 +1972,7 @@ msgstr "Enter Selected Level"
 
 #. 扫描与提示 | 运行
 msgid "TXT_0498"
-msgstr "Click Ren to Scan"
+msgstr "Click top Ren badge or press C"
 
 #. 扫描与提示 | 运行
 msgid "TXT_0497"
@@ -2584,11 +2584,11 @@ msgstr "At full charge, resolves one eligible hidden cell: reveal it if safe, au
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0650"
-msgstr "Click the robot, then left-click a target. Right-click or Esc cancels targeting."
+msgstr "Click the top-center Ren emblem (or press C) to start probing, then left-click a target; right-click, Esc or C cancels."
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0651"
-msgstr "Press C to target, choose a cell, then press J. K / C / Esc cancels targeting."
+msgstr "Press C to start probing, select a target and press J to confirm; K, C or Esc cancels."
 
 #. UI元素操作说明 | 旧版
 msgid "TXT_0652"
@@ -3504,7 +3504,7 @@ msgstr "Opening Help"
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0880"
-msgstr "First reveals are safe on Normal. On Hard and Hell, two first-reveal losses on the same Land or Ocean level protect the next first reveal. Three losses within five moves protect an opening area on any difficulty. Sky and Universe always protect the first reveal."
+msgstr "First reveals are safe on Normal in Land, Ocean and Sky. On Hard and Hell, two consecutive first-reveal losses on the same Land, Ocean or Sky level protect the next first reveal. Three losses within five moves in Land or Ocean protect an opening area. Universe always protects each nebula’s first reveal."
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0881"
@@ -3524,7 +3524,7 @@ msgstr "Charging Ren"
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0885"
-msgstr "Each productive reveal, chord or first flag on a cell adds one charge. All three lights come on at 8 on Normal, 12 on Hard and 16 on Hell. Charge carries over. After the first probe tutorial, your next valid move refills it once."
+msgstr "Each productive reveal, expansion, or first flag on a cell adds 1 energy to the top-center Ren emblem ring. At 9/12/15 in Land, 12/15/21 in Ocean, and 15/21/27 in Sky (Normal/Hard/Hell), it is ready to probe. Unused charge carries over proportionally; after trying the probe in Level 1, your very next reveal or flag refills it automatically."
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0886"
@@ -3592,7 +3592,7 @@ msgstr "After Receding"
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0940"
-msgstr "Each pentagon or hexagon is one cloud face. Flag faces where you suspect a Pollution Core. Your first reveal each attempt is safe; later polluted reveals usually mean failure, so follow the number clues."
+msgstr "Each pentagon or hexagon is one cloud face. Flag faces where you suspect a Pollution Core. First reveals are safe on Normal; on Hard and Hell stay alert from the start and follow the number clues."
 
 #. UI元素操作说明 | 运行
 msgid "TXT_0941"
@@ -3664,7 +3664,7 @@ msgstr "Press WASD to rotate the Cloud Sphere."
 
 #. 陆地引导 | 运行
 msgid "TXT_0958"
-msgstr "Press C, then choose a cell to probe."
+msgstr "Press C to start scanning, then pick a hidden cell and press J."
 
 #. 设置 | 运行
 msgid "TXT_0959"
@@ -3685,3 +3685,155 @@ msgstr "Hell"
 #. 设置 | 运行
 msgid "TXT_0963"
 msgstr "Finish this round or return to the main menu to change difficulty."
+
+#. 扫描与提示 | 运行
+msgid "TXT_0964"
+msgstr "Probe · C"
+
+#. 扫描与提示 | 运行
+msgid "TXT_0965"
+msgstr "Pick · Esc"
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0966"
+msgstr "Controls Overview (Incl. Probe)"
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0967"
+msgstr "Core actions are revealing safe cells, flagging suspected cores, number chording, and Eco Scan once charged. Activate Eco Scan via the top-center Ren emblem or C so you never have to guess."
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0968"
+msgstr "Mouse: Left-click reveal · Right-click flag · Double-click chord · Click top Ren or press C to probe (Right-click/Esc cancels) · Esc pause"
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0969"
+msgstr "Keyboard: Arrows / WASD move · J reveal/chord · K flag · C start/cancel probe (J confirms target) · Esc pause"
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0970"
+msgstr "The Cloud Sphere is a 3D globe: rotate it freely to inspect the back in addition to revealing, flagging, chording, and Eco Probing via the top-center Ren emblem or C."
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0971"
+msgstr "Mouse: Drag left-click rotate · Left-click reveal · Right-click flag · Double-click chord · Click top Ren or press C to probe (Right-click/Esc cancels) · Esc pause"
+
+#. UI元素操作说明 | 运行
+msgid "TXT_0972"
+msgstr "Keyboard: WASD rotate · Arrows select · R center · J reveal/chord · K flag · C probe (J confirm / K·C·Esc cancel) · Esc pause"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0973"
+msgstr "1/4 Reveal safe cell"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0974"
+msgstr "2/4 Flag suspected mine"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0975"
+msgstr "3/4 Chord from number"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0976"
+msgstr "4/4 Top Ren or C to probe"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0977"
+msgstr "Drag or WASD to rotate sphere"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0978"
+msgstr "Reveal · Place or remove flag"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0979"
+msgstr "Number = mines in valid neighbors"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0980"
+msgstr "Shared edges only, corners excluded"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0981"
+msgstr "Matching flags open remaining cells"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0982"
+msgstr "Valid moves charge top-center emblem"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0983"
+msgstr "Click top emblem or press C when full"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0984"
+msgstr "Safe opens; mine auto-locks safely"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0985"
+msgstr "Obstacles stay locked; clear around them"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0986"
+msgstr "Clear all neighbors around nodule to cleanse"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0987"
+msgstr "Expiry reshuffles 2 rings; cleanse resets timer"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0988"
+msgstr "Cleanse all branch groups to revive tree"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0989"
+msgstr "Reef blocks adjacency; reason around ends"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0990"
+msgstr "4 buoys, 2 mines: solve all before boundary"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0991"
+msgstr "Clear zone to recede tide; border clues update"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0992"
+msgstr "Drag or WASD to rotate and inspect back"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0993"
+msgstr "Breeze auto-reveals a safe face or flags a mine"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0994"
+msgstr "Cloud Shield may block 1 hit & auto-flag"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0995"
+msgstr "Follow edge arrow & clear around Storm Eye"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0996"
+msgstr "Direct silver & cyan links define neighbors"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0997"
+msgstr "Purple wormhole links distant cores directly"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0998"
+msgstr "Starship shield absorbs hit & flags core"
+
+#. 动态演示说明 | 运行
+msgid "TXT_0999"
+msgstr "LMB"
+
+#. 动态演示说明 | 运行
+msgid "TXT_1000"
+msgstr "RMB"
+
+#. 动态演示说明 | 运行
+msgid "TXT_1001"
+msgstr "2×"

@@ -35,23 +35,22 @@ const PAGE_TOP_TIMER = {
 const PAGES = {
 	&"land": [
 		{
+			"id": &"land_controls", "title": "TXT_0966", "body": "TXT_0967",
+			"preview": {"kind": &"demo", "demo": &"controls_overview_land", "theme": &"land"},
+			"mouse": "TXT_0968", "keyboard": "TXT_0969",
+		},
+		{
 			"id": &"land_board", "title": "TXT_0881", "body": "TXT_0839",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"hidden"}, "caption": "TXT_0615"},
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"flagged"}, "caption": "TXT_0618"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"reveal_flag", "theme": &"land"},
 			"mouse": "TXT_0830", "keyboard": "TXT_0831",
 		},
 		{
 			"id": &"land_number", "title": "TXT_0882", "body": "TXT_0840",
-			"preview": {"kind": &"grid", "theme": &"land", "preset": &"neighbors"},
+			"preview": {"kind": &"demo", "demo": &"reading_numbers", "theme": &"land"},
 		},
 		{
 			"id": &"land_chord", "title": "TXT_0883", "body": "TXT_0888",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"grid", "theme": &"land", "preset": &"expand_before"}, "caption": "TXT_0828"},
-				{"preview": {"kind": &"grid", "theme": &"land", "preset": &"expand_after"}, "caption": "TXT_0829"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"chording", "theme": &"land"},
 			"mouse": "TXT_0889", "keyboard": "TXT_0890",
 		},
 		PAGE_TOP_FLAGS,
@@ -67,61 +66,48 @@ const PAGES = {
 		},
 		{
 			"id": &"land_charge", "title": "TXT_0884", "body": "TXT_0885",
-			"preview": {"kind": &"meter", "path": ART.LAND_V2_ROBOT_RIGHT_FRONT},
+			"preview": {"kind": &"demo", "demo": &"probe_charge", "theme": &"land"},
 		},
 		{
 			"id": &"land_probe", "title": "TXT_0886", "body": "TXT_0887",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"scan_target"}, "caption": "TXT_0837"},
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"confirmed"}, "caption": "TXT_0838"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"probe_use", "theme": &"land"},
 			"mouse": "TXT_0650", "keyboard": "TXT_0651",
 		},
 		{
 			"id": &"land_obstacle", "title": "TXT_0633", "body": "TXT_0845",
-			"preview": {"kind": &"cell", "theme": &"land", "state": &"obstacle"},
+			"preview": {"kind": &"demo", "demo": &"land_obstacle", "theme": &"land"},
 		},
 		{
 			"id": &"land_nodule", "title": "TXT_0891", "body": "TXT_0842",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"nodule"}, "caption": "TXT_0635"},
-				{"preview": {"kind": &"texture", "path": ART.LAND_V2_POLLUTION_NODE_CLEANSED}, "caption": "TXT_0844"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"land_nodule", "theme": &"land"},
 		},
 		{
 			"id": &"land_regrowth", "title": "TXT_0892", "body": "TXT_0893",
-			"preview": {"kind": &"readout", "wide": true, "lines": [
-				{"text": "TXT_0156"},
-				{"text": "TXT_0481", "args": [15]},
-			]},
+			"preview": {"kind": &"demo", "demo": &"land_regrowth", "theme": &"land"},
 		},
 		{
 			"id": &"ancient_root", "title": "TXT_0846", "body": "TXT_0843",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"land", "state": &"root"}, "caption": "TXT_0642"},
-				{"preview": {"kind": &"texture", "path": ART.LAND_V2_ROOT_CLEANSED_STRAIGHT}, "caption": "TXT_0844"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"ancient_root", "theme": &"land"},
 		},
 	],
 	&"ocean": [
 		{
+			"id": &"ocean_controls", "title": "TXT_0966", "body": "TXT_0967",
+			"preview": {"kind": &"demo", "demo": &"controls_overview_ocean", "theme": &"ocean"},
+			"mouse": "TXT_0968", "keyboard": "TXT_0969",
+		},
+		{
 			"id": &"ocean_board", "title": "TXT_0881", "body": "TXT_0847",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"hidden"}, "caption": "TXT_0654"},
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"flagged"}, "caption": "TXT_0657"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"reveal_flag", "theme": &"ocean"},
 			"mouse": "TXT_0830", "keyboard": "TXT_0831",
 		},
 		{
 			"id": &"ocean_number", "title": "TXT_0882", "body": "TXT_0848",
-			"preview": {"kind": &"grid", "theme": &"ocean", "preset": &"neighbors"},
+			"preview": {"kind": &"demo", "demo": &"reading_numbers", "theme": &"ocean"},
 		},
 		{
 			"id": &"ocean_chord", "title": "TXT_0883", "body": "TXT_0888",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"grid", "theme": &"ocean", "preset": &"expand_before"}, "caption": "TXT_0828"},
-				{"preview": {"kind": &"grid", "theme": &"ocean", "preset": &"expand_after"}, "caption": "TXT_0829"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"chording", "theme": &"ocean"},
 			"mouse": "TXT_0889", "keyboard": "TXT_0890",
 		},
 		PAGE_TOP_FLAGS,
@@ -137,79 +123,57 @@ const PAGES = {
 		},
 		{
 			"id": &"ocean_charge", "title": "TXT_0884", "body": "TXT_0885",
-			"preview": {"kind": &"meter", "path": ART.OCEAN_V2_ROBOT_RIGHT_FRONT},
+			"preview": {"kind": &"demo", "demo": &"probe_charge", "theme": &"ocean"},
 		},
 		{
 			"id": &"ocean_probe", "title": "TXT_0886", "body": "TXT_0887",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"scan_target"}, "caption": "TXT_0837"},
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"confirmed"}, "caption": "TXT_0838"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"probe_use", "theme": &"ocean"},
 			"mouse": "TXT_0650", "keyboard": "TXT_0651",
 		},
 		{
 			"id": &"reef_wall", "title": "TXT_0665", "body": "TXT_0850",
-			"preview": {"kind": &"texture", "path": ART.OCEAN_REEF_STRIP_FULL},
+			"preview": {"kind": &"demo", "demo": &"ocean_reef", "theme": &"ocean"},
 		},
 		{
 			"id": &"floating_buoy", "title": "TXT_0894", "body": "TXT_0851",
-			"preview": {"kind": &"cell", "theme": &"ocean", "state": &"floating"},
+			"preview": {"kind": &"demo", "demo": &"ocean_buoy", "theme": &"ocean"},
 		},
 		{
 			"id": &"buoy_drift", "title": "TXT_0895", "body": "TXT_0896",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"readout", "lines": [
-					{"text": "TXT_0156"},
-					{"text": "TXT_0439", "args": [1, 7]},
-				]}},
-				{"preview": {"kind": &"texture", "path": ART.OCEAN_V2_MINE_STOP_LINE}, "caption": "TXT_0674"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"ocean_buoy", "theme": &"ocean"},
 		},
 		{
 			"id": &"tidal_cover", "title": "TXT_0897", "body": "TXT_0852",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"tide"}, "caption": "TXT_0677"},
-				{"preview": {"kind": &"readout", "lines": [
-					{"text": "TXT_0112"},
-					{"text": "TXT_0122", "args": [1, 3]},
-				]}},
-			]},
+			"preview": {"kind": &"demo", "demo": &"ocean_tide", "theme": &"ocean"},
 		},
 		{
 			"id": &"tidal_numbers", "title": "TXT_0898", "body": "TXT_0899",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"number", "number": 1}, "caption": "TXT_0900"},
-				{"preview": {"kind": &"cell", "theme": &"ocean", "state": &"number", "number": 2}, "caption": "TXT_0901"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"ocean_tide", "theme": &"ocean"},
 		},
 	],
 	&"sky": [
 		{
+			"id": &"sky_controls", "title": "TXT_0966", "body": "TXT_0970",
+			"preview": {"kind": &"demo", "demo": &"controls_overview_sky", "theme": &"sky"},
+			"mouse": "TXT_0971", "keyboard": "TXT_0972",
+		},
+		{
 			"id": &"sky_sphere", "title": "TXT_0855", "body": "TXT_0856",
-			"preview": {"kind": &"texture", "path": "res://assets/art/sky_levels/board/pentagon_hidden_surface.png"},
+			"preview": {"kind": &"demo", "demo": &"sky_sphere", "theme": &"sky"},
 			"mouse": "TXT_0857", "keyboard": "TXT_0858",
 		},
 		{
 			"id": &"sky_reveal_flag", "title": "TXT_0881", "body": "TXT_0940",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": "res://assets/art/sky_levels/board/pentagon_hidden_surface.png"}, "caption": "TXT_0691"},
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_MARKER}, "caption": "TXT_0696"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"reveal_flag", "theme": &"sky"},
 			"mouse": "TXT_0830", "keyboard": "TXT_0941",
 		},
 		{
 			"id": &"sky_number", "title": "TXT_0882", "body": "TXT_0859",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_DIGIT_PATHS[1]}, "caption": "TXT_0694"},
-				{"preview": {"kind": &"texture", "path": "res://assets/art/sky_levels/board/pentagon_revealed_surface.png"}, "caption": "TXT_0800"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"reading_numbers", "theme": &"sky"},
 		},
 		{
 			"id": &"sky_chord", "title": "TXT_0883", "body": "TXT_0888",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_DIGIT_PATHS[0]}, "caption": "TXT_0694"},
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_MARKER}, "caption": "TXT_0696"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"chording", "theme": &"sky"},
 			"mouse": "TXT_0889", "keyboard": "TXT_0890",
 		},
 		PAGE_TOP_FLAGS,
@@ -225,41 +189,29 @@ const PAGES = {
 		},
 		{
 			"id": &"sky_probe_charge", "title": "TXT_0884", "body": "TXT_0885",
-			"preview": {"kind": &"meter", "path": ART.SKY_PROTAGONIST_ROBOT},
+			"preview": {"kind": &"demo", "demo": &"probe_charge", "theme": &"sky"},
 		},
 		{
 			"id": &"sky_probe", "title": "TXT_0886", "body": "TXT_0956",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": "res://assets/art/sky_levels/board/pentagon_hidden_surface.png"}, "caption": "TXT_0837"},
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_MARKER}, "caption": "TXT_0838"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"probe_use", "theme": &"sky"},
 			"mouse": "TXT_0650", "keyboard": "TXT_0651",
 		},
 		{
 			"id": &"sky_breeze", "title": "TXT_0704", "body": "TXT_0705",
-			"preview": {"kind": &"sky_effect", "variant": &"breeze"},
+			"preview": {"kind": &"demo", "demo": &"sky_breeze", "theme": &"sky"},
 		},
 		{
 			"id": &"sky_shield", "title": "TXT_0707", "body": "TXT_0708",
-			"preview": {"kind": &"sky_effect", "variant": &"shield"},
+			"preview": {"kind": &"demo", "demo": &"sky_shield", "theme": &"sky"},
 		},
 		{
 			"id": &"storm_eye", "title": "TXT_0864", "body": "TXT_0863",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_STORM_EYE_BODY}, "caption": "TXT_0710"},
-				{"preview": {"kind": &"sky_effect", "variant": &"eye_arrow"}, "caption": "TXT_0712"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"sky_storm_eye", "theme": &"sky"},
 			"mouse": "TXT_0713", "keyboard": "TXT_0714",
 		},
 		{
 			"id": &"storm_eye_cleanse", "title": "TXT_0942", "body": "TXT_0943",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"texture", "path": ART.SKY_V2_STORM_EYE_BODY}, "caption": "TXT_0710"},
-				{"preview": {"kind": &"readout", "lines": [
-					{"text": "TXT_0112"},
-					{"text": "TXT_0126", "args": [1, 3]},
-				]}},
-			]},
+			"preview": {"kind": &"demo", "demo": &"sky_storm_eye", "theme": &"sky"},
 		},
 	],
 	&"universe": [
@@ -273,11 +225,11 @@ const PAGES = {
 		},
 		{
 			"id": &"star_links", "title": "TXT_0868", "body": "TXT_0869",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"links", "variant": &"normal", "hub": true}, "caption": "TXT_0735"},
-				{"preview": {"kind": &"links", "variant": &"bridge"}, "caption": "TXT_0737"},
-				{"preview": {"kind": &"links", "variant": &"wormhole"}, "caption": "TXT_0740"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"universe_links", "theme": &"universe"},
+		},
+		{
+			"id": &"star_wormhole", "title": "TXT_0740", "body": "TXT_0333",
+			"preview": {"kind": &"demo", "demo": &"universe_wormhole", "theme": &"universe"},
 		},
 		{
 			"id": &"star_chord", "title": "TXT_0883", "body": "TXT_0944",
@@ -289,10 +241,7 @@ const PAGES = {
 		},
 		{
 			"id": &"star_shield", "title": "TXT_0741", "body": "TXT_0742",
-			"preview": {"kind": &"group", "items": [
-				{"preview": {"kind": &"links", "variant": &"normal", "state": &"shield"}, "caption": "TXT_0741"},
-				{"preview": {"kind": &"links", "variant": &"normal", "state": &"flagged"}, "caption": "TXT_0838"},
-			]},
+			"preview": {"kind": &"demo", "demo": &"universe_shield", "theme": &"universe"},
 		},
 		{
 			"id": &"star_shield_recovery", "title": "TXT_0946", "body": "TXT_0947",

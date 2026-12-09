@@ -1,6 +1,7 @@
 extends Control
 
 const ART := preload("res://scripts/art_catalog.gd")
+const DEMO_PLAYER_SCRIPT := preload("res://scripts/mechanic_demo_player.gd")
 const CELL_SCRIPT := preload("res://scripts/cell.gd")
 const LOCALIZATION_STYLE := preload("res://scripts/localization_style.gd")
 const UI_FONT := preload(ART.UI_FONT)
@@ -10,6 +11,8 @@ const OCEAN_STATES := [&"hidden", &"number", &"flagged", &"polluted", &"floating
 
 var _content: Control
 var _design_size := Vector2.ONE
+var _keyboard_mode := false
+var _is_demo := false
 
 
 # Only the isolated MineCell is instantiated. No board, model, save or actor
@@ -22,13 +25,25 @@ func _ready() -> void:
 	resized.connect(_layout_content)
 
 
-func show_element(spec: Dictionary, section: StringName) -> void:
+func show_element(spec: Dictionary, section: StringName, keyboard_mode: bool = false) -> void:
+	_keyboard_mode = keyboard_mode
+	var kind := StringName(spec.get("kind", &""))
+	_is_demo = kind == &"demo"
 	if is_instance_valid(_content):
 		_content.free()
-	_content = _static_content(self)
+	_content = _live_content(self) if _is_demo else _static_content(self)
 	_build_preview(spec, section)
 	LOCALIZATION_STYLE.apply(_content, TranslationServer.get_locale())
 	_layout_content()
+
+
+func _live_content(parent: Control) -> Control:
+	var content := Control.new()
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.focus_mode = Control.FOCUS_NONE
+	content.process_mode = Node.PROCESS_MODE_INHERIT
+	parent.add_child(content)
+	return content
 
 
 func _static_content(parent: Control) -> Control:
@@ -43,6 +58,8 @@ func _static_content(parent: Control) -> Control:
 func _build_preview(spec: Dictionary, section: StringName) -> void:
 	var kind := StringName(spec.get("kind", &""))
 	match kind:
+		&"demo":
+			_build_demo(spec, section)
 		&"group":
 			_build_group(spec, section)
 		&"grid":
@@ -77,6 +94,17 @@ func _build_in(target: Control, spec: Dictionary, section: StringName) -> Vector
 	_content = previous_content
 	_design_size = previous_size
 	return result
+
+
+func _build_demo(spec: Dictionary, section: StringName) -> void:
+	_design_size = Vector2(520.0, 210.0)
+	var demo := DEMO_PLAYER_SCRIPT.new() as Control
+	demo.position = Vector2.ZERO
+	demo.size = _design_size
+	var demo_id := StringName(str(spec.get("demo", &"reveal_flag")))
+	var theme_name := StringName(str(spec.get("theme", section)))
+	demo.configure(demo_id, theme_name, _keyboard_mode, false)
+	_content.add_child(demo)
 
 
 func _build_group(spec: Dictionary, section: StringName) -> void:
@@ -382,7 +410,7 @@ func _layout_content() -> void:
 	var fit := minf(available.x / _design_size.x, available.y / _design_size.y)
 	# Let broad specimens fill the illustration area, but keep isolated icons
 	# within a modest enlargement of their original rendering size.
-	fit = minf(fit, 1.4)
+	fit = minf(fit, 1.8 if _is_demo else 1.4)
 	_content.size = _design_size
 	_content.scale = Vector2.ONE * fit
 	_content.position = (size - _design_size * fit) * 0.5

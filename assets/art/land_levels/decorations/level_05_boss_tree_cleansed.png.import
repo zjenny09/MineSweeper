@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm4b5ga13ft6l"
-path="res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.ctex"
+path.s3tc="res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.s3tc.ctex"
+path.etc2="res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/land_levels/decorations/level_05_boss_tree_cleansed.png"
-dest_files=["res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.ctex"]
+dest_files=["res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.s3tc.ctex", "res://.godot/imported/level_05_boss_tree_cleansed.png-c74f449f983daf2eea720aaf1b1fad7d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +25,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

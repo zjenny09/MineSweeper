@@ -21,6 +21,7 @@ const SOURCE_SIZE := Vector2(2720.0, 1530.0)
 const SUN_SOURCE_RECT := Rect2(2160.0, 66.0, 358.0, 358.0)
 const STORY_DURATION := 12.0
 const MOTE_COUNT := 21
+const REDRAW_INTERVAL := 1.0 / 30.0
 const ROBOT_HEIGHT := 290.0
 const HEAD_SPROUT_HEIGHT := 76.0
 const PLANTED_SPROUT_HEIGHT := 90.0
@@ -141,6 +142,8 @@ var _slime_chase_contents: Texture2D
 var _ambient_time := 0.0
 var _story_time := 0.0
 var _motes: Array[Dictionary] = []
+var _redraw_accumulator := 0.0
+var _water_glint_region := Rect2()
 
 
 func _ready() -> void:
@@ -154,11 +157,15 @@ func _process(delta: float) -> void:
 	var step := maxf(0.0, delta)
 	_ambient_time = fmod(_ambient_time + step, 120.0)
 	_story_time = fmod(_story_time + step, STORY_DURATION)
-	queue_redraw()
+	_redraw_accumulator += step
+	if _redraw_accumulator >= REDRAW_INTERVAL:
+		_redraw_accumulator = fmod(_redraw_accumulator, REDRAW_INTERVAL)
+		queue_redraw()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
+		_redraw_accumulator = 0.0
 		queue_redraw()
 
 
@@ -201,6 +208,7 @@ func get_story_time() -> float:
 
 func set_story_time_for_test(value: float) -> void:
 	_story_time = fposmod(value, STORY_DURATION)
+	_redraw_accumulator = 0.0
 	queue_redraw()
 
 
@@ -317,6 +325,7 @@ func _load_textures() -> void:
 	_sun = load(SUN_PATH) as Texture2D
 	_pollen = load(POLLEN_PATH) as Texture2D
 	_water_glint = load(WATER_GLINT_PATH) as Texture2D
+	_water_glint_region = _compute_used_region(_water_glint)
 	_sprout = load(SPROUT_PATH) as Texture2D
 	_head_sprout = load(HEAD_SPROUT_PATH) as Texture2D
 	_robot_front = _load_runtime_texture(ROBOT_FRONT_PATH)
@@ -376,13 +385,49 @@ func _draw_sun(artwork_origin: Vector2, cover_scale: float) -> void:
 	draw_texture_rect(_sun, sun_rect, false, Color(1.0, 1.0, 1.0, lerpf(0.96, 1.0, pulse)))
 
 
+func _compute_used_region(texture: Texture2D) -> Rect2:
+	if texture == null:
+		return Rect2()
+	var image := texture.get_image()
+	if image == null or image.is_empty():
+		return Rect2(Vector2.ZERO, texture.get_size())
+	if image.is_compressed():
+		image.decompress()
+	var used := image.get_used_rect()
+	if used.size.x <= 0 or used.size.y <= 0:
+		return Rect2()
+	var tex_size := texture.get_size()
+	var padded := Rect2(used).grow(2.0)
+	return padded.intersection(Rect2(Vector2.ZERO, tex_size))
+
+
 func _draw_water_glint(artwork_rect: Rect2) -> void:
+	if _water_glint == null:
+		return
 	var shimmer := (sin(_ambient_time * 1.15) + 1.0) * 0.5
+	var glint_color := Color(1.0, 1.0, 1.0, lerpf(0.12, 0.52, shimmer))
+	if _water_glint_region.size.x > 0.0 and _water_glint_region.size.y > 0.0:
+		var tex_size := _water_glint.get_size()
+		var scale := Vector2(
+			artwork_rect.size.x / maxf(tex_size.x, 1.0),
+			artwork_rect.size.y / maxf(tex_size.y, 1.0)
+		)
+		var dest_rect := Rect2(
+			artwork_rect.position + _water_glint_region.position * scale,
+			_water_glint_region.size * scale
+		)
+		draw_texture_rect_region(
+			_water_glint,
+			dest_rect,
+			_water_glint_region,
+			glint_color
+		)
+		return
 	draw_texture_rect(
 		_water_glint,
 		artwork_rect,
 		false,
-		Color(1.0, 1.0, 1.0, lerpf(0.12, 0.52, shimmer))
+		glint_color
 	)
 
 
@@ -739,4 +784,5 @@ func _cardboard_tilt(progress: float, steps: int, amount: float) -> float:
 func _sync_processing() -> void:
 	set_process(is_visible_in_tree())
 	if is_visible_in_tree():
+		_redraw_accumulator = 0.0
 		queue_redraw()

@@ -169,9 +169,8 @@ offset_top = -100.0
 offset_right = 60.0
 offset_bottom = 0.0
 focus_mode = 0
-mouse_default_cursor_shape = 2
+mouse_default_cursor_shape = 0
 flat = true
-tooltip_text = "TXT_0203"
 
 [node name="ScanHintButton" type="Button" parent="DesignPlane/RobotSlot"]
 unique_name_in_owner = true

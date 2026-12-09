@@ -83,6 +83,25 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBox_tooltip_panel"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.996, 0.98, 0.929, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2745, 0.6157, 0.3961, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.06, 0.1, 0.08, 0.26)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
 [resource]
 default_base_scale = 1.0
 default_font_size = 16
@@ -112,4 +131,11 @@ OptionButton/styles/hover = SubResource("StyleBox_button_hover")
 OptionButton/styles/normal = SubResource("StyleBox_button_normal")
 OptionButton/styles/pressed = SubResource("StyleBox_button_pressed")
 PanelContainer/styles/panel = SubResource("StyleBox_panel")
+TooltipLabel/colors/font_color = Color(0.1059, 0.2078, 0.1451, 1)
+TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 0)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipLabel/constants/shadow_offset_x = 0
+TooltipLabel/constants/shadow_offset_y = 0
+TooltipLabel/font_sizes/font_size = 15
+TooltipPanel/styles/panel = SubResource("StyleBox_tooltip_panel")
 VSeparator/styles/separator = SubResource("StyleBox_separator")

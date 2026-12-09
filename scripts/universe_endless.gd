@@ -8,16 +8,16 @@ const UNIVERSE_MILESTONE_SCENE := preload(
 const UNIVERSE_GUIDE := {
 	"id": &"universe_star_chains",
 	"pages": [
-		{"title": "TXT_0323", "text": "TXT_0324", "hint": "TXT_0325"},
-		{"title": "TXT_0326", "text": "TXT_0327", "hint": "TXT_0328"},
-		{"title": "TXT_0329", "text": "TXT_0330", "hint": "TXT_0331"},
+		{"title": "TXT_0323", "text": "TXT_0324", "hint": "TXT_0325", "demo": &"universe_links", "demo_theme": &"universe"},
+		{"title": "TXT_0326", "text": "TXT_0327", "hint": "TXT_0328", "demo": &"universe_links", "demo_theme": &"universe"},
+		{"title": "TXT_0329", "text": "TXT_0330", "hint": "TXT_0331", "demo": &"universe_shield", "demo_theme": &"universe"},
 	],
 }
 const WORMHOLE_GUIDE := {
 	"id": &"universe_wormholes",
 	"pages": [
-		{"title": "TXT_0332", "text": "TXT_0333", "hint": "TXT_0334"},
-		{"title": "TXT_0335", "text": "TXT_0336", "hint": "TXT_0337"},
+		{"title": "TXT_0332", "text": "TXT_0333", "hint": "TXT_0334", "demo": &"universe_wormhole", "demo_theme": &"universe"},
+		{"title": "TXT_0335", "text": "TXT_0336", "hint": "TXT_0337", "demo": &"universe_wormhole", "demo_theme": &"universe"},
 	],
 }
 
@@ -251,11 +251,15 @@ func _request_mechanic_guide(guide_data: Dictionary) -> void:
 		"get_mechanic_guide_target_global_position",
 		guide_id
 	)
+	var demo_ctx: Dictionary = {}
+	if is_instance_valid(board) and board.has_method("get_mechanic_demo_context"):
+		demo_ctx = board.call("get_mechanic_demo_context", guide_id) as Dictionary
 	_mechanic_dialogue.show_dialogue(
 		guide_id,
 		pages,
 		false,
-		target_position
+		target_position,
+		demo_ctx
 	)
 
 

@@ -124,12 +124,16 @@ var _universe_galaxy_core_rest_modulate := Color.WHITE
 var _universe_galaxy_center := Vector2.ZERO
 var _universe_galaxy_outer_material: ShaderMaterial
 var _universe_galaxy_spiral_material: ShaderMaterial
+var _universe_stage_cache_key: Variant = null
+var _universe_stage_image_cache: Image = null
+var _universe_open_spans_cache: Dictionary = {}
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		set_process(false)
 		return
+	visibility_changed.connect(_update_process_state)
 	_store_universe_layout()
 	land_book_button.pressed.connect(_on_chapter_book_pressed.bind(&"land"))
 	ocean_book_button.pressed.connect(_on_chapter_book_pressed.bind(&"ocean"))
@@ -176,6 +180,9 @@ func _is_point_inside_showcase(global_point: Vector2) -> bool:
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		set_process(false)
+		return
 	var has_visible_animation := false
 	_glow_time += maxf(0.0, delta)
 	if is_instance_valid(land_completion_glow) and land_completion_glow.visible:
@@ -437,9 +444,30 @@ func _layout_universe_progress_elements(
 		return
 	if universe_stage.texture == null:
 		return
-	var stage_image := universe_stage.texture.get_image()
-	if stage_image == null or stage_image.is_empty():
-		return
+	var cache_key: Variant = (
+		universe_stage.texture.resource_path
+		if not universe_stage.texture.resource_path.is_empty()
+		else universe_stage.texture.get_instance_id()
+	)
+	if _universe_stage_cache_key != cache_key or _universe_stage_image_cache == null:
+		var stage_image := universe_stage.texture.get_image()
+		if stage_image == null or stage_image.is_empty():
+			return
+		if stage_image.is_compressed():
+			stage_image.decompress()
+		_universe_stage_cache_key = cache_key
+		_universe_stage_image_cache = stage_image
+		_universe_open_spans_cache.clear()
+		var cache_tex_size := Vector2(stage_image.get_width(), stage_image.get_height())
+		for image_y in range(
+			int(cache_tex_size.y * 0.31),
+			int(cache_tex_size.y * 0.62) + 1
+		):
+			var span := _universe_open_span_at_y(stage_image, image_y)
+			if span.x >= 0.0:
+				_universe_open_spans_cache[image_y] = span
+
+	var stage_image := _universe_stage_image_cache
 	var texture_size := Vector2(stage_image.get_width(), stage_image.get_height())
 	var texture_scale := minf(
 		universe_stage.size.x / texture_size.x,
@@ -452,14 +480,7 @@ func _layout_universe_progress_elements(
 		universe_stage.position + (universe_stage.size - content_size) * 0.5,
 		content_size
 	)
-	var open_spans: Dictionary = {}
-	for image_y in range(
-		int(texture_size.y * 0.31),
-		int(texture_size.y * 0.62) + 1
-	):
-		var span := _universe_open_span_at_y(stage_image, image_y)
-		if span.x >= 0.0:
-			open_spans[image_y] = span
+	var open_spans := _universe_open_spans_cache
 	var open_rows := open_spans.keys()
 	if open_rows.is_empty():
 		return
@@ -571,10 +592,13 @@ func _set_visible_count(elements: Array[TextureRect], visible_count: int) -> voi
 
 func _update_process_state() -> void:
 	set_process(
-		land_completion_glow.visible
-		or ocean_completion_glow.visible
-		or sky_completion_glow.visible
-		or universe_galaxy_outer.visible
+		is_visible_in_tree()
+		and (
+			land_completion_glow.visible
+			or ocean_completion_glow.visible
+			or sky_completion_glow.visible
+			or universe_galaxy_outer.visible
+		)
 	)
 
 

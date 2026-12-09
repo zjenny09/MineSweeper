@@ -12,12 +12,12 @@ func _init() -> void:
 func _run_tests() -> void:
 	var model = MODEL.new()
 	var expectations := {
-		0: {"min_nodes": 40, "min_avg_degree": 4.3},
-		3: {"min_nodes": 58, "min_avg_degree": 5.2},
-		6: {"min_nodes": 82, "min_avg_degree": 5.6},
-		7: {"min_nodes": 92, "min_avg_degree": 5.6},
-		12: {"min_nodes": 122, "min_avg_degree": 5.8},
-		25: {"min_nodes": 144, "min_avg_degree": 5.8},
+		0: {"min_nodes": 42, "min_avg_degree": 4.3},
+		3: {"min_nodes": 70, "min_avg_degree": 4.8},
+		6: {"min_nodes": 90, "min_avg_degree": 5.0},
+		7: {"min_nodes": 96, "min_avg_degree": 5.1},
+		12: {"min_nodes": 108, "min_avg_degree": 5.2},
+		25: {"min_nodes": 116, "min_avg_degree": 5.2},
 	}
 	for region_index in expectations:
 		var expected: Dictionary = expectations[region_index]

@@ -3,7 +3,19 @@ extends Control
 var _phase := 0.0
 
 
+func _ready() -> void:
+	visibility_changed.connect(_sync_processing)
+	_sync_processing()
+
+
+func _sync_processing() -> void:
+	set_process(is_visible_in_tree())
+
+
 func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		set_process(false)
+		return
 	_phase += delta
 	queue_redraw()
 

@@ -1,12 +1,12 @@
 extends Node
 
 const AUDIO_ROOT := "res://assets/audio/"
-const BGM_STREAMS := {
-	&"menu": preload("res://assets/audio/menu_select_bgm.wav"),
-	&"land": preload("res://assets/audio/forest_papercut_bgm.wav"),
-	&"ocean": preload("res://assets/audio/ocean_papercut_bgm.wav"),
-	&"sky": preload("res://assets/audio/sky_papercut_bgm.wav"),
-	&"universe": preload("res://assets/audio/sky_papercut_bgm.wav"),
+const BGM_PATHS := {
+	&"menu": AUDIO_ROOT + "menu_select_bgm.wav",
+	&"land": AUDIO_ROOT + "forest_papercut_bgm.wav",
+	&"ocean": AUDIO_ROOT + "ocean_papercut_bgm.wav",
+	&"sky": AUDIO_ROOT + "sky_papercut_bgm.wav",
+	&"universe": AUDIO_ROOT + "sky_papercut_bgm.wav",
 }
 const BGM_VOLUMES := {
 	&"menu": 0.76,
@@ -46,13 +46,14 @@ func _ready() -> void:
 	_gameplay_player = _create_player("GameplaySfx")
 	_result_player = _create_player("ResultSfx")
 	get_tree().node_added.connect(_on_node_added)
-	set_process(true)
+	set_process(false)
 	call_deferred("_bind_existing_buttons")
 
 
 func _process(delta: float) -> void:
 	if not bgm_enabled or _desired_bgm.is_empty() or _bgm_player.playing:
 		_bgm_restart_cooldown = 0.0
+		set_process(false)
 		return
 	_bgm_restart_cooldown -= maxf(0.0, delta)
 	if _bgm_restart_cooldown <= 0.0:
@@ -64,6 +65,7 @@ func set_bgm_enabled(enabled: bool) -> void:
 	bgm_enabled = enabled
 	if not bgm_enabled:
 		_bgm_player.stop()
+		set_process(false)
 	elif not _desired_bgm.is_empty():
 		play_bgm(_desired_bgm)
 
@@ -104,8 +106,10 @@ func play_bgm(track: StringName) -> void:
 	if not bgm_enabled:
 		return
 	if _current_bgm == track and _bgm_player.playing:
+		set_process(false)
 		return
-	var stream := BGM_STREAMS.get(track) as AudioStream
+	var stream_path := str(BGM_PATHS.get(track, ""))
+	var stream := _load_audio_stream(stream_path) if not stream_path.is_empty() else null
 	if stream == null:
 		stop_bgm()
 		push_error("Background music stream is unavailable: %s" % track)
@@ -116,17 +120,21 @@ func play_bgm(track: StringName) -> void:
 	_bgm_player.stream_paused = false
 	_bgm_player.volume_db = linear_to_db(float(BGM_VOLUMES.get(track, 0.62)))
 	_bgm_player.play(0.0)
+	set_process(not _bgm_player.playing)
 
 
 func stop_bgm() -> void:
 	_desired_bgm = &""
 	_current_bgm = &""
 	_bgm_player.stop()
+	set_process(false)
 
 
 func _on_bgm_finished() -> void:
 	if bgm_enabled and not _desired_bgm.is_empty():
 		play_bgm(_desired_bgm)
+		if not _bgm_player.playing:
+			set_process(true)
 
 
 func play_menu_select() -> void:

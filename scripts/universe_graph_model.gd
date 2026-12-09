@@ -32,10 +32,10 @@ const EARLY_REGION_AVERAGE_DEGREES := [4.6, 4.9, 5.2, 5.5, 5.8, 6.0, 6.0]
 const LATE_REGION_FIRST_INDEX := 7
 const LATE_REGION_BASE_NODES := 92
 const LATE_REGION_NODE_STEP := 6
-const LATE_REGION_MAX_NODES := 144
+const LATE_REGION_MAX_NODES := 120
 const LATE_REGION_DENSITY := 0.24
-const LATE_REGION_AVERAGE_DEGREE := 6.0
-const NODE_DEGREE_CAP := 8
+const LATE_REGION_AVERAGE_DEGREE := 5.5
+const NODE_DEGREE_CAP := 7
 const EARLY_REGION_SHAPES := [4, 2, 3, 5, 6, 7, 7]
 const SHAPE_NAMES := [
 	"TXT_0368", "TXT_0369", "TXT_0370", "TXT_0371", "TXT_0372",
@@ -62,6 +62,7 @@ var shape_cluster_count := 1
 var shape_name := "TXT_0368"
 var topology_name := "TXT_0376"
 var world_seed := 0
+var difficulty: int = GreenSweeperLevels.Difficulty.HARD
 var shield_capacity: int = SHIELD_CAPACITIES[GreenSweeperLevels.Difficulty.HARD]
 var shield_remaining := shield_capacity
 
@@ -69,17 +70,21 @@ var _rng := RandomNumberGenerator.new()
 var _recent_shape_indices: Array[int] = []
 
 
-func new_expedition(seed_value: int = 0, difficulty: int = GreenSweeperLevels.Difficulty.HARD) -> void:
+func new_expedition(seed_value: int = 0, next_difficulty: int = GreenSweeperLevels.Difficulty.HARD) -> void:
 	if seed_value == 0:
 		_rng.randomize()
 		world_seed = int(_rng.randi())
 	else:
 		world_seed = seed_value
 		_rng.seed = world_seed
+	difficulty = next_difficulty
 	region_index = 0
 	purified_stars = 0
 	_recent_shape_indices.clear()
-	shield_capacity = SHIELD_CAPACITIES[difficulty]
+	shield_capacity = SHIELD_CAPACITIES.get(
+		difficulty,
+		SHIELD_CAPACITIES[GreenSweeperLevels.Difficulty.HARD]
+	)
 	shield_remaining = shield_capacity
 	shield_changed.emit(shield_remaining, shield_capacity)
 	_generate_region()
@@ -280,19 +285,24 @@ func _generate_region() -> void:
 
 
 func _region_node_count() -> int:
-	if region_index < EARLY_REGION_NODE_COUNTS.size():
-		return int(EARLY_REGION_NODE_COUNTS[region_index])
-	return mini(
-		LATE_REGION_BASE_NODES
-		+ (region_index - LATE_REGION_FIRST_INDEX) * LATE_REGION_NODE_STEP,
-		LATE_REGION_MAX_NODES
-	)
+	return roundi(42.0 + 78.0 * (1.0 - exp(-0.18 * float(region_index))))
+
+
+func _region_average_degree() -> float:
+	return 4.5 + 1.0 * (1.0 - exp(-0.22 * float(region_index)))
 
 
 func _region_density() -> float:
-	if region_index < EARLY_REGION_DENSITIES.size():
-		return float(EARLY_REGION_DENSITIES[region_index])
-	return LATE_REGION_DENSITY
+	var lam_start := 0.66
+	var lam_inf := 1.24
+	if difficulty == GreenSweeperLevels.Difficulty.NORMAL:
+		lam_start = 0.54
+		lam_inf = 1.10
+	elif difficulty == GreenSweeperLevels.Difficulty.HELL:
+		lam_start = 0.78
+		lam_inf = 1.36
+	var lam := lam_start + (lam_inf - lam_start) * (1.0 - exp(-0.20 * float(region_index)))
+	return clampf(lam / _region_average_degree(), 0.08, 0.28)
 
 
 func _min_node_distance(node_count: int) -> float:
@@ -837,9 +847,7 @@ func _build_node_degree_targets(
 	points: PackedVector2Array,
 	profile_index: int
 ) -> PackedInt32Array:
-	var average_degree := 6.0
-	if region_index < EARLY_REGION_AVERAGE_DEGREES.size():
-		average_degree = float(EARLY_REGION_AVERAGE_DEGREES[region_index])
+	var average_degree := _region_average_degree()
 	var base_degree := clampi(floori(average_degree), 3, 6)
 	var target_total := roundi(average_degree * float(points.size()))
 	var targets := PackedInt32Array()
@@ -985,24 +993,16 @@ func _rebuild_neighbors_from_edges() -> void:
 
 func _add_wormhole_edges() -> void:
 	wormhole_edges.clear()
-	var desired_count := 2
-	if region_index < EARLY_REGION_WORMHOLES.size():
-		desired_count = int(EARLY_REGION_WORMHOLES[region_index])
-	elif region_index >= LATE_REGION_FIRST_INDEX:
-		desired_count = clampi(
-			2 + (region_index - LATE_REGION_FIRST_INDEX) / 5,
-			2,
-			4
-		)
+	var desired_count := mini(3, maxi(0, (region_index - 1) / 3))
 	if desired_count <= 0:
 		return
 	var minimum_wormhole_distance := 340.0 if region_index < 7 else 360.0
 	var candidates: Array[Vector2i] = []
 	for from_index in range(positions.size()):
-		if neighbors[from_index].size() >= 8:
+		if neighbors[from_index].size() >= NODE_DEGREE_CAP:
 			continue
 		for to_index in range(from_index + 1, positions.size()):
-			if neighbors[to_index].size() >= 8 \
+			if neighbors[to_index].size() >= NODE_DEGREE_CAP \
 					or neighbors[from_index].has(to_index):
 				continue
 			if positions[from_index].distance_to(positions[to_index]) \

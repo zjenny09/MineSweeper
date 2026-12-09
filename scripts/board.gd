@@ -29,18 +29,20 @@ const LAND_BOARD_PAPER_EDGE := Color(0.25, 0.43, 0.24, 0.38)
 const LAND_BOARD_CREASE_LIGHT := Color(1.0, 0.98, 0.90, 0.58)
 const LAND_BOARD_CREASE_GREEN := Color(0.18, 0.38, 0.19, 0.42)
 const LEVEL_ONE_CELL_ROTATIONS := [
-	-0.9, 0.35, -0.45, 0.70, -0.25,
-	0.45, -0.55, 0.20, -0.75, 0.55,
-	-0.30, 0.65, -0.15, 0.35, -0.60,
-	0.70, -0.20, 0.50, -0.40, 0.20,
-	-0.55, 0.30, -0.70, 0.55, -0.15,
+	-0.9, 0.35, -0.45, 0.70, -0.25, 0.40,
+	0.45, -0.55, 0.20, -0.75, 0.55, -0.35,
+	-0.30, 0.65, -0.15, 0.35, -0.60, 0.25,
+	0.70, -0.20, 0.50, -0.40, 0.20, -0.50,
+	-0.55, 0.30, -0.70, 0.55, -0.15, 0.45,
+	0.35, -0.45, 0.60, -0.25, 0.50, -0.30,
 ]
 const LEVEL_ONE_CELL_OFFSETS := [
-	Vector2(-0.010, -0.006), Vector2(0.004, 0.006), Vector2(-0.004, -0.002), Vector2(0.007, 0.004), Vector2(-0.005, -0.006),
-	Vector2(0.006, 0.002), Vector2(-0.007, 0.005), Vector2(0.003, -0.004), Vector2(-0.006, 0.003), Vector2(0.006, -0.002),
-	Vector2(-0.003, 0.005), Vector2(0.006, -0.003), Vector2.ZERO, Vector2(-0.004, 0.004), Vector2(0.005, -0.005),
-	Vector2(0.005, -0.003), Vector2(-0.006, 0.002), Vector2(0.004, 0.005), Vector2(-0.005, -0.004), Vector2(0.003, 0.003),
-	Vector2(-0.006, 0.004), Vector2(0.004, -0.005), Vector2(-0.003, 0.003), Vector2(0.006, -0.002), Vector2(-0.004, -0.004),
+	Vector2(-0.010, -0.006), Vector2(0.004, 0.006), Vector2(-0.004, -0.002), Vector2(0.007, 0.004), Vector2(-0.005, -0.006), Vector2(0.005, 0.003),
+	Vector2(0.006, 0.002), Vector2(-0.007, 0.005), Vector2(0.003, -0.004), Vector2(-0.006, 0.003), Vector2(0.006, -0.002), Vector2(-0.004, 0.004),
+	Vector2(-0.003, 0.005), Vector2(0.006, -0.003), Vector2.ZERO, Vector2(-0.004, 0.004), Vector2(0.005, -0.005), Vector2(-0.005, 0.002),
+	Vector2(0.005, -0.003), Vector2(-0.006, 0.002), Vector2(0.004, 0.005), Vector2(-0.005, -0.004), Vector2(0.003, 0.003), Vector2(-0.004, -0.003),
+	Vector2(-0.006, 0.004), Vector2(0.004, -0.005), Vector2(-0.003, 0.003), Vector2(0.006, -0.002), Vector2(-0.004, -0.004), Vector2(0.005, 0.004),
+	Vector2(0.004, -0.004), Vector2(-0.005, 0.003), Vector2(0.005, 0.002), Vector2(-0.004, -0.005), Vector2(0.003, 0.004), Vector2(-0.005, -0.002),
 ]
 const POLLUTION_STEP_DELAY := 0.22
 const POLLUTION_CELL_DURATION := 0.95
@@ -81,11 +83,13 @@ const BOSS_OBSTACLE_SHAPES := [
 ]
 const BOSS_TREE_GRID_SIZE := 3
 const OCEAN_BOARD_PAPER_MARGIN := Vector2(10.0, 10.0)
-const OCEAN_BOARD_PAPER_COLOR := Color(0.973, 0.956, 0.851, 1.0)
-const OCEAN_BOARD_PAPER_EDGE := Color(0.35, 0.66, 0.72, 0.62)
-const OCEAN_BOARD_CREASE_COLOR := Color(0.36, 0.72, 0.80, 0.70)
+const OCEAN_BOARD_PAPER_COLOR := Color(0.0, 0.0, 0.0, 0.0)
+const OCEAN_BOARD_PAPER_EDGE := Color(0.0, 0.0, 0.0, 0.0)
+const OCEAN_BOARD_CREASE_COLOR := Color(0.06, 0.36, 0.48, 0.55)
 const OCEAN_BOARD_CORNER_CUT := 12.0
 const TIDAL_SAFE_PATCH_SIZE := 7
+const KEYBOARD_POLLUTION_TIME_SCALE := 1.50
+const KEYBOARD_CURRENT_TIME_SCALE := 1.60
 
 
 enum OperationMode {
@@ -133,6 +137,7 @@ var _obstacle_cluster_count := 0
 var _random_pollution_node_count := 0
 var _extra_obstacle_count := 0
 var boss_level := false
+var boss_root_mine_cap := -1
 var topology: StringName = &"square"
 var first_move_guide_enabled := false
 var guide_cell_index := -1
@@ -420,6 +425,7 @@ func load_level(level: Dictionary) -> void:
 	core_count = level.core_count
 	topology = StringName(level.get("topology", &"square"))
 	boss_level = bool(level.get("boss", false))
+	boss_root_mine_cap = int(level.get("boss_root_mine_cap", -1))
 	pollution_reset_seconds = maxf(
 		0.0,
 		float(level.get("pollution_reset_seconds", 0.0))
@@ -1697,28 +1703,24 @@ func _randomize_boss_anchor_nodes() -> void:
 				"segments": [
 					Vector2i(tree_start_column, tree_start_row - 1),
 					Vector2i(tree_start_column - 1, tree_start_row - 2),
-					Vector2i(tree_start_column - 1, tree_start_row - 3),
-					Vector2i(tree_start_column - 2, tree_start_row - 4),
-					Vector2i(tree_start_column - 3, tree_start_row - 4),
+					Vector2i(tree_start_column - 2, tree_start_row - 3),
 				],
 				"nodules": [
 					Vector2i(tree_start_column, tree_start_row - 2),
-					Vector2i(tree_start_column - 2, tree_start_row - 3),
-					Vector2i(tree_start_column - 4, tree_start_row - 4),
+					Vector2i(tree_start_column - 1, tree_start_row - 3),
+					Vector2i(tree_start_column - 3, tree_start_row - 3),
 				],
 			},
 			{
 				"segments": [
-					Vector2i(tree_start_column + 1, tree_start_row - 1),
-					Vector2i(tree_start_column + 2, tree_start_row - 2),
-					Vector2i(tree_start_column + 2, tree_start_row - 3),
-					Vector2i(tree_start_column + 3, tree_start_row - 4),
-					Vector2i(tree_start_column + 4, tree_start_row - 4),
+					Vector2i(tree_start_column + 2, tree_start_row - 1),
+					Vector2i(tree_start_column + 3, tree_start_row - 2),
+					Vector2i(tree_start_column + 4, tree_start_row - 3),
 				],
 				"nodules": [
-					Vector2i(tree_start_column + 1, tree_start_row - 2),
+					Vector2i(tree_start_column + 2, tree_start_row - 2),
 					Vector2i(tree_start_column + 3, tree_start_row - 3),
-					Vector2i(tree_start_column + 5, tree_start_row - 4),
+					Vector2i(tree_start_column + 5, tree_start_row - 3),
 				],
 			},
 		],
@@ -1727,28 +1729,24 @@ func _randomize_boss_anchor_nodes() -> void:
 				"segments": [
 					Vector2i(tree_start_column - 1, tree_start_row + 1),
 					Vector2i(tree_start_column - 2, tree_start_row + 2),
-					Vector2i(tree_start_column - 3, tree_start_row + 2),
-					Vector2i(tree_start_column - 4, tree_start_row + 3),
-					Vector2i(tree_start_column - 4, tree_start_row + 4),
+					Vector2i(tree_start_column - 3, tree_start_row + 3),
 				],
 				"nodules": [
 					Vector2i(tree_start_column - 2, tree_start_row + 1),
-					Vector2i(tree_start_column - 3, tree_start_row + 3),
-					Vector2i(tree_start_column - 4, tree_start_row + 5),
+					Vector2i(tree_start_column - 3, tree_start_row + 2),
+					Vector2i(tree_start_column - 3, tree_start_row + 4),
 				],
 			},
 			{
 				"segments": [
 					Vector2i(tree_start_column - 1, tree_start_row + 2),
 					Vector2i(tree_start_column - 2, tree_start_row + 3),
-					Vector2i(tree_start_column - 3, tree_start_row + 3),
-					Vector2i(tree_start_column - 4, tree_start_row + 4),
-					Vector2i(tree_start_column - 4, tree_start_row + 5),
+					Vector2i(tree_start_column - 3, tree_start_row + 4),
 				],
 				"nodules": [
 					Vector2i(tree_start_column - 2, tree_start_row + 2),
-					Vector2i(tree_start_column - 3, tree_start_row + 4),
-					Vector2i(tree_start_column - 4, tree_start_row + 6),
+					Vector2i(tree_start_column - 3, tree_start_row + 3),
+					Vector2i(tree_start_column - 3, tree_start_row + 5),
 				],
 			},
 		],
@@ -1757,44 +1755,50 @@ func _randomize_boss_anchor_nodes() -> void:
 				"segments": [
 					Vector2i(tree_start_column + 3, tree_start_row + 1),
 					Vector2i(tree_start_column + 4, tree_start_row + 2),
-					Vector2i(tree_start_column + 5, tree_start_row + 2),
-					Vector2i(tree_start_column + 6, tree_start_row + 3),
-					Vector2i(tree_start_column + 6, tree_start_row + 4),
+					Vector2i(tree_start_column + 5, tree_start_row + 3),
 				],
 				"nodules": [
 					Vector2i(tree_start_column + 4, tree_start_row + 1),
-					Vector2i(tree_start_column + 5, tree_start_row + 3),
-					Vector2i(tree_start_column + 6, tree_start_row + 5),
+					Vector2i(tree_start_column + 5, tree_start_row + 2),
+					Vector2i(tree_start_column + 5, tree_start_row + 4),
 				],
 			},
 			{
 				"segments": [
 					Vector2i(tree_start_column + 3, tree_start_row + 2),
 					Vector2i(tree_start_column + 4, tree_start_row + 3),
-					Vector2i(tree_start_column + 5, tree_start_row + 3),
-					Vector2i(tree_start_column + 6, tree_start_row + 4),
-					Vector2i(tree_start_column + 6, tree_start_row + 5),
+					Vector2i(tree_start_column + 5, tree_start_row + 4),
 				],
 				"nodules": [
 					Vector2i(tree_start_column + 4, tree_start_row + 2),
-					Vector2i(tree_start_column + 5, tree_start_row + 4),
-					Vector2i(tree_start_column + 6, tree_start_row + 6),
+					Vector2i(tree_start_column + 5, tree_start_row + 3),
+					Vector2i(tree_start_column + 5, tree_start_row + 5),
 				],
 			},
 		],
 		[
 			{
 				"segments": [
-					Vector2i(tree_start_column + 1, tree_start_row + 3),
-					Vector2i(tree_start_column, tree_start_row + 4),
-					Vector2i(tree_start_column, tree_start_row + 5),
-					Vector2i(tree_start_column - 1, tree_start_row + 6),
-					Vector2i(tree_start_column, tree_start_row + 6),
+					Vector2i(tree_start_column, tree_start_row + 3),
+					Vector2i(tree_start_column + 1, tree_start_row + 4),
+					Vector2i(tree_start_column + 2, tree_start_row + 5),
 				],
 				"nodules": [
+					Vector2i(tree_start_column, tree_start_row + 4),
+					Vector2i(tree_start_column + 1, tree_start_row + 5),
+					Vector2i(tree_start_column + 3, tree_start_row + 5),
+				],
+			},
+			{
+				"segments": [
+					Vector2i(tree_start_column + 2, tree_start_row + 3),
 					Vector2i(tree_start_column + 1, tree_start_row + 4),
+					Vector2i(tree_start_column, tree_start_row + 5),
+				],
+				"nodules": [
+					Vector2i(tree_start_column + 2, tree_start_row + 4),
+					Vector2i(tree_start_column + 1, tree_start_row + 5),
 					Vector2i(tree_start_column - 1, tree_start_row + 5),
-					Vector2i(tree_start_column + 1, tree_start_row + 6),
 				],
 			},
 		],
@@ -2363,7 +2367,25 @@ func refresh_localized_text() -> void:
 
 func set_operation_mode(mode: int) -> void:
 	operation_mode = OperationMode.KEYBOARD if mode == OperationMode.KEYBOARD else OperationMode.MOUSE
+	_pollution_reset_last_second = -1
+	_mobile_current_last_second = -1
 	_reset_keyboard_cursor()
+
+
+func _pollution_time_scale() -> float:
+	return (
+		KEYBOARD_POLLUTION_TIME_SCALE
+		if operation_mode == OperationMode.KEYBOARD
+		else 1.0
+	)
+
+
+func _mobile_current_time_scale() -> float:
+	return (
+		KEYBOARD_CURRENT_TIME_SCALE
+		if operation_mode == OperationMode.KEYBOARD
+		else 1.0
+	)
 
 
 func get_operation_mode() -> int:
@@ -2572,6 +2594,161 @@ func _cell_global_center(cell_index: int) -> Vector2:
 	return cell_nodes[cell_index].get_global_rect().get_center()
 
 
+func get_mechanic_demo_context(guide_id: StringName) -> Dictionary:
+	var ctx: Dictionary = {}
+	match guide_id:
+		&"land_obstacles":
+			var focus := get_land_mechanic_guide_target_cell(&"land_obstacles")
+			if is_instance_valid(focus):
+				ctx["focus_cell"] = focus
+				var idx := cell_nodes.find(focus)
+				if idx >= 0:
+					var neighbors: Array = []
+					for n_idx in get_neighbor_indices(idx):
+						if _is_valid_index(n_idx) and n_idx < cell_nodes.size() and not obstacles[n_idx]:
+							neighbors.append(cell_nodes[n_idx])
+					ctx["neighbor_cells"] = neighbors
+		&"pollution_nodes":
+			var focus := get_land_mechanic_guide_target_cell(&"pollution_nodes")
+			if is_instance_valid(focus):
+				ctx["focus_cell"] = focus
+				var idx := cell_nodes.find(focus)
+				if idx >= 0:
+					var ring1: Array = []
+					var seen: Dictionary = {idx: true}
+					for n_idx in get_neighbor_indices(idx):
+						if _is_valid_index(n_idx) and n_idx < cell_nodes.size():
+							ring1.append(cell_nodes[n_idx])
+							seen[n_idx] = true
+					ctx["neighbor_cells"] = ring1
+					var ring2: Array = []
+					for n1_idx in get_neighbor_indices(idx):
+						for n2_idx in get_neighbor_indices(n1_idx):
+							if _is_valid_index(n2_idx) and n2_idx < cell_nodes.size() and not seen.has(n2_idx):
+								seen[n2_idx] = true
+								ring2.append(cell_nodes[n2_idx])
+					ctx["outer_cells"] = ring2
+		&"ancient_tree_roots":
+			var focus := get_land_mechanic_guide_target_cell(&"ancient_tree_roots")
+			if is_instance_valid(focus):
+				ctx["focus_cell"] = focus
+				var f_idx := cell_nodes.find(focus)
+				if f_idx >= 0:
+					var f_ring1: Array = []
+					var f_seen: Dictionary = {f_idx: true}
+					for n_idx in get_neighbor_indices(f_idx):
+						if _is_valid_index(n_idx) and n_idx < cell_nodes.size():
+							f_ring1.append(cell_nodes[n_idx])
+							f_seen[n_idx] = true
+					ctx["neighbor_cells"] = f_ring1
+					var f_ring2: Array = []
+					for n1_idx in get_neighbor_indices(f_idx):
+						for n2_idx in get_neighbor_indices(n1_idx):
+							if _is_valid_index(n2_idx) and n2_idx < cell_nodes.size() and not f_seen.has(n2_idx):
+								f_seen[n2_idx] = true
+								f_ring2.append(cell_nodes[n2_idx])
+					ctx["outer_cells"] = f_ring2
+			var tree_cells: Array = []
+			for i in mini(cell_count, boss_tree_cells.size()):
+				if boss_tree_cells[i] and i < cell_nodes.size():
+					if not ctx.has("tree_cell"):
+						ctx["tree_cell"] = cell_nodes[i]
+					tree_cells.append(cell_nodes[i])
+			ctx["tree_cells"] = tree_cells
+			var groups: Array = []
+			for g in range(pollution_node_count):
+				var group_cells: Array = []
+				for i in mini(cell_count, pollution_node_groups.size()):
+					if pollution_node_groups[i] == g and i < cell_nodes.size():
+						group_cells.append(cell_nodes[i])
+				if not group_cells.is_empty():
+					groups.append(group_cells)
+			ctx["root_groups"] = groups
+		&"hex_ocean_board":
+			var target_row := mini(1, row_count - 1)
+			var idx := target_row * column_count + int(column_count / 2)
+			if _is_valid_index(idx) and idx < cell_nodes.size():
+				ctx["focus_cell"] = cell_nodes[idx]
+				var neighbors: Array = []
+				for n_idx in get_neighbor_indices(idx):
+					if _is_valid_index(n_idx) and n_idx < cell_nodes.size():
+						neighbors.append(cell_nodes[n_idx])
+				ctx["neighbor_cells"] = neighbors
+		&"coral_reefs":
+			var pairs: Array = []
+			var focus_a := -1
+			var focus_b := -1
+			for edge_key_val in reef_edges.keys():
+				var parts := str(edge_key_val).split(":")
+				if parts.size() == 2:
+					var first_idx := int(parts[0])
+					var second_idx := int(parts[1])
+					if _is_valid_index(first_idx) and _is_valid_index(second_idx):
+						if focus_a < 0:
+							focus_a = first_idx
+							focus_b = second_idx
+						pairs.append([cell_nodes[first_idx], cell_nodes[second_idx]])
+						if pairs.size() >= 3:
+							break
+			if focus_a >= 0 and focus_b >= 0:
+				ctx["reef_a"] = cell_nodes[focus_a]
+				ctx["reef_b"] = cell_nodes[focus_b]
+				ctx["reef_pairs"] = pairs
+				var valid_neighbors: Array = []
+				for n_idx in get_neighbor_indices(focus_a):
+					if _is_valid_index(n_idx) and n_idx < cell_nodes.size():
+						valid_neighbors.append(cell_nodes[n_idx])
+				ctx["neighbor_cells"] = valid_neighbors
+		&"drifting_mines":
+			var buoys: Array = []
+			for cell in _mobile_current_cells:
+				if is_instance_valid(cell):
+					buoys.append(cell)
+					if buoys.size() >= 4:
+						break
+			ctx["buoy_cells"] = buoys
+			if is_instance_valid(_mobile_current_boundary):
+				ctx["boundary_control"] = _mobile_current_boundary
+		&"tidal_zones":
+			var active_border: Array = []
+			var locked_border: Array = []
+			var active_seen: Dictionary = {}
+			var locked_seen: Dictionary = {}
+			for i in mini(cell_count, tidal_zone_indices.size()):
+				if tidal_zone_indices[i] != active_tidal_zone_index or i >= cell_nodes.size():
+					continue
+				var raw_neighbors: Array[int] = _get_hex_neighbors(i) if topology == HEX_TOPOLOGY else _get_square_neighbors(i)
+				for n_idx in raw_neighbors:
+					if _is_valid_index(n_idx) and n_idx < tidal_zone_indices.size() and n_idx < cell_nodes.size():
+						if tidal_zone_indices[n_idx] > active_tidal_zone_index:
+							if not active_seen.has(i) and active_border.size() < 4:
+								active_seen[i] = true
+								active_border.append(cell_nodes[i])
+							if not locked_seen.has(n_idx) and locked_border.size() < 6:
+								locked_seen[n_idx] = true
+								locked_border.append(cell_nodes[n_idx])
+			ctx["border_active_cells"] = active_border
+			ctx["border_locked_cells"] = locked_border
+		&"eco_scan":
+			var samples: Array = []
+			var board_center := Vector2(column_count - 1, row_count - 1) * 0.5
+			var candidates: Array[Dictionary] = []
+			for i in mini(cell_count, cell_nodes.size()):
+				if not revealed[i] and not flagged[i] and not obstacles[i] and not pollution_nodes[i]:
+					var pos := Vector2(i % column_count, int(i / column_count))
+					candidates.append({"idx": i, "dist": pos.distance_squared_to(board_center)})
+			candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+				return float(a["dist"]) < float(b["dist"])
+			)
+			for entry in candidates:
+				var idx := int(entry["idx"])
+				samples.append(cell_nodes[idx])
+				if samples.size() >= 3:
+					break
+			ctx["sample_cells"] = samples
+	return ctx
+
+
 func clear_guide_cell() -> void:
 	var previous_index := guide_cell_index
 	guide_cell_index = -1
@@ -2721,7 +2898,12 @@ func _create_mobile_current_overlay() -> void:
 	_mobile_current_boundary_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_mobile_current_boundary_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mobile_current_boundary_label.z_index = 12
-	_mobile_current_boundary_label.add_theme_color_override("font_color", Color("8a5427"))
+	_mobile_current_boundary_label.add_theme_color_override("font_color", Color("103c52"))
+	_mobile_current_boundary_label.add_theme_color_override(
+		"font_outline_color",
+		Color(0.95, 0.99, 1.0, 0.90)
+	)
+	_mobile_current_boundary_label.add_theme_constant_override("outline_size", 3)
 	_mobile_current_boundary_label.add_theme_font_size_override("font_size", 13)
 	_handmade_surface.add_child(_mobile_current_boundary_label)
 
@@ -2759,7 +2941,12 @@ func _create_drifting_mine_overlay() -> void:
 	_drifting_mine_boundary_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_drifting_mine_boundary_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drifting_mine_boundary_label.z_index = 12
-	_drifting_mine_boundary_label.add_theme_color_override("font_color", Color("8a5427"))
+	_drifting_mine_boundary_label.add_theme_color_override("font_color", Color("103c52"))
+	_drifting_mine_boundary_label.add_theme_color_override(
+		"font_outline_color",
+		Color(0.95, 0.99, 1.0, 0.90)
+	)
+	_drifting_mine_boundary_label.add_theme_constant_override("outline_size", 3)
 	_drifting_mine_boundary_label.add_theme_font_size_override("font_size", 13)
 	_handmade_surface.add_child(_drifting_mine_boundary_label)
 
@@ -3414,19 +3601,21 @@ func _advance_mobile_current_timer(delta: float) -> void:
 			or mobile_current_resolved or _mobile_current_shifting \
 			or game_state != GameState.PLAYING or not interaction_enabled:
 		return
+	var scale := _mobile_current_time_scale()
 	_mobile_current_time_remaining = maxf(
 		0.0,
-		_mobile_current_time_remaining - maxf(0.0, delta)
+		_mobile_current_time_remaining - maxf(0.0, delta) / scale
 	)
+	var display_remaining := _mobile_current_time_remaining * scale
 	var next_warning := clampf(
-		(3.0 - _mobile_current_time_remaining) / 3.0,
+		(3.0 - display_remaining) / 3.0,
 		0.0,
 		1.0
 	)
 	if not is_equal_approx(next_warning, _mobile_current_warning_progress):
 		_mobile_current_warning_progress = next_warning
 		_refresh_mobile_current_cells()
-	var seconds_remaining := ceili(_mobile_current_time_remaining)
+	var seconds_remaining := ceili(display_remaining)
 	if seconds_remaining != _mobile_current_last_second:
 		_mobile_current_last_second = seconds_remaining
 		current_path_feedback.emit(
@@ -3840,9 +4029,9 @@ func _validate_handmade_geometry() -> void:
 	assert(row_count > 0 and column_count > 0, "The handmade board requires a non-empty grid.")
 	if level_number == 1:
 		assert(
-			LEVEL_ONE_CELL_ROTATIONS.size() == cell_count
-			and LEVEL_ONE_CELL_OFFSETS.size() == cell_count,
-			"The 5x5 opening board needs one placement variation per cell."
+			not LEVEL_ONE_CELL_ROTATIONS.is_empty()
+			and LEVEL_ONE_CELL_OFFSETS.size() == LEVEL_ONE_CELL_ROTATIONS.size(),
+			"Level 1 opening board needs consistent placement variations."
 		)
 	var surface := get_node_or_null("CellSurfaceHost") as Control
 	assert(is_instance_valid(surface), "The handmade board requires CellSurfaceHost.")
@@ -3879,9 +4068,10 @@ func _layout_handmade_cells() -> void:
 		var cell_size := Vector2(side, side)
 		var placement_offset := Vector2.ZERO
 		var rotation_degrees := 0.0
-		if level_number == 1:
-			placement_offset = LEVEL_ONE_CELL_OFFSETS[cell_index] * slot_size
-			rotation_degrees = LEVEL_ONE_CELL_ROTATIONS[cell_index]
+		if level_number == 1 and not LEVEL_ONE_CELL_OFFSETS.is_empty():
+			var variation_index := cell_index % LEVEL_ONE_CELL_OFFSETS.size()
+			placement_offset = LEVEL_ONE_CELL_OFFSETS[variation_index] * slot_size
+			rotation_degrees = LEVEL_ONE_CELL_ROTATIONS[variation_index]
 		var cell := cell_nodes[cell_index]
 		cell.position = slot_rect.position + (slot_rect.size - cell_size) * 0.5 + placement_offset
 		cell.size = cell_size
@@ -4323,11 +4513,14 @@ func _ocean_paper_points() -> PackedVector2Array:
 func _draw_ocean_paper() -> void:
 	if ocean_paper_rect.size.x <= 0.0 or ocean_paper_rect.size.y <= 0.0:
 		return
-	var paper_points := _ocean_paper_points()
-	draw_colored_polygon(paper_points, OCEAN_BOARD_PAPER_COLOR)
-	var paper_outline := paper_points.duplicate()
-	paper_outline.append(paper_points[0])
-	draw_polyline(paper_outline, OCEAN_BOARD_PAPER_EDGE, 1.5, true)
+	if OCEAN_BOARD_PAPER_COLOR.a > 0.0 or OCEAN_BOARD_PAPER_EDGE.a > 0.0:
+		var paper_points := _ocean_paper_points()
+		if OCEAN_BOARD_PAPER_COLOR.a > 0.0:
+			draw_colored_polygon(paper_points, OCEAN_BOARD_PAPER_COLOR)
+		if OCEAN_BOARD_PAPER_EDGE.a > 0.0:
+			var paper_outline := paper_points.duplicate()
+			paper_outline.append(paper_points[0])
+			draw_polyline(paper_outline, OCEAN_BOARD_PAPER_EDGE, 1.5, true)
 	for edge in _ocean_shared_edges:
 		draw_dashed_line(
 			edge[0],
@@ -4489,29 +4682,46 @@ func _apply_opening_assist(cell_index: int) -> void:
 			)
 			else -1
 		)
-		for relocation_index in relocation_candidates:
-			if (
-				mines[relocation_index]
-				or _would_complete_four_core_square(relocation_index)
-				or (
-					required_band >= 0
-					and _reef_band_index(relocation_index) != required_band
-				)
-				or (
-					not required_boundary_pair.is_empty()
-					and not required_boundary_pair.has(relocation_index)
-				)
-				or (
-					required_boundary_pair.is_empty()
-					and not _reef_boundary_pair_for_cell(relocation_index).is_empty()
-				)
-			):
-				continue
-			if not flagged[relocation_index]:
-				selected_index = relocation_index
+		for strict_pass_val in [true, false]:
+			var strict_pass := bool(strict_pass_val)
+			if not strict_pass and selected_index >= 0:
 				break
-			# A preplaced flag may be the only legal destination across a reef.
-			selected_index = relocation_index
+			var use_boss_constraints: bool = strict_pass and boss_level and topology != HEX_TOPOLOGY
+			for relocation_index in relocation_candidates:
+				if (
+					mines[relocation_index]
+					or _would_complete_four_core_square(relocation_index)
+					or (
+						use_boss_constraints
+						and _would_exceed_boss_root_mine_cap(relocation_index)
+					)
+					or (
+						required_band >= 0
+						and _reef_band_index(relocation_index) != required_band
+					)
+					or (
+						not required_boundary_pair.is_empty()
+						and not required_boundary_pair.has(relocation_index)
+					)
+					or (
+						required_boundary_pair.is_empty()
+						and not _reef_boundary_pair_for_cell(relocation_index).is_empty()
+					)
+				):
+					continue
+				if use_boss_constraints:
+					mines[relocation_index] = true
+					var connected := _are_safe_cells_connected()
+					mines[relocation_index] = false
+					if not connected:
+						continue
+				if not flagged[relocation_index]:
+					selected_index = relocation_index
+					break
+				# A preplaced flag may be the only legal destination across a reef.
+				selected_index = relocation_index
+			if selected_index >= 0:
+				break
 		assert(selected_index >= 0, "Opening assistance needs a valid relocation position.")
 		mines[selected_index] = true
 		relocated_count += 1
@@ -4734,6 +4944,695 @@ func _place_mobile_current_cores() -> bool:
 	)
 
 
+func _are_safe_cells_connected() -> bool:
+	var total_safe := 0
+	var start_cell := -1
+	for i in cell_count:
+		if obstacles[i] or pollution_nodes[i] or mines[i]:
+			continue
+		total_safe += 1
+		if start_cell < 0:
+			start_cell = i
+	if total_safe <= 1:
+		return true
+	var visited: Array[bool] = []
+	visited.resize(cell_count)
+	visited.fill(false)
+	var queue: Array[int] = [start_cell]
+	visited[start_cell] = true
+	var head := 0
+	var use_fast_graph := (
+		tidal_zone_count == 0
+		and number_neighbor_indices.size() == cell_count
+	)
+	while head < queue.size():
+		var cur := queue[head]
+		head += 1
+		if use_fast_graph:
+			for n_raw in number_neighbor_indices[cur]:
+				var n_idx := int(n_raw)
+				if visited[n_idx] or obstacles[n_idx] or pollution_nodes[n_idx] or mines[n_idx]:
+					continue
+				visited[n_idx] = true
+				queue.append(n_idx)
+		else:
+			for n_idx in _get_neighbors(cur):
+				if visited[n_idx] or obstacles[n_idx] or pollution_nodes[n_idx] or mines[n_idx]:
+					continue
+				visited[n_idx] = true
+				queue.append(n_idx)
+	return queue.size() == total_safe
+
+
+func _would_complete_four_core_square_at(cell_index: int) -> bool:
+	if topology == HEX_TOPOLOGY or mines[cell_index]:
+		return false
+	var row := int(cell_index / column_count)
+	var col := cell_index % column_count
+	for dr in [-1, 0]:
+		var r0: int = row + dr
+		if r0 < 0 or r0 >= row_count - 1:
+			continue
+		for dc in [-1, 0]:
+			var c0: int = col + dc
+			if c0 < 0 or c0 >= column_count - 1:
+				continue
+			var tl := r0 * column_count + c0
+			var tr := tl + 1
+			var bl := tl + column_count
+			var br := bl + 1
+			if (
+				(tl == cell_index or mines[tl] or pollution_nodes[tl])
+				and (tr == cell_index or mines[tr] or pollution_nodes[tr])
+				and (bl == cell_index or mines[bl] or pollution_nodes[bl])
+				and (br == cell_index or mines[br] or pollution_nodes[br])
+			):
+				return true
+	return false
+
+
+func _may_disconnect_safe_cells(cell_index: int) -> bool:
+	if number_neighbor_indices.size() != cell_count:
+		return true
+	var safe_neighbors: Array[int] = []
+	for n_raw in number_neighbor_indices[cell_index]:
+		var n_idx := int(n_raw)
+		if obstacles[n_idx] or pollution_nodes[n_idx] or mines[n_idx]:
+			continue
+		safe_neighbors.append(n_idx)
+	if safe_neighbors.size() <= 1:
+		return false
+	var visited_local: Array[bool] = []
+	visited_local.resize(safe_neighbors.size())
+	visited_local.fill(false)
+	var queue: Array[int] = [0]
+	visited_local[0] = true
+	var head := 0
+	while head < queue.size():
+		var idx_a := queue[head]
+		head += 1
+		var cell_a := safe_neighbors[idx_a]
+		var ra := int(cell_a / column_count)
+		var ca := cell_a % column_count
+		for idx_b in range(safe_neighbors.size()):
+			if visited_local[idx_b]:
+				continue
+			var cell_b := safe_neighbors[idx_b]
+			var rb := int(cell_b / column_count)
+			var cb := cell_b % column_count
+			if absi(ra - rb) <= 1 and absi(ca - cb) <= 1:
+				visited_local[idx_b] = true
+				queue.append(idx_b)
+	return queue.size() < safe_neighbors.size()
+
+
+func _would_exceed_boss_root_mine_cap(cell_index: int) -> bool:
+	if boss_root_mine_cap < 0 or not boss_level or topology == HEX_TOPOLOGY:
+		return false
+	for g in pollution_node_count:
+		var ring := _get_pollution_group_neighbor_indices(g)
+		if not ring.has(cell_index):
+			continue
+		var ring_mines := 0
+		for n_idx in ring:
+			if mines[n_idx]:
+				ring_mines += 1
+		if ring_mines >= boss_root_mine_cap:
+			return true
+	return false
+
+
+func _try_generate_boss_land_candidate(
+	candidates: Array[int],
+	cell_root_groups: Array
+) -> Dictionary:
+	_reset_array(mines, false)
+	var shuffled: Array[int] = candidates.duplicate()
+	for index in range(shuffled.size() - 1, 0, -1):
+		var swap_index := _random.randi_range(0, index)
+		var temporary := shuffled[index]
+		shuffled[index] = shuffled[swap_index]
+		shuffled[swap_index] = temporary
+	var root_mine_counts: Array[int] = []
+	root_mine_counts.resize(pollution_node_count)
+	root_mine_counts.fill(0)
+	var placed := 0
+	var used_fallback := false
+	for pass_idx in range(3):
+		var enforce_cap := pass_idx == 0 and boss_root_mine_cap >= 0
+		var enforce_connected := pass_idx <= 1
+		for c in shuffled:
+			if placed >= core_count:
+				break
+			if mines[c]:
+				continue
+			var groups: Array = cell_root_groups[c]
+			if enforce_cap:
+				var exceeds_cap := false
+				for g_raw in groups:
+					if root_mine_counts[int(g_raw)] >= boss_root_mine_cap:
+						exceeds_cap = true
+						break
+				if exceeds_cap:
+					continue
+			if _would_complete_four_core_square_at(c):
+				continue
+			mines[c] = true
+			if enforce_connected and _may_disconnect_safe_cells(c) and not _are_safe_cells_connected():
+				mines[c] = false
+				continue
+			for g_raw in groups:
+				root_mine_counts[int(g_raw)] += 1
+			if pass_idx > 0:
+				used_fallback = true
+			placed += 1
+		if placed == core_count:
+			break
+	return {
+		"ok": placed == core_count and not _has_four_core_square(),
+		"strict": not used_fallback,
+	}
+
+
+func _sim_reveal_boss_safe(
+	start_index: int,
+	playable: Array[bool],
+	total_adj: Array[int],
+	sim_revealed: Array[bool],
+	sim_flagged: Array[bool],
+	active_revealed: Array[int],
+	in_active: Array[bool]
+) -> int:
+	if (
+		not _is_valid_index(start_index)
+		or not playable[start_index]
+		or mines[start_index]
+		or sim_revealed[start_index]
+		or sim_flagged[start_index]
+	):
+		return 0
+	var queue: Array[int] = [start_index]
+	sim_revealed[start_index] = true
+	if total_adj[start_index] > 0 and not in_active[start_index]:
+		in_active[start_index] = true
+		active_revealed.append(start_index)
+	var newly_revealed := 1
+	var head := 0
+	while head < queue.size():
+		var cur: int = queue[head]
+		head += 1
+		if total_adj[cur] > 0:
+			continue
+		for n_raw in number_neighbor_indices[cur]:
+			var n_idx := int(n_raw)
+			if (
+				not playable[n_idx]
+				or mines[n_idx]
+				or sim_revealed[n_idx]
+				or sim_flagged[n_idx]
+			):
+				continue
+			sim_revealed[n_idx] = true
+			if total_adj[n_idx] > 0 and not in_active[n_idx]:
+				in_active[n_idx] = true
+				active_revealed.append(n_idx)
+			newly_revealed += 1
+			queue.append(n_idx)
+	return newly_revealed
+
+
+func _evaluate_boss_land_solvability(max_guesses_cutoff: int = 999) -> Dictionary:
+	var playable: Array[bool] = []
+	playable.resize(cell_count)
+	var hidden_adj: Array[int] = []
+	hidden_adj.resize(cell_count)
+	hidden_adj.fill(0)
+	var total_adj: Array[int] = []
+	total_adj.resize(cell_count)
+	total_adj.fill(0)
+	var total_safe := 0
+	for i in range(cell_count):
+		var is_playable := not obstacles[i] and not pollution_nodes[i]
+		playable[i] = is_playable
+		if is_playable and not mines[i]:
+			total_safe += 1
+	for i in range(cell_count):
+		if not playable[i] or mines[i]:
+			continue
+		var h_count := 0
+		var t_count := 0
+		for n_raw in number_neighbor_indices[i]:
+			var n_idx := int(n_raw)
+			if mines[n_idx]:
+				h_count += 1
+				t_count += 1
+			elif pollution_nodes[n_idx]:
+				t_count += 1
+		hidden_adj[i] = h_count
+		total_adj[i] = t_count
+	if total_safe <= 0:
+		return {"guesses": 0, "opening_size": 0, "stall_mines": []}
+
+	var start_cell := -1
+	var best_opening := -1
+	var zero_visited: Array[bool] = []
+	zero_visited.resize(cell_count)
+	zero_visited.fill(false)
+	var comp_seen: Array[bool] = []
+	comp_seen.resize(cell_count)
+	comp_seen.fill(false)
+	for i in range(cell_count):
+		if not playable[i] or mines[i] or total_adj[i] != 0 or zero_visited[i]:
+			continue
+		var comp_queue: Array[int] = [i]
+		var comp_touched: Array[int] = [i]
+		comp_seen[i] = true
+		zero_visited[i] = true
+		var head := 0
+		while head < comp_queue.size():
+			var cur: int = comp_queue[head]
+			head += 1
+			if total_adj[cur] > 0:
+				continue
+			for n_raw in number_neighbor_indices[cur]:
+				var n_idx := int(n_raw)
+				if not playable[n_idx] or mines[n_idx] or comp_seen[n_idx]:
+					continue
+				comp_seen[n_idx] = true
+				comp_touched.append(n_idx)
+				if total_adj[n_idx] == 0:
+					zero_visited[n_idx] = true
+				comp_queue.append(n_idx)
+		for t_idx in comp_touched:
+			comp_seen[t_idx] = false
+		if comp_touched.size() > best_opening:
+			best_opening = comp_touched.size()
+			start_cell = i
+	if start_cell < 0:
+		var best_hidden := 999
+		var best_total := 999
+		for i in range(cell_count):
+			if not playable[i] or mines[i]:
+				continue
+			if (
+				hidden_adj[i] < best_hidden
+				or (hidden_adj[i] == best_hidden and total_adj[i] < best_total)
+			):
+				best_hidden = hidden_adj[i]
+				best_total = total_adj[i]
+				start_cell = i
+
+	var sim_revealed: Array[bool] = []
+	sim_revealed.resize(cell_count)
+	sim_revealed.fill(false)
+	var sim_flagged: Array[bool] = []
+	sim_flagged.resize(cell_count)
+	sim_flagged.fill(false)
+	var active_revealed: Array[int] = []
+	var in_active: Array[bool] = []
+	in_active.resize(cell_count)
+	in_active.fill(false)
+	var sim_revealed_count := _sim_reveal_boss_safe(
+		start_cell,
+		playable,
+		total_adj,
+		sim_revealed,
+		sim_flagged,
+		active_revealed,
+		in_active
+	)
+	var sim_flagged_count := 0
+	var opening_size := sim_revealed_count
+	var guesses := 0
+	var first_stall_mines: Array[int] = []
+
+	while sim_revealed_count < total_safe:
+		var made_progress := true
+		while made_progress and sim_revealed_count < total_safe:
+			made_progress = false
+			var frontier_cells: Array[int] = []
+			var frontier_unknowns: Array = []
+			var frontier_rem: Array[int] = []
+			var next_active: Array[int] = []
+			var scan_count := active_revealed.size()
+			for idx in range(scan_count):
+				var u := active_revealed[idx]
+				var unknowns_u: Array[int] = []
+				var flagged_u := 0
+				for n_raw in number_neighbor_indices[u]:
+					var n_idx := int(n_raw)
+					if not playable[n_idx]:
+						continue
+					if sim_flagged[n_idx]:
+						flagged_u += 1
+					elif not sim_revealed[n_idx]:
+						unknowns_u.append(n_idx)
+				if unknowns_u.is_empty():
+					in_active[u] = false
+					continue
+				var rem_u := hidden_adj[u] - flagged_u
+				if rem_u == 0:
+					for v in unknowns_u:
+						if not sim_revealed[v] and not sim_flagged[v]:
+							sim_revealed_count += _sim_reveal_boss_safe(
+								v,
+								playable,
+								total_adj,
+								sim_revealed,
+								sim_flagged,
+								active_revealed,
+								in_active
+							)
+							made_progress = true
+					in_active[u] = false
+				elif rem_u == unknowns_u.size():
+					for v in unknowns_u:
+						if not sim_flagged[v]:
+							sim_flagged[v] = true
+							sim_flagged_count += 1
+							made_progress = true
+					in_active[u] = false
+				else:
+					next_active.append(u)
+					frontier_cells.append(u)
+					frontier_unknowns.append(unknowns_u)
+					frontier_rem.append(rem_u)
+			for k in range(scan_count, active_revealed.size()):
+				next_active.append(active_revealed[k])
+			active_revealed = next_active
+			if made_progress:
+				continue
+
+			for a in range(frontier_cells.size()):
+				var u := frontier_cells[a]
+				var ru := int(u / column_count)
+				var cu := u % column_count
+				var unk_a: Array = frontier_unknowns[a]
+				var rem_a := frontier_rem[a]
+				for b in range(a + 1, frontier_cells.size()):
+					var v := frontier_cells[b]
+					var rv := int(v / column_count)
+					var cv := v % column_count
+					if absi(ru - rv) > 2 or absi(cu - cv) > 2:
+						continue
+					var unk_b: Array = frontier_unknowns[b]
+					var only_a: Array[int] = []
+					var only_b: Array[int] = []
+					var shared_count := 0
+					for x_raw in unk_a:
+						var x := int(x_raw)
+						if unk_b.has(x):
+							shared_count += 1
+						else:
+							only_a.append(x)
+					for y_raw in unk_b:
+						var y := int(y_raw)
+						if not unk_a.has(y):
+							only_b.append(y)
+					if shared_count == 0 or (only_a.is_empty() and only_b.is_empty()):
+						continue
+					var diff_ba := frontier_rem[b] - rem_a
+					if diff_ba == only_b.size():
+						for x in only_b:
+							if not sim_flagged[x]:
+								sim_flagged[x] = true
+								sim_flagged_count += 1
+								made_progress = true
+						for x in only_a:
+							if not sim_revealed[x] and not sim_flagged[x]:
+								sim_revealed_count += _sim_reveal_boss_safe(
+									x,
+									playable,
+									total_adj,
+									sim_revealed,
+									sim_flagged,
+									active_revealed,
+									in_active
+								)
+								made_progress = true
+					elif -diff_ba == only_a.size():
+						for x in only_a:
+							if not sim_flagged[x]:
+								sim_flagged[x] = true
+								sim_flagged_count += 1
+								made_progress = true
+						for x in only_b:
+							if not sim_revealed[x] and not sim_flagged[x]:
+								sim_revealed_count += _sim_reveal_boss_safe(
+									x,
+									playable,
+									total_adj,
+									sim_revealed,
+									sim_flagged,
+									active_revealed,
+									in_active
+								)
+								made_progress = true
+					if made_progress:
+						break
+				if made_progress:
+					break
+			if made_progress:
+				continue
+
+			var unflagged_mines := core_count - sim_flagged_count
+			var unknown_total := (total_safe - sim_revealed_count) + unflagged_mines
+			if unknown_total > 0:
+				if unflagged_mines == 0:
+					for c in range(cell_count):
+						if playable[c] and not mines[c] and not sim_revealed[c] and not sim_flagged[c]:
+							sim_revealed_count += _sim_reveal_boss_safe(
+								c,
+								playable,
+								total_adj,
+								sim_revealed,
+								sim_flagged,
+								active_revealed,
+								in_active
+							)
+							made_progress = true
+				elif unflagged_mines == unknown_total:
+					for c in range(cell_count):
+						if playable[c] and not sim_revealed[c] and not sim_flagged[c]:
+							sim_flagged[c] = true
+							sim_flagged_count += 1
+							made_progress = true
+
+		if sim_revealed_count >= total_safe:
+			break
+		guesses += 1
+		if guesses == 1:
+			for u in active_revealed:
+				for n_raw in number_neighbor_indices[u]:
+					var n_idx := int(n_raw)
+					if mines[n_idx] and not sim_flagged[n_idx] and not first_stall_mines.has(n_idx):
+						first_stall_mines.append(n_idx)
+			if first_stall_mines.is_empty():
+				for c in range(cell_count):
+					if mines[c] and not sim_flagged[c]:
+						first_stall_mines.append(c)
+		if guesses > max_guesses_cutoff:
+			return {
+				"guesses": guesses,
+				"opening_size": opening_size,
+				"stall_mines": first_stall_mines,
+			}
+		var best_adj_guess := -1
+		var best_adj_score := 999
+		var best_any_guess := -1
+		var best_any_score := 999
+		for c in range(cell_count):
+			if not playable[c] or mines[c] or sim_revealed[c] or sim_flagged[c]:
+				continue
+			var touches_revealed := false
+			for n_raw in number_neighbor_indices[c]:
+				if sim_revealed[int(n_raw)]:
+					touches_revealed = true
+					break
+			var score := total_adj[c]
+			if touches_revealed and score < best_adj_score:
+				best_adj_score = score
+				best_adj_guess = c
+			if score < best_any_score:
+				best_any_score = score
+				best_any_guess = c
+		var guess_cell := best_adj_guess if best_adj_guess >= 0 else best_any_guess
+		if guess_cell < 0:
+			break
+		sim_revealed_count += _sim_reveal_boss_safe(
+			guess_cell,
+			playable,
+			total_adj,
+			sim_revealed,
+			sim_flagged,
+			active_revealed,
+			in_active
+		)
+
+	return {
+		"guesses": guesses,
+		"opening_size": opening_size,
+		"stall_mines": first_stall_mines,
+	}
+
+
+func _place_boss_land_cores(candidates: Array[int]) -> bool:
+	if not boss_level or topology == HEX_TOPOLOGY:
+		return false
+	const INITIAL_CANDIDATES := 16
+	const MAX_REPAIRS := 32
+	const IDEAL_OPENING_MIN := 5
+	const IDEAL_OPENING_MAX := 44
+	var cell_root_groups: Array = []
+	for _i in range(cell_count):
+		var empty_groups: Array[int] = []
+		cell_root_groups.append(empty_groups)
+	if boss_root_mine_cap >= 0:
+		for g in range(pollution_node_count):
+			var ring := _get_pollution_group_neighbor_indices(g)
+			for n_idx in ring:
+				cell_root_groups[n_idx].append(g)
+	var best_mines: Array[bool] = []
+	var best_strict := false
+	var best_guesses := 999
+	var best_opening_penalty := 999999
+	var best_stall_mines: Array = []
+	for _attempt in range(INITIAL_CANDIDATES):
+		var gen := _try_generate_boss_land_candidate(candidates, cell_root_groups)
+		if not bool(gen["ok"]):
+			continue
+		var is_strict := bool(gen["strict"])
+		if best_strict and not is_strict:
+			continue
+		var cutoff := best_guesses if (not best_mines.is_empty() and is_strict == best_strict) else 999
+		var eval := _evaluate_boss_land_solvability(cutoff)
+		var guesses := int(eval["guesses"])
+		var opening_size := int(eval["opening_size"])
+		var opening_penalty := 0
+		if opening_size < IDEAL_OPENING_MIN:
+			opening_penalty = (IDEAL_OPENING_MIN - opening_size) * 4
+		elif opening_size > IDEAL_OPENING_MAX:
+			opening_penalty = opening_size - IDEAL_OPENING_MAX
+		var better := (
+			best_mines.is_empty()
+			or (is_strict and not best_strict)
+			or guesses < best_guesses
+			or (guesses == best_guesses and opening_penalty < best_opening_penalty)
+		)
+		if better:
+			best_mines = mines.duplicate()
+			best_strict = is_strict
+			best_guesses = guesses
+			best_opening_penalty = opening_penalty
+			best_stall_mines = eval["stall_mines"]
+		if best_strict and best_guesses == 0 and best_opening_penalty == 0:
+			break
+	if best_mines.is_empty():
+		return false
+
+	if best_strict and best_guesses > 0 and candidates.size() > 1:
+		mines = best_mines.duplicate()
+		var root_mine_counts: Array[int] = []
+		root_mine_counts.resize(pollution_node_count)
+		root_mine_counts.fill(0)
+		for cell_idx in range(cell_count):
+			if not mines[cell_idx]:
+				continue
+			for g_raw in cell_root_groups[cell_idx]:
+				root_mine_counts[int(g_raw)] += 1
+		var playable_deg: Array[int] = []
+		playable_deg.resize(cell_count)
+		playable_deg.fill(0)
+		for cell_idx in range(cell_count):
+			if obstacles[cell_idx] or pollution_nodes[cell_idx]:
+				continue
+			var deg := 0
+			for n_raw in number_neighbor_indices[cell_idx]:
+				var n_idx := int(n_raw)
+				if not obstacles[n_idx] and not pollution_nodes[n_idx]:
+					deg += 1
+			playable_deg[cell_idx] = deg
+		var working_stall_mines: Array = best_stall_mines.duplicate()
+		var no_improve_streak := 0
+		for _repair in range(MAX_REPAIRS):
+			if best_guesses == 0 or working_stall_mines.is_empty():
+				break
+			var src := int(working_stall_mines[_random.randi_range(0, working_stall_mines.size() - 1)])
+			mines[src] = false
+			for g_raw in cell_root_groups[src]:
+				root_mine_counts[int(g_raw)] -= 1
+			var chosen_dst := -1
+			for _probe in range(24):
+				var dst := candidates[_random.randi_range(0, candidates.size() - 1)]
+				if dst == src or mines[dst] or working_stall_mines.has(dst):
+					continue
+				if _probe < 16 and playable_deg[dst] < 5:
+					continue
+				if boss_root_mine_cap >= 0:
+					var cap_blocked := false
+					for g_raw in cell_root_groups[dst]:
+						if root_mine_counts[int(g_raw)] >= boss_root_mine_cap:
+							cap_blocked = true
+							break
+					if cap_blocked:
+						continue
+				if _would_complete_four_core_square_at(dst):
+					continue
+				mines[dst] = true
+				if _may_disconnect_safe_cells(dst) and not _are_safe_cells_connected():
+					mines[dst] = false
+					continue
+				chosen_dst = dst
+				break
+			if chosen_dst < 0:
+				mines[src] = true
+				for g_raw in cell_root_groups[src]:
+					root_mine_counts[int(g_raw)] += 1
+				continue
+			var eval := _evaluate_boss_land_solvability(best_guesses)
+			var guesses := int(eval["guesses"])
+			var opening_size := int(eval["opening_size"])
+			var opening_penalty := 0
+			if opening_size < IDEAL_OPENING_MIN:
+				opening_penalty = (IDEAL_OPENING_MIN - opening_size) * 4
+			elif opening_size > IDEAL_OPENING_MAX:
+				opening_penalty = opening_size - IDEAL_OPENING_MAX
+			var is_better := (
+				(guesses < best_guesses and opening_size <= 52)
+				or (guesses == best_guesses and opening_penalty < best_opening_penalty)
+			)
+			var is_lateral := (
+				not is_better
+				and no_improve_streak >= 8
+				and guesses == best_guesses
+				and opening_size <= 46
+			)
+			if is_better:
+				for g_raw in cell_root_groups[chosen_dst]:
+					root_mine_counts[int(g_raw)] += 1
+				best_mines = mines.duplicate()
+				best_guesses = guesses
+				best_opening_penalty = opening_penalty
+				working_stall_mines = eval["stall_mines"]
+				no_improve_streak = 0
+				if best_guesses == 0 and best_opening_penalty == 0:
+					break
+			elif is_lateral:
+				for g_raw in cell_root_groups[chosen_dst]:
+					root_mine_counts[int(g_raw)] += 1
+				working_stall_mines = eval["stall_mines"]
+				no_improve_streak = 0
+			else:
+				mines[chosen_dst] = false
+				mines[src] = true
+				for g_raw in cell_root_groups[src]:
+					root_mine_counts[int(g_raw)] += 1
+				no_improve_streak += 1
+
+	mines = best_mines
+	return mines.count(true) == core_count and not _has_four_core_square()
+
+
 func _place_random_cores() -> void:
 	if mobile_current_enabled:
 		var placed_mobile_current_cores := _place_mobile_current_cores()
@@ -4766,6 +5665,10 @@ func _place_random_cores() -> void:
 	if _place_balanced_ocean_cores(candidates):
 		_ensure_current_paths_have_cores()
 		assert(mines.count(true) == core_count, "The board must contain the configured pollution core count.")
+		return
+	if _place_boss_land_cores(candidates):
+		assert(mines.count(true) == core_count, "The board must contain the configured pollution core count.")
+		assert(not _has_four_core_square(), "A 2x2 area cannot be completely polluted.")
 		return
 	for index in range(candidates.size() - 1, 0, -1):
 		var swap_index := _random.randi_range(0, index)
@@ -4999,11 +5902,12 @@ func _advance_pollution_reset_timer(delta: float) -> void:
 		or not interaction_enabled
 	):
 		return
+	var scale := _pollution_time_scale()
 	_pollution_reset_time_remaining = maxf(
 		0.0,
-		_pollution_reset_time_remaining - maxf(0.0, delta)
+		_pollution_reset_time_remaining - maxf(0.0, delta) / scale
 	)
-	var seconds_remaining := ceili(_pollution_reset_time_remaining)
+	var seconds_remaining := ceili(_pollution_reset_time_remaining * scale)
 	if (
 		seconds_remaining > 0
 		and seconds_remaining != _pollution_reset_last_second
@@ -5070,7 +5974,8 @@ func _reset_pollution_group_area(group_index: int) -> bool:
 	_reroll_pollution_group_mines(
 		area_indices,
 		old_area_layout,
-		old_area_core_count
+		old_area_core_count,
+		group_index
 	)
 	assert(
 		mines.count(true) == old_global_core_count,
@@ -5103,13 +6008,25 @@ func _reset_pollution_group_area(group_index: int) -> bool:
 func _reroll_pollution_group_mines(
 	area_indices: Array[int],
 	old_layout: Array[bool],
-	area_core_count: int
+	area_core_count: int,
+	group_index: int = -1
 ) -> bool:
 	if area_core_count <= 0 or area_core_count >= area_indices.size():
 		_restore_pollution_group_mines(area_indices, old_layout)
 		return false
+	var check_boss_limits := (
+		boss_level
+		and topology != HEX_TOPOLOGY
+		and boss_root_mine_cap >= 0
+		and group_index >= 0
+	)
+	var boss_ring1: Array[int] = (
+		_get_pollution_group_neighbor_indices(group_index)
+		if check_boss_limits
+		else []
+	)
 	var candidates: Array[int] = area_indices.duplicate()
-	for _attempt in 80:
+	for attempt in 80:
 		for cell_index in area_indices:
 			mines[cell_index] = false
 		for candidate_index in range(candidates.size() - 1, 0, -1):
@@ -5126,6 +6043,13 @@ func _reroll_pollution_group_mines(
 				break
 		if matches_old_layout or _has_four_core_square():
 			continue
+		if check_boss_limits and attempt < 60:
+			var ring_mines := 0
+			for n_idx in boss_ring1:
+				if mines[n_idx]:
+					ring_mines += 1
+			if ring_mines > boss_root_mine_cap or not _are_safe_cells_connected():
+				continue
 		return true
 	_restore_pollution_group_mines(area_indices, old_layout)
 	return false

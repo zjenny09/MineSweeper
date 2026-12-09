@@ -18,6 +18,7 @@ enum State {
 }
 
 const BOSS_EYE_PROGRESS_JITTER := 0.04
+const BOSS_EYE_DECOUPLED_JITTER := 0.03
 const BOSS_EYE_LOCATION_JITTER := 55.0
 
 var neighbors: Array[PackedInt32Array] = []
@@ -27,6 +28,8 @@ var flagged: PackedByteArray
 var adjacent_counts: PackedInt32Array
 var core_count := 0
 var state := State.READY
+var first_click_safe := true
+var reveal_action_count := 0
 var breeze_capacity := 0
 var breeze_remaining := 0
 var breeze_trigger_chance := 0.0
@@ -37,6 +40,8 @@ var storm_guard_remaining := 0
 var storm_guard_trigger_chance := 0.0
 var pending_storm_guard_face := -1
 var boss_eye_total := 0
+var boss_eye_start_progress := 0.0
+var boss_eye_end_progress := 0.0
 var boss_eyes_cleared := 0
 var boss_eye_face := -1
 var boss_eye_used_faces := {}
@@ -51,10 +56,14 @@ func configure(
 	breeze_chance: float = 0.0,
 	storm_guard_uses: int = 0,
 	storm_guard_chance: float = 0.0,
-	boss_eye_count: int = 0
+	boss_eye_count: int = 0,
+	first_click_safe_enabled: bool = true,
+	eye_start_progress: float = 0.0,
+	eye_end_progress: float = 0.0
 ) -> void:
 	neighbors = face_neighbors
 	core_count = clampi(mine_count, 1, maxi(1, neighbors.size() - 1))
+	first_click_safe = first_click_safe_enabled
 	breeze_capacity = breeze_uses if breeze_uses < 0 else maxi(0, breeze_uses)
 	breeze_trigger_chance = clampf(breeze_chance, 0.0, 1.0)
 	storm_guard_capacity = (
@@ -64,6 +73,8 @@ func configure(
 	)
 	storm_guard_trigger_chance = clampf(storm_guard_chance, 0.0, 1.0)
 	boss_eye_total = maxi(0, boss_eye_count)
+	boss_eye_start_progress = clampf(eye_start_progress, 0.0, 0.95)
+	boss_eye_end_progress = clampf(eye_end_progress, 0.0, 0.95)
 	mines.resize(neighbors.size())
 	revealed.resize(neighbors.size())
 	flagged.resize(neighbors.size())
@@ -71,11 +82,16 @@ func configure(
 	new_game()
 
 
+func set_first_click_safe(enabled: bool) -> void:
+	first_click_safe = enabled
+
+
 func new_game() -> void:
 	mines.fill(0)
 	revealed.fill(0)
 	flagged.fill(0)
 	adjacent_counts.fill(0)
+	reveal_action_count = 0
 	breeze_remaining = breeze_capacity
 	pending_breeze_face = -1
 	pending_breeze_result = -1
@@ -113,8 +129,10 @@ func reveal_face(face_index: int) -> void:
 	if revealed[face_index] == 1:
 		_chord_face(face_index)
 		return
+	reveal_action_count += 1
 	if state == State.READY:
-		_move_first_core(face_index)
+		if first_click_safe:
+			_move_first_core(face_index)
 		state = State.PLAYING
 		state_changed.emit(state)
 		first_reveal.emit()
@@ -315,17 +333,32 @@ func _roll_boss_eye_reveal_targets() -> void:
 		return
 	var safe_face_count := maxi(1, neighbors.size() - core_count)
 	var previous_target := 0
+	var use_decoupled := (
+		boss_eye_end_progress > boss_eye_start_progress
+		and boss_eye_total >= 2
+	)
+	var jitter := (
+		BOSS_EYE_DECOUPLED_JITTER
+		if use_decoupled
+		else BOSS_EYE_PROGRESS_JITTER
+	)
 	for eye_index in range(boss_eye_total):
 		var progress_center := (
-			float(eye_index + 1) / float(boss_eye_total + 1)
+			lerpf(
+				boss_eye_start_progress,
+				boss_eye_end_progress,
+				float(eye_index) / float(boss_eye_total - 1)
+			)
+			if use_decoupled
+			else float(eye_index + 1) / float(boss_eye_total + 1)
 		)
 		var progress_min := maxf(
 			0.05,
-			progress_center - BOSS_EYE_PROGRESS_JITTER
+			progress_center - jitter
 		)
 		var progress_max := minf(
 			0.95,
-			progress_center + BOSS_EYE_PROGRESS_JITTER
+			progress_center + jitter
 		)
 		var ratio := _rng.randf_range(progress_min, progress_max)
 		var target := ceili(float(safe_face_count) * ratio)

@@ -10,11 +10,15 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_button = get_parent() as BaseButton
 	resized.connect(queue_redraw)
-	set_process(true)
-	_update_visibility()
-
-
-func _process(_delta: float) -> void:
+	set_process(false)
+	if _button != null:
+		_button.mouse_entered.connect(_update_visibility)
+		_button.mouse_exited.connect(_update_visibility)
+		_button.focus_entered.connect(_update_visibility)
+		_button.focus_exited.connect(_update_visibility)
+		_button.button_down.connect(_update_visibility)
+		_button.button_up.connect(_update_visibility)
+		_button.draw.connect(_update_visibility)
 	_update_visibility()
 
 

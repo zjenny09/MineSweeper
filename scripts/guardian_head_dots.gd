@@ -17,10 +17,18 @@ var _wave_time := 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_process(true)
+	visibility_changed.connect(_sync_processing)
+	_sync_processing()
+
+
+func _sync_processing() -> void:
+	set_process(is_visible_in_tree())
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		set_process(false)
+		return
 	_wave_time += maxf(delta, 0.0)
 	queue_redraw()
 

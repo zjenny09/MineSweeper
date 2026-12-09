@@ -16,6 +16,7 @@ signal mechanic_guide_completed(guide_id: StringName)
 
 const ART := preload("res://scripts/art_catalog.gd")
 const BADGE_CELEBRATION_SCENE := preload("res://scenes/badge_celebration.tscn")
+const TOP_SCAN_EMBLEM_SCRIPT := preload("res://scripts/top_scan_emblem.gd")
 
 const LAND_DESK_BACKGROUND_PATH := ART.LAND_V2_BACKGROUND
 const OCEAN_DESK_BACKGROUND_PATH := ART.OCEAN_V2_BACKGROUND
@@ -93,61 +94,61 @@ const LEVEL_MECHANIC_GUIDES := {
 	3: {
 		"id": &"land_obstacles",
 		"pages": [
-			{"title": "TXT_0253", "text": "TXT_0254", "hint": "TXT_0255"},
-			{"title": "TXT_0256", "text": "TXT_0448", "hint": "TXT_0257"},
+			{"title": "TXT_0253", "text": "TXT_0254", "hint": "TXT_0255", "demo": &"land_obstacle", "demo_theme": &"land"},
+			{"title": "TXT_0256", "text": "TXT_0448", "hint": "TXT_0257", "demo": &"land_obstacle", "demo_theme": &"land"},
 		],
 	},
 	5: {
 		"id": &"pollution_nodes",
 		"pages": [
-			{"title": "TXT_0258", "text": "TXT_0259", "hint": "TXT_0404"},
-			{"title": "TXT_0260", "text": "TXT_0261", "hint": "TXT_0262"},
-			{"title": "TXT_0484", "text": "TXT_0503", "hint": "TXT_0504"},
-			{"title": "TXT_0505", "text": "TXT_0506", "hint": "TXT_0492"},
+			{"title": "TXT_0258", "text": "TXT_0259", "hint": "TXT_0404", "demo": &"land_nodule", "demo_theme": &"land"},
+			{"title": "TXT_0260", "text": "TXT_0261", "hint": "TXT_0262", "demo": &"land_nodule", "demo_theme": &"land"},
+			{"title": "TXT_0484", "text": "TXT_0503", "hint": "TXT_0504", "demo": &"land_regrowth", "demo_theme": &"land"},
+			{"title": "TXT_0505", "text": "TXT_0506", "hint": "TXT_0492", "demo": &"land_regrowth", "demo_theme": &"land"},
 		],
 	},
 	7: {
 		"id": &"ancient_tree_roots",
 		"pages": [
-			{"title": "TXT_0263", "text": "TXT_0264", "hint": "TXT_0265"},
-			{"title": "TXT_0266", "text": "TXT_0267", "hint": "TXT_0268"},
-			{"title": "TXT_0484", "text": "TXT_0485", "hint": "TXT_0486"},
-			{"title": "TXT_0490", "text": "TXT_0491", "hint": "TXT_0492"},
+			{"title": "TXT_0263", "text": "TXT_0264", "hint": "TXT_0265", "demo": &"ancient_root", "demo_theme": &"land"},
+			{"title": "TXT_0266", "text": "TXT_0267", "hint": "TXT_0268", "demo": &"ancient_root", "demo_theme": &"land"},
+			{"title": "TXT_0484", "text": "TXT_0485", "hint": "TXT_0486", "demo": &"land_regrowth", "demo_theme": &"land"},
+			{"title": "TXT_0490", "text": "TXT_0491", "hint": "TXT_0492", "demo": &"land_regrowth", "demo_theme": &"land"},
 		],
 	},
 	8: {
 		"id": &"hex_ocean_board",
 		"pages": [
-			{"title": "TXT_0274", "text": "TXT_0275", "hint": "TXT_0388"},
-			{"title": "TXT_0277", "text": "TXT_0413", "hint": "TXT_0276"},
+			{"title": "TXT_0274", "text": "TXT_0275", "hint": "TXT_0388", "demo": &"reading_numbers", "demo_theme": &"ocean"},
+			{"title": "TXT_0277", "text": "TXT_0413", "hint": "TXT_0276", "demo": &"reading_numbers", "demo_theme": &"ocean"},
 		],
 	},
 	10: {
 		"id": &"coral_reefs",
 		"pages": [
-			{"title": "TXT_0279", "text": "TXT_0280", "hint": "TXT_0284"},
+			{"title": "TXT_0279", "text": "TXT_0280", "hint": "TXT_0284", "demo": &"ocean_reef", "demo_theme": &"ocean"},
 		],
 	},
 	11: {
 		"id": &"drifting_mines",
 		"pages": [
-			{"title": "TXT_0285", "text": "TXT_0286", "hint": "TXT_0278"},
-			{"title": "TXT_0290", "text": "TXT_0291", "hint": "TXT_0292"},
+			{"title": "TXT_0285", "text": "TXT_0286", "hint": "TXT_0278", "demo": &"ocean_buoy", "demo_theme": &"ocean"},
+			{"title": "TXT_0290", "text": "TXT_0291", "hint": "TXT_0292", "demo": &"ocean_buoy", "demo_theme": &"ocean"},
 		],
 	},
 	13: {
 		"id": &"tidal_zones",
 		"pages": [
-			{"title": "TXT_0293", "text": "TXT_0294", "hint": "TXT_0295"},
-			{"title": "TXT_0296", "text": "TXT_0297", "hint": "TXT_0298"},
+			{"title": "TXT_0293", "text": "TXT_0294", "hint": "TXT_0295", "demo": &"ocean_tide", "demo_theme": &"ocean"},
+			{"title": "TXT_0296", "text": "TXT_0297", "hint": "TXT_0298", "demo": &"ocean_tide", "demo_theme": &"ocean"},
 		],
 	},
 }
 const SCAN_GUIDE := {
 	"id": &"eco_scan",
 	"pages": [
-		{"title": "TXT_0269", "text": "TXT_0270", "hint": "TXT_0273"},
-		{"title": "TXT_0271", "text": "TXT_0272", "keyboard_text": "TXT_0958", "hint": "TXT_0398"},
+		{"title": "TXT_0269", "text": "TXT_0270", "hint": "TXT_0273", "demo": &"probe_charge", "demo_theme": &"land"},
+		{"title": "TXT_0271", "text": "TXT_0272", "keyboard_text": "TXT_0958", "hint": "TXT_0398", "demo": &"probe_use", "demo_theme": &"land"},
 	],
 }
 
@@ -289,7 +290,13 @@ enum ScanPhase {
 var difficulty: int = GreenSweeperLevels.Difficulty.HARD:
 	set(value):
 		difficulty = value
-		_scan_energy = mini(_scan_energy, GreenSweeperLevels.scan_capacity(value))
+		_scan_energy = mini(
+			_scan_energy,
+			GreenSweeperLevels.scan_capacity_for_level(
+				value,
+				current_level_index + 1
+			)
+		)
 var _round_difficulty: int = GreenSweeperLevels.Difficulty.HARD
 var current_level_index := 0
 var _first_click_mine_streaks: Dictionary = {}
@@ -314,7 +321,10 @@ var _scan_phase: int = ScanPhase.INACTIVE
 var _scan_energy := 0
 var _scan_threshold: int:
 	get:
-		return GreenSweeperLevels.scan_capacity(difficulty)
+		return GreenSweeperLevels.scan_capacity_for_level(
+			difficulty,
+			current_level_index + 1
+		)
 var _ordinary_reveal_seen := false
 var _scan_target_index := -1
 var _scan_target_global_position := Vector2.ZERO
@@ -327,6 +337,9 @@ var _land_board_center_offsets := Vector4.ZERO
 var _land_board_center_scale := Vector2.ONE
 var _land_quick_actions_position := Vector2.ZERO
 var _badge_celebration: BadgeCelebration
+var _land_top_scan_emblem: Control
+var _ocean_top_scan_emblem: Control
+var _active_top_scan_emblem: Control
 
 
 func _optional_label(path: NodePath) -> Label:
@@ -361,6 +374,7 @@ func _ready() -> void:
 	]:
 		layout_preview.visible = false
 	_apply_handmade_interface()
+	_setup_top_scan_emblems()
 	resized.connect(_on_main_resized)
 	call_deferred("_apply_land_interface_transform")
 	for chapter_board in [land_board, ocean_board]:
@@ -517,6 +531,28 @@ func _select_chapter_interface(uses_land_stage: bool) -> void:
 	restart_button_label = land_restart_button_label if uses_land_stage else ocean_restart_button_label
 	mine_counter_label = land_mine_counter_label if uses_land_stage else ocean_mine_counter_label
 	top_timer_counter_label = land_timer_counter_label if uses_land_stage else ocean_timer_counter_label
+	_active_top_scan_emblem = _land_top_scan_emblem if uses_land_stage else _ocean_top_scan_emblem
+
+
+func _setup_top_scan_emblems() -> void:
+	_land_top_scan_emblem = TOP_SCAN_EMBLEM_SCRIPT.new() as Control
+	_land_top_scan_emblem.name = "LandTopScanEmblem"
+	_land_top_scan_emblem.configure_theme(&"land", _load_runtime_texture(LAND_ROBOT_EMBLEM_PATH))
+	_land_top_scan_emblem.attach_over_emblem(land_robot_emblem)
+	_land_top_scan_emblem.scan_activation_requested.connect(_request_scan_mode)
+	_land_top_scan_emblem.scan_cancel_requested.connect(_cancel_scan_targeting)
+
+	_ocean_top_scan_emblem = TOP_SCAN_EMBLEM_SCRIPT.new() as Control
+	_ocean_top_scan_emblem.name = "OceanTopScanEmblem"
+	_ocean_top_scan_emblem.configure_theme(&"ocean", _load_runtime_texture(OCEAN_ROBOT_EMBLEM_PATH))
+	var ocean_emblem_node := ocean_top_hud.get_node_or_null("RobotEmblem") as Control
+	if ocean_emblem_node != null:
+		_ocean_top_scan_emblem.attach_over_emblem(ocean_emblem_node)
+	else:
+		ocean_top_hud.add_child(_ocean_top_scan_emblem)
+	_ocean_top_scan_emblem.scan_activation_requested.connect(_request_scan_mode)
+	_ocean_top_scan_emblem.scan_cancel_requested.connect(_cancel_scan_targeting)
+	_active_top_scan_emblem = _land_top_scan_emblem
 
 
 func _restore_land_editor_layout() -> void:
@@ -763,13 +799,23 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	_active_mechanic_guide_id = &""
 	_queued_mechanic_guides.clear()
 	first_move_guide.hide_guide()
-	if initial_scan_energy >= 0:
-		_scan_energy = clampi(initial_scan_energy, 0, _scan_threshold)
+	var old_threshold := _scan_threshold
 	current_level_index = clampi(
 		level_index,
 		0,
 		GreenSweeperLevels.PLAYABLE_LEVELS.size() - 1
 	)
+	var new_threshold := _scan_threshold
+	if initial_scan_energy >= 0:
+		_scan_energy = clampi(initial_scan_energy, 0, new_threshold)
+	elif old_threshold != new_threshold and old_threshold > 0:
+		_scan_energy = clampi(
+			roundi(float(_scan_energy) * float(new_threshold) / float(old_threshold)),
+			0,
+			new_threshold
+		)
+	else:
+		_scan_energy = clampi(_scan_energy, 0, new_threshold)
 	var uses_level_one_stage := current_level_index < GreenSweeperLevels.LAND_LEVELS.size()
 	_select_chapter_interface(uses_level_one_stage)
 	land_board.set_interaction_enabled(false)
@@ -880,6 +926,9 @@ func _refresh_active_mechanic_guide_target() -> void:
 	first_move_guide.set_dialogue_target(
 		_mechanic_guide_target(_active_mechanic_guide_id)
 	)
+	first_move_guide.set_dialogue_demo_context(
+		_mechanic_demo_context(_active_mechanic_guide_id)
+	)
 
 
 func _take_opening_assist_mode(level_index: int) -> int:
@@ -979,6 +1028,10 @@ func refresh_localized_interface() -> void:
 		board.call("refresh_localized_text")
 	if is_instance_valid(_badge_celebration):
 		_badge_celebration.refresh_language()
+	if is_instance_valid(_land_top_scan_emblem):
+		_land_top_scan_emblem.refresh_localized_text()
+	if is_instance_valid(_ocean_top_scan_emblem):
+		_ocean_top_scan_emblem.refresh_localized_text()
 
 
 func _refresh_localized_state_copy() -> void:
@@ -1094,7 +1147,8 @@ func _show_scan_tutorial_guide() -> void:
 		&"eco_scan",
 		SCAN_GUIDE["pages"],
 		_operation_mode == 1,
-		_mechanic_guide_target(&"eco_scan")
+		_mechanic_guide_target(&"eco_scan"),
+		_mechanic_demo_context(&"eco_scan")
 	)
 	first_move_guide.set_dialogue_requires_action(true)
 	_refresh_scan_ui()
@@ -1123,6 +1177,8 @@ func _request_mechanic_guide(guide_data: Dictionary) -> void:
 	_active_mechanic_guide_id = guide_id
 	board.set_tooltips_enabled(false)
 	land_tabletop_actors.set_scan_paused(true)
+	if is_instance_valid(_active_top_scan_emblem):
+		_active_top_scan_emblem.set_hesitation_eligible(false)
 	pause_button.disabled = false
 	restart_button.disabled = false
 	pause_restart_button.disabled = false
@@ -1130,13 +1186,25 @@ func _request_mechanic_guide(guide_data: Dictionary) -> void:
 		guide_id,
 		pages,
 		_operation_mode == 1,
-		_mechanic_guide_target(guide_id)
+		_mechanic_guide_target(guide_id),
+		_mechanic_demo_context(guide_id)
 	)
+
+
+func _mechanic_demo_context(guide_id: StringName) -> Dictionary:
+	var ctx: Dictionary = {}
+	if is_instance_valid(board) and board.has_method("get_mechanic_demo_context"):
+		ctx = (board.call("get_mechanic_demo_context", guide_id) as Dictionary).duplicate()
+	if guide_id == &"eco_scan" and is_instance_valid(_active_top_scan_emblem):
+		ctx["emblem"] = _active_top_scan_emblem
+	return ctx
 
 
 func _mechanic_guide_target(guide_id: StringName) -> Variant:
 	match guide_id:
 		&"eco_scan":
+			if is_instance_valid(_active_top_scan_emblem):
+				return _active_top_scan_emblem
 			return land_tabletop_actors.find_child(
 				"RobotHotspot",
 				true,
@@ -1148,6 +1216,8 @@ func _mechanic_guide_target(guide_id: StringName) -> Variant:
 
 
 func _on_board_interacted() -> void:
+	if is_instance_valid(_active_top_scan_emblem):
+		_active_top_scan_emblem.notify_player_activity()
 	if _scan_tutorial_pending or _active_mechanic_guide_id.is_empty() \
 			or not first_move_guide.is_dialogue_mode():
 		return
@@ -1177,6 +1247,7 @@ func _on_mechanic_dialogue_completed(guide_id: StringName) -> void:
 		]:
 			board.set_interaction_enabled(true)
 			_resume_timer_if_playing()
+	_refresh_scan_ui()
 	call_deferred("_show_next_queued_mechanic_guide")
 
 
@@ -1227,6 +1298,8 @@ func _refresh_first_move_guide() -> void:
 	var action := ""
 	var hint := ""
 	var show_next := false
+	var step_demo_id: StringName = &""
+	var highlight_neighbors := false
 	match _tutorial_step:
 		TutorialStep.GREETING:
 			first_move_guide.show_dialogue(
@@ -1251,18 +1324,22 @@ func _refresh_first_move_guide() -> void:
 				action = "TXT_0502"
 				hint = "TXT_0432"
 				show_next = true
+				step_demo_id = &"first_reveal"
 			else:
 				target_index = _find_unrevealed_safe_index()
 				title = "TXT_0449"
 				action = "TXT_0435" if _operation_mode == 1 else "TXT_0390"
 				hint = "TXT_0406"
 				show_next = true
+				step_demo_id = &"first_reveal"
 		TutorialStep.NUMBER_INFO:
 			target_index = _tutorial_number_index
 			title = "TXT_0453"
 			action = "TXT_0450"
 			hint = "TXT_0410" if _operation_mode == 1 else "TXT_0389"
 			show_next = true
+			step_demo_id = &"reading_numbers"
+			highlight_neighbors = true
 		TutorialStep.SCAN_INTRO:
 			if _scan_phase == ScanPhase.READY:
 				_show_scan_tutorial_guide()
@@ -1284,12 +1361,15 @@ func _refresh_first_move_guide() -> void:
 				action = "TXT_0412" if _operation_mode == 1 else "TXT_0397"
 				hint = "TXT_0407"
 			show_next = true
+			step_demo_id = &"mark_core"
 		TutorialStep.CHORD:
 			target_index = _tutorial_number_index
 			title = "TXT_0403"
 			action = "TXT_0454" if _operation_mode == 1 else "TXT_0394"
 			hint = "TXT_0417"
 			show_next = true
+			step_demo_id = &"chording"
+			highlight_neighbors = true
 
 	if not _is_valid_tutorial_index(target_index):
 		first_move_guide.hide_guide()
@@ -1301,11 +1381,21 @@ func _refresh_first_move_guide() -> void:
 		tr(title),
 		tr(action),
 		tr(hint),
-		show_next
+		show_next,
+		step_demo_id,
+		&"land"
 	)
+	if highlight_neighbors:
+		var neighbor_nodes: Array = []
+		for n_idx in board.get_neighbor_indices(target_index):
+			if _is_valid_tutorial_index(n_idx):
+				neighbor_nodes.append(board.cell_nodes[n_idx])
+		first_move_guide.set_highlight_cells(neighbor_nodes)
 
 
 func _on_reveal_completed(cell_index: int, newly_revealed_count: int) -> void:
+	if is_instance_valid(_active_top_scan_emblem):
+		_active_top_scan_emblem.notify_player_activity()
 	if newly_revealed_count > 0 and board.level_number >= 8:
 		AudioManager.play_ocean_reveal()
 	if not _ordinary_reveal_seen:
@@ -1336,6 +1426,8 @@ func _on_flag_completed(
 	is_flagged: bool,
 	is_first_placement: bool
 ) -> void:
+	if is_instance_valid(_active_top_scan_emblem):
+		_active_top_scan_emblem.notify_player_activity()
 	if is_flagged and is_first_placement:
 		_award_scan_energy()
 	if _tutorial_dismissed_for_session or board.level_number != 1:
@@ -1346,6 +1438,8 @@ func _on_flag_completed(
 
 
 func _on_chord_completed(_cell_index: int, newly_revealed_count: int) -> void:
+	if is_instance_valid(_active_top_scan_emblem):
+		_active_top_scan_emblem.notify_player_activity()
 	if newly_revealed_count > 0 and board.level_number >= 8:
 		AudioManager.play_ocean_reveal()
 	if newly_revealed_count > 0:
@@ -1568,9 +1662,27 @@ func _refresh_scan_ui() -> void:
 		activation_enabled,
 		tooltip
 	)
-	land_tabletop_actors.set_scan_tutorial_focus(
-		_scan_tutorial_pending and not _session_paused
-	)
+	land_tabletop_actors.set_scan_tutorial_focus(false)
+	if is_instance_valid(_active_top_scan_emblem):
+		var hesitation_ok := (
+			activation_enabled
+			and not _scan_tutorial_pending
+			and _active_mechanic_guide_id.is_empty()
+		)
+		_active_top_scan_emblem.set_paused(_session_paused)
+		_active_top_scan_emblem.set_scan_state(
+			_scan_energy,
+			_scan_threshold,
+			locked,
+			activation_enabled,
+			_scan_phase == ScanPhase.TARGETING,
+			finished
+		)
+		_active_top_scan_emblem.set_tooltip_copy(tooltip)
+		_active_top_scan_emblem.set_tutorial_focus(
+			_scan_tutorial_pending and not _session_paused
+		)
+		_active_top_scan_emblem.set_hesitation_eligible(hesitation_ok)
 	if is_instance_valid(board):
 		_refresh_instructions()
 	if is_instance_valid(scan_fallback_row):

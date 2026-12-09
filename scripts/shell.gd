@@ -1,11 +1,10 @@
-@tool
 extends Control
 
-const GAME_SCENE: PackedScene = preload("res://scenes/main.tscn")
-const SKY_GAME_SCENE: PackedScene = preload("res://scenes/sky_level_15_prototype.tscn")
-const UNIVERSE_GAME_SCENE: PackedScene = preload("res://scenes/universe_endless.tscn")
-const BADGE_BOOK_SCENE: PackedScene = preload("res://scenes/badge_book.tscn")
-const BADGE_HALL_SCENE: PackedScene = preload("res://scenes/badge_hall.tscn")
+const GAME_SCENE_PATH := "res://scenes/main.tscn"
+const SKY_GAME_SCENE_PATH := "res://scenes/sky_level_15_prototype.tscn"
+const UNIVERSE_GAME_SCENE_PATH := "res://scenes/universe_endless.tscn"
+const BADGE_BOOK_SCENE_PATH := "res://scenes/badge_book.tscn"
+const BADGE_HALL_SCENE_PATH := "res://scenes/badge_hall.tscn"
 const SAVE_STORE_SCRIPT: Script = preload("res://scripts/save_store.gd")
 const OCEAN_ROUTE_SCRIPT: Script = preload("res://scripts/ocean_level_route.gd")
 const ART := preload("res://scripts/art_catalog.gd")
@@ -152,28 +151,28 @@ var _level_select_ocean_map: Texture2D
 var _level_select_sky_map: Texture2D
 var _runtime_texture_cache: Dictionary = {}
 var _chapter_transition_running := false
+var _level_select_ui_initialized := false
+var _save_dirty := false
+var _save_debounce_timer: Timer
+var _last_scan_capacity := 0
 
 
 func _ready() -> void:
 	_apply_menu_typography()
 	_apply_menu_button_art()
-	_apply_level_select_art()
 	if Engine.is_editor_hint():
 		return
-	badge_book = BADGE_BOOK_SCENE.instantiate() as BadgeBook
-	add_child(badge_book)
-	badge_book.closed.connect(_close_badge_book)
-	badge_book.next_level_requested.connect(_continue_from_badge_book)
-	badge_book.return_to_victory_requested.connect(_return_to_victory_from_badge_book)
-	badge_book.hall_requested.connect(_show_badge_hall_from_book)
-	badge_hall = BADGE_HALL_SCENE.instantiate() as BadgeHall
-	add_child(badge_hall)
-	badge_hall.chapter_book_requested.connect(
-		_on_badge_hall_chapter_book_requested
-	)
-	badge_hall.exit_requested.connect(_close_badge_hall)
+	_save_debounce_timer = Timer.new()
+	_save_debounce_timer.one_shot = true
+	_save_debounce_timer.wait_time = 1.5
+	_save_debounce_timer.timeout.connect(_flush_pending_save)
+	add_child(_save_debounce_timer)
 	save_store = SAVE_STORE_SCRIPT.new(save_path)
 	save_store.load_data()
+	_last_scan_capacity = GreenSweeperLevels.scan_capacity_for_level(
+		save_store.get_difficulty(),
+		maxi(1, save_store.get_last_played_level())
+	)
 	TranslationServer.set_locale(save_store.get_language())
 	volume_slider.value = save_store.get_master_volume()
 	AudioManager.set_bgm_enabled(save_store.is_bgm_enabled())
@@ -248,23 +247,11 @@ func _apply_menu_button_art() -> void:
 		)
 
 
-func _apply_level_select_art() -> void:
-	_level_select_land_background = _load_runtime_texture(LEVEL_SELECT_BACKGROUND_PATH)
-	_level_select_land_map = _load_runtime_texture(LEVEL_SELECT_MAP_PATH)
-	_level_select_ocean_background = _load_runtime_texture(
-		OCEAN_LEVEL_SELECT_BACKGROUND_PATH
-	)
-	_level_select_ocean_map = _load_runtime_texture(OCEAN_LEVEL_SELECT_MAP_PATH)
-	_level_select_sky_map = _load_runtime_texture(SKY_LEVEL_SELECT_MAP_PATH)
-	_level_marker_texture = _load_runtime_texture(LEVEL_SELECT_MARKER_PATH)
-	_ocean_level_marker_texture = _load_runtime_texture(
-		OCEAN_LEVEL_SELECT_MARKER_PATH
-	)
-	_ocean_final_marker_texture = _load_runtime_texture(
-		OCEAN_LEVEL_SELECT_FINAL_MARKER_PATH
-	)
+func _ensure_level_select_ui_art() -> void:
+	if _level_select_ui_initialized:
+		return
+	_level_select_ui_initialized = true
 	level_info_artwork.texture = _load_runtime_texture(LEVEL_SELECT_INFO_PATH)
-	_apply_level_select_chapter_art()
 	var shortcut_texture := _load_runtime_texture(LEVEL_SELECT_SHORTCUT_PATH)
 	if shortcut_texture == null:
 		return
@@ -296,21 +283,28 @@ func _apply_level_select_art() -> void:
 
 
 func _apply_level_select_chapter_art() -> void:
+	_ensure_level_select_ui_art()
 	var ocean := _level_select_chapter == &"ocean"
 	var sky := _level_select_chapter == &"sky"
 	var land := not ocean and not sky
 	level_previous_chapter_button.visible = not land
 	level_previous_chapter_button.disabled = land
-	level_select_background.texture = (
-		_level_select_ocean_background
-		if ocean
-		else _level_select_land_background
-	)
-	if sky:
-		level_map_artwork.texture = _level_select_sky_map
-	elif ocean:
+	if ocean:
+		_level_select_ocean_background = _load_runtime_texture(
+			OCEAN_LEVEL_SELECT_BACKGROUND_PATH
+		)
+		_level_select_ocean_map = _load_runtime_texture(OCEAN_LEVEL_SELECT_MAP_PATH)
+		level_select_background.texture = _level_select_ocean_background
 		level_map_artwork.texture = _level_select_ocean_map
+	elif sky:
+		_level_select_land_background = _load_runtime_texture(LEVEL_SELECT_BACKGROUND_PATH)
+		_level_select_sky_map = _load_runtime_texture(SKY_LEVEL_SELECT_MAP_PATH)
+		level_select_background.texture = _level_select_land_background
+		level_map_artwork.texture = _level_select_sky_map
 	else:
+		_level_select_land_background = _load_runtime_texture(LEVEL_SELECT_BACKGROUND_PATH)
+		_level_select_land_map = _load_runtime_texture(LEVEL_SELECT_MAP_PATH)
+		level_select_background.texture = _level_select_land_background
 		level_map_artwork.texture = _level_select_land_map
 	level_map_artwork.stretch_mode = (
 		TextureRect.STRETCH_SCALE
@@ -427,8 +421,8 @@ func _apply_button_styles(
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and save_store != null:
-		save_store.save_data()
+	if what in [NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_EXIT_TREE]:
+		_flush_pending_save()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -462,7 +456,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func show_main_menu() -> void:
 	if is_instance_valid(settings_page) and settings_page.visible and save_store != null:
-		save_store.save_data()
+		_save_immediately()
+	else:
+		_flush_pending_save()
 	_settings_return_to_game = false
 	_destroy_active_game()
 	_show_only(main_menu)
@@ -472,6 +468,7 @@ func show_main_menu() -> void:
 
 
 func show_level_select(preserve_active_game: bool = false) -> void:
+	_flush_pending_save()
 	_settings_return_to_game = false
 	if preserve_active_game and is_instance_valid(active_game):
 		var active_level_number := int(active_game.get("current_level_index")) + 1
@@ -518,7 +515,7 @@ func _help_section_for_context(return_page: StringName) -> StringName:
 	var from_game := return_page == &"game" \
 			or (return_page == &"settings" and _settings_return_to_game)
 	if from_game and is_instance_valid(active_game):
-		if active_game.scene_file_path == UNIVERSE_GAME_SCENE.resource_path:
+		if active_game.scene_file_path == UNIVERSE_GAME_SCENE_PATH:
 			return &"universe"
 		var level_index := int(active_game.get("current_level_index"))
 		if level_index >= 14:
@@ -554,22 +551,56 @@ func _completed_level_numbers(extra_level: int = 0) -> Array[int]:
 	return completed_levels
 
 
+func _ensure_badge_book() -> BadgeBook:
+	if is_instance_valid(badge_book):
+		return badge_book
+	var scene := load(BADGE_BOOK_SCENE_PATH) as PackedScene
+	badge_book = scene.instantiate() as BadgeBook
+	badge_book.visible = false
+	add_child(badge_book)
+	badge_book.closed.connect(_close_badge_book)
+	badge_book.next_level_requested.connect(_continue_from_badge_book)
+	badge_book.return_to_victory_requested.connect(_return_to_victory_from_badge_book)
+	badge_book.hall_requested.connect(_show_badge_hall_from_book)
+	if save_store != null:
+		LOCALIZATION_STYLE.apply(badge_book, save_store.get_language())
+	return badge_book
+
+
+func _ensure_badge_hall() -> BadgeHall:
+	if is_instance_valid(badge_hall):
+		return badge_hall
+	var scene := load(BADGE_HALL_SCENE_PATH) as PackedScene
+	badge_hall = scene.instantiate() as BadgeHall
+	badge_hall.visible = false
+	add_child(badge_hall)
+	badge_hall.chapter_book_requested.connect(
+		_on_badge_hall_chapter_book_requested
+	)
+	badge_hall.exit_requested.connect(_close_badge_hall)
+	if save_store != null:
+		LOCALIZATION_STYLE.apply(badge_hall, save_store.get_language())
+	return badge_hall
+
+
 func _show_badge_hall(
 	return_page: StringName,
 	focus_chapter: StringName = &"land"
 ) -> void:
 	_badge_hall_return_page = return_page
-	badge_hall.set_completed_levels(_completed_level_numbers())
-	badge_hall.set_universe_progress(
+	var hall := _ensure_badge_hall()
+	hall.set_completed_levels(_completed_level_numbers())
+	hall.set_universe_progress(
 		save_store.get_universe_boards_cleared(),
 		save_store.has_triggered_universe_thousand_milestone()
 	)
-	_show_only(badge_hall)
-	badge_hall.focus_chapter(focus_chapter)
+	_show_only(hall)
+	hall.focus_chapter(focus_chapter)
 
 
 func _close_badge_hall() -> void:
-	badge_hall.visible = false
+	if is_instance_valid(badge_hall):
+		badge_hall.visible = false
 	if _badge_hall_return_page == &"settings":
 		_show_only(settings_page)
 		settings_badge_book_button.grab_focus()
@@ -602,7 +633,8 @@ func _show_badge_hall_from_book() -> void:
 		return_page = &"game"
 	elif _badge_book_return_page != &"badge_hall":
 		return_page = _badge_book_return_page
-	badge_book.visible = false
+	if is_instance_valid(badge_book):
+		badge_book.visible = false
 	_show_badge_hall(return_page, _badge_book_chapter)
 
 
@@ -621,8 +653,9 @@ func _show_badge_book(
 		_badge_book_chapter = &"ocean"
 	else:
 		_badge_book_chapter = &"land"
-	_show_only(badge_book)
-	badge_book.open_book(
+	var book := _ensure_badge_book()
+	_show_only(book)
+	book.open_book(
 		_completed_level_numbers(victory_level),
 		return_page,
 		victory_level,
@@ -631,7 +664,8 @@ func _show_badge_book(
 
 
 func _close_badge_book() -> void:
-	badge_book.visible = false
+	if is_instance_valid(badge_book):
+		badge_book.visible = false
 	if _badge_book_return_page == &"badge_hall":
 		_show_badge_hall(_badge_hall_return_page, _badge_book_chapter)
 		return
@@ -653,7 +687,8 @@ func _close_badge_book() -> void:
 func _continue_from_badge_book() -> void:
 	if _badge_book_return_page != &"game" or not is_instance_valid(active_game):
 		return
-	badge_book.visible = false
+	if is_instance_valid(badge_book):
+		badge_book.visible = false
 	_show_only(game_host)
 	active_game.call("continue_after_badge_book")
 	_badge_book_return_page = &"level_select"
@@ -664,7 +699,8 @@ func _return_to_victory_from_badge_book() -> void:
 	if not is_instance_valid(active_game):
 		show_level_select()
 		return
-	badge_book.visible = false
+	if is_instance_valid(badge_book):
+		badge_book.visible = false
 	_show_only(game_host)
 	var advance_button := active_game.get_node_or_null("%RestartButton") as Control
 	if advance_button != null:
@@ -674,7 +710,7 @@ func _return_to_victory_from_badge_book() -> void:
 
 
 func _close_settings() -> void:
-	save_store.save_data()
+	_save_immediately()
 	if _settings_return_to_game and is_instance_valid(active_game):
 		_settings_return_to_game = false
 		_show_only(game_host)
@@ -698,7 +734,8 @@ func _start_universe_mode(persist_guides: bool = true) -> void:
 	_persist_scan_state = false
 	_persist_guide_state = persist_guides
 	_persist_universe_progress = persist_guides
-	active_game = UNIVERSE_GAME_SCENE.instantiate() as Control
+	var universe_scene := load(UNIVERSE_GAME_SCENE_PATH) as PackedScene
+	active_game = universe_scene.instantiate() as Control
 	active_game.set("auto_start", false)
 	active_game.set("difficulty", save_store.get_difficulty())
 	game_host.add_child(active_game)
@@ -712,7 +749,7 @@ func _start_universe_mode(persist_guides: bool = true) -> void:
 	active_game.universe_milestone_finished.connect(
 		_on_universe_milestone_finished
 	)
-	active_game.exit_game_requested.connect(func() -> void: get_tree().quit())
+	active_game.exit_game_requested.connect(_quit_game)
 	active_game.call(
 		"set_seen_mechanic_guides",
 		_combined_seen_mechanic_guides()
@@ -738,7 +775,7 @@ func _on_universe_board_cleared() -> void:
 
 
 func _persist_universe_lifetime_progress(should_trigger: bool) -> void:
-	if not save_store.save_data():
+	if not _save_immediately():
 		save_store.load_data()
 		push_error("Universe lifetime progress could not be saved.")
 		return
@@ -752,7 +789,7 @@ func _on_universe_milestone_finished() -> void:
 		return
 	_universe_milestone_hall_pending = true
 	_show_badge_hall(&"game", &"universe")
-	if badge_hall.has_method("play_universe_trophy_placement"):
+	if is_instance_valid(badge_hall) and badge_hall.has_method("play_universe_trophy_placement"):
 		badge_hall.call("play_universe_trophy_placement")
 
 
@@ -798,7 +835,7 @@ func _connect_controls() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	choose_level_button.pressed.connect(_show_badge_hall.bind(&"main_menu"))
 	settings_button.pressed.connect(show_settings)
-	exit_button.pressed.connect(func() -> void: get_tree().quit())
+	exit_button.pressed.connect(_quit_game)
 	level_back_button.pressed.connect(_on_level_back_pressed)
 	level_help_button.pressed.connect(_show_help.bind(&"level_select"))
 	level_badge_book_button.pressed.connect(
@@ -838,7 +875,9 @@ func _start_level_number(
 	_persist_scan_state = persist_scan_state
 	_persist_guide_state = record_progress
 	AudioManager.play_level_bgm(level_number)
-	var game_scene := SKY_GAME_SCENE if level_number >= 15 else GAME_SCENE
+	var game_scene := load(
+		SKY_GAME_SCENE_PATH if level_number >= 15 else GAME_SCENE_PATH
+	) as PackedScene
 	active_game = game_scene.instantiate() as Control
 	active_game.set("auto_start", false)
 	active_game.set("difficulty", save_store.get_difficulty())
@@ -854,16 +893,39 @@ func _start_level_number(
 	if active_game.has_signal("badge_book_requested"):
 		active_game.connect("badge_book_requested", _on_game_badge_book_requested)
 	active_game.mechanic_guide_completed.connect(_on_game_mechanic_guide_completed)
-	active_game.exit_game_requested.connect(func() -> void: get_tree().quit())
+	active_game.exit_game_requested.connect(_quit_game)
 	active_game.call(
 		"set_first_move_guide_enabled",
 		not save_store.has_seen_first_move_guide()
 	)
 	var initial_scan_energy := 0
+	var target_capacity := GreenSweeperLevels.scan_capacity_for_level(
+		save_store.get_difficulty(),
+		level_number
+	)
 	if _persist_scan_state:
 		if level_number == 1 and save_store.claim_level_one_scan_grant():
-			save_store.save_data()
+			_last_scan_capacity = GreenSweeperLevels.scan_capacity_for_level(
+				save_store.get_difficulty(),
+				1
+			)
+			_save_immediately()
 		initial_scan_energy = save_store.get_scan_energy()
+		if _last_scan_capacity > 0 and _last_scan_capacity != target_capacity:
+			initial_scan_energy = clampi(
+				roundi(
+					float(initial_scan_energy)
+					* float(target_capacity)
+					/ float(_last_scan_capacity)
+				),
+				0,
+				target_capacity
+			)
+			save_store.set_scan_energy(initial_scan_energy)
+			_schedule_deferred_save()
+		else:
+			initial_scan_energy = clampi(initial_scan_energy, 0, target_capacity)
+	_last_scan_capacity = target_capacity
 	_show_only(game_host)
 	active_game.start_level(
 		GreenSweeperLevels.level_index_from_number(level_number),
@@ -887,6 +949,10 @@ func _on_continue_pressed() -> void:
 
 
 func _on_game_level_started(level_number: int) -> void:
+	_last_scan_capacity = GreenSweeperLevels.scan_capacity_for_level(
+		save_store.get_difficulty(),
+		level_number
+	)
 	AudioManager.play_level_bgm(level_number)
 	active_game.call(
 		"set_seen_mechanic_guides",
@@ -897,14 +963,14 @@ func _on_game_level_started(level_number: int) -> void:
 	save_store.mark_level_started(level_number)
 	if level_number == 1:
 		save_store.mark_first_move_guide_seen()
-	save_store.save_data()
+	_save_immediately()
 
 
 func _on_game_level_completed(level_number: int, elapsed_ms: int) -> void:
 	if not _record_progress:
 		return
 	save_store.record_completion(level_number, elapsed_ms)
-	save_store.save_data()
+	_save_immediately()
 
 
 func _transition_to_ocean_chapter() -> void:
@@ -1001,7 +1067,36 @@ func _on_game_scan_energy_changed(energy: int) -> void:
 	if not _persist_scan_state:
 		return
 	save_store.set_scan_energy(energy)
+	_schedule_deferred_save()
+
+
+func _schedule_deferred_save() -> void:
+	_save_dirty = true
+	if is_instance_valid(_save_debounce_timer):
+		_save_debounce_timer.start()
+
+
+func _flush_pending_save() -> void:
+	if is_instance_valid(_save_debounce_timer):
+		_save_debounce_timer.stop()
+	if not _save_dirty or save_store == null:
+		return
+	_save_dirty = false
 	save_store.save_data()
+
+
+func _save_immediately() -> bool:
+	_save_dirty = false
+	if is_instance_valid(_save_debounce_timer):
+		_save_debounce_timer.stop()
+	if save_store == null:
+		return false
+	return save_store.save_data()
+
+
+func _quit_game() -> void:
+	_flush_pending_save()
+	get_tree().quit()
 
 
 func _combined_seen_mechanic_guides() -> Array[String]:
@@ -1037,7 +1132,7 @@ func _on_game_mechanic_guide_completed(guide_id: StringName) -> void:
 	if not _persist_guide_state:
 		return
 	save_store.mark_mechanic_guide_seen(guide_id)
-	save_store.save_data()
+	_save_immediately()
 
 
 func _on_game_chapter_advance_requested() -> void:
@@ -1156,11 +1251,19 @@ func _is_select_level_completed(level_number: int) -> bool:
 
 func _marker_texture_for_level(level_number: int) -> Texture2D:
 	if _level_select_chapter == &"ocean":
-		return (
-			_ocean_final_marker_texture
-			if level_number == 14
-			else _ocean_level_marker_texture
-		)
+		if level_number == 14:
+			if _ocean_final_marker_texture == null:
+				_ocean_final_marker_texture = _load_runtime_texture(
+					OCEAN_LEVEL_SELECT_FINAL_MARKER_PATH
+				)
+			return _ocean_final_marker_texture
+		if _ocean_level_marker_texture == null:
+			_ocean_level_marker_texture = _load_runtime_texture(
+				OCEAN_LEVEL_SELECT_MARKER_PATH
+			)
+		return _ocean_level_marker_texture
+	if _level_marker_texture == null:
+		_level_marker_texture = _load_runtime_texture(LEVEL_SELECT_MARKER_PATH)
 	return _level_marker_texture
 
 
@@ -1447,7 +1550,7 @@ func _on_volume_drag_ended(value_changed: bool) -> void:
 	if not value_changed:
 		return
 	save_store.set_master_volume(volume_slider.value)
-	save_store.save_data()
+	_save_immediately()
 
 
 func _on_bgm_toggled(enabled: bool) -> void:
@@ -1455,7 +1558,7 @@ func _on_bgm_toggled(enabled: bool) -> void:
 	AudioManager.set_bgm_enabled(enabled)
 	save_store.set_bgm_enabled(enabled)
 	_refresh_audio_toggle_buttons()
-	save_store.save_data()
+	_save_immediately()
 
 
 func _on_sfx_toggled(enabled: bool) -> void:
@@ -1467,7 +1570,7 @@ func _on_sfx_toggled(enabled: bool) -> void:
 		AudioManager.set_sfx_enabled(false)
 	save_store.set_sfx_enabled(enabled)
 	_refresh_audio_toggle_buttons()
-	save_store.save_data()
+	_save_immediately()
 
 
 func _refresh_audio_toggle_buttons() -> void:
@@ -1486,7 +1589,7 @@ func _refresh_audio_toggle_buttons() -> void:
 func _on_display_mode_selected(index: int) -> void:
 	_apply_display_mode(index)
 	save_store.set_window_mode(index)
-	save_store.save_data()
+	_save_immediately()
 
 
 func _on_operation_mode_selected(index: int) -> void:
@@ -1494,7 +1597,7 @@ func _on_operation_mode_selected(index: int) -> void:
 	operation_mode_option.select(save_store.get_operation_mode())
 	if is_instance_valid(active_game):
 		active_game.call("set_operation_mode", save_store.get_operation_mode())
-	save_store.save_data()
+	_save_immediately()
 
 
 func _is_round_live() -> bool:
@@ -1512,10 +1615,20 @@ func _on_difficulty_selected(index: int) -> void:
 	if _is_round_live():
 		_refresh_difficulty_option()
 		return
-	save_store.set_difficulty(difficulty_option.get_item_id(index))
+	var next_difficulty := difficulty_option.get_item_id(index)
+	save_store.set_difficulty(next_difficulty)
+	var level_num := (
+		int(active_game.get("current_level_index")) + 1
+		if is_instance_valid(active_game) and active_game.get("current_level_index") != null
+		else maxi(1, save_store.get_last_played_level())
+	)
+	_last_scan_capacity = GreenSweeperLevels.scan_capacity_for_level(
+		next_difficulty,
+		level_num
+	)
 	if is_instance_valid(active_game):
-		active_game.set("difficulty", save_store.get_difficulty())
-	save_store.save_data()
+		active_game.set("difficulty", next_difficulty)
+	_save_immediately()
 
 
 func _on_language_selected(index: int) -> void:
@@ -1523,13 +1636,14 @@ func _on_language_selected(index: int) -> void:
 	if save_store.get_language() == language:
 		return
 	save_store.set_language(language)
-	save_store.save_data()
+	_save_immediately()
 	TranslationServer.set_locale(language)
 	_refresh_settings_options()
 	_refresh_audio_toggle_buttons()
-	_apply_level_select_chapter_art()
-	_rebuild_level_cards()
-	level_back_button.text = tr("TXT_0495")
+	if _level_select_ui_initialized:
+		_apply_level_select_chapter_art()
+		_rebuild_level_cards()
+		level_back_button.text = tr("TXT_0495")
 	_refresh_continue_button()
 	if is_instance_valid(active_game) \
 			and active_game.has_method("refresh_localized_interface"):
@@ -1589,6 +1703,7 @@ func _show_only(page: Control) -> void:
 
 
 func _destroy_active_game() -> void:
+	_flush_pending_save()
 	_universe_milestone_hall_pending = false
 	if not is_instance_valid(active_game):
 		active_game = null

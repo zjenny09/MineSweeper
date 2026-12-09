@@ -193,7 +193,7 @@ func get_scan_energy() -> int:
 
 
 func set_scan_energy(value: int) -> void:
-	var capacity := GreenSweeperLevels.scan_capacity(get_difficulty())
+	var capacity := GreenSweeperLevels.max_scan_capacity(get_difficulty())
 	_data["scan"]["energy"] = clampi(value, 0, capacity)
 
 
@@ -205,7 +205,10 @@ func claim_level_one_scan_grant() -> bool:
 	if has_claimed_level_one_scan_grant():
 		return false
 	_data["scan"]["level_one_grant_claimed"] = true
-	_data["scan"]["energy"] = GreenSweeperLevels.scan_capacity(get_difficulty())
+	_data["scan"]["energy"] = GreenSweeperLevels.scan_capacity_for_level(
+		get_difficulty(),
+		1
+	)
 	return true
 
 
@@ -374,7 +377,7 @@ func _normalize_data(source: Dictionary) -> Dictionary:
 	var source_scan = source.get("scan")
 	if source_scan is Dictionary:
 		var scan_energy := _normalized_int(source_scan.get("energy"), 0)
-		var capacity := GreenSweeperLevels.scan_capacity(difficulty)
+		var capacity := GreenSweeperLevels.max_scan_capacity(difficulty)
 		normalized["scan"]["energy"] = clampi(scan_energy, 0, capacity)
 		var grant_claimed = source_scan.get("level_one_grant_claimed")
 		if grant_claimed is bool:
@@ -512,7 +515,7 @@ func _is_valid_serialized_data(value: Variant) -> bool:
 		if not scan is Dictionary:
 			return false
 		var scan_energy := _normalized_int(scan.get("energy"), -1)
-		if scan_energy < 0 or scan_energy > GreenSweeperLevels.scan_capacity(difficulty):
+		if scan_energy < 0 or scan_energy > GreenSweeperLevels.max_scan_capacity(difficulty):
 			return false
 		if not scan.get("level_one_grant_claimed") is bool:
 			return false

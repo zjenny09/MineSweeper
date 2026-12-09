@@ -19,6 +19,8 @@ enum ProceduralVisual {
 const ART := preload("res://scripts/art_catalog.gd")
 const BIOSENSOR_SPEED := 2.7
 const WILT_SPEED := 1.8
+const IDLE_SWAY_REDRAW_INTERVAL := 1.0 / 15.0
+const OIL_IDLE_REDRAW_INTERVAL := 1.0 / 20.0
 const SPROUT_PATH := ART.LAND_V2_MARKER_HEALTHY
 const WILTED_SPROUT_PATH := ART.LAND_V2_MARKER_WILTED
 const UPROOTED_SPROUT_PATH := ART.LAND_V2_MARKER_WRONG
@@ -177,6 +179,7 @@ var procedural_visual: int = ProceduralVisual.NONE
 var biosensor_progress := 0.0
 var _biosensor_target_visible := false
 var _idle_time := 0.0
+var _idle_redraw_accumulator := 0.0
 var sprout_wilt_progress := 0.0
 var _sprout_wilting := false
 var _oil_time := 0.0
@@ -628,6 +631,7 @@ func reset_transient_visuals() -> void:
 	biosensor_progress = 0.0
 	_biosensor_target_visible = false
 	_idle_time = 0.0
+	_idle_redraw_accumulator = 0.0
 	sprout_wilt_progress = 0.0
 	_sprout_wilting = false
 	_oil_time = 0.0
@@ -659,6 +663,7 @@ func advance_biosensor_animation(delta: float) -> void:
 		queue_redraw()
 		return
 	var target := 1.0 if _biosensor_target_visible else 0.0
+	var was_settled := _biosensor_target_visible and is_equal_approx(biosensor_progress, target)
 	biosensor_progress = move_toward(
 		biosensor_progress,
 		target,
@@ -667,7 +672,16 @@ func advance_biosensor_animation(delta: float) -> void:
 	if not _biosensor_target_visible and is_zero_approx(biosensor_progress):
 		procedural_visual = ProceduralVisual.NONE
 		set_process(false)
-	queue_redraw()
+		queue_redraw()
+		return
+	if was_settled:
+		_idle_redraw_accumulator += step
+		if _idle_redraw_accumulator >= IDLE_SWAY_REDRAW_INTERVAL:
+			_idle_redraw_accumulator = fmod(_idle_redraw_accumulator, IDLE_SWAY_REDRAW_INTERVAL)
+			queue_redraw()
+	else:
+		_idle_redraw_accumulator = 0.0
+		queue_redraw()
 
 
 func begin_loss_wilt_if_visible() -> void:
@@ -690,7 +704,10 @@ func _process(delta: float) -> void:
 	var step := maxf(0.0, delta)
 	if procedural_visual == ProceduralVisual.SLUDGE_CORE:
 		_oil_time += step
-		queue_redraw()
+		_idle_redraw_accumulator += step
+		if _idle_redraw_accumulator >= OIL_IDLE_REDRAW_INTERVAL:
+			_idle_redraw_accumulator = fmod(_idle_redraw_accumulator, OIL_IDLE_REDRAW_INTERVAL)
+			queue_redraw()
 	else:
 		advance_biosensor_animation(step)
 	if _scan_pulse_result >= 0:
@@ -1100,9 +1117,9 @@ func _draw_hex_cell() -> void:
 		return
 	if _mobile_current_corridor and not _mobile_current_active:
 		var channel_points := _full_hex_points()
-		draw_colored_polygon(channel_points, Color(0.40, 0.78, 0.88, 0.16))
+		draw_colored_polygon(channel_points, Color(0.04, 0.25, 0.38, 0.22))
 		channel_points.append(channel_points[0])
-		draw_polyline(channel_points, Color(0.28, 0.65, 0.77, 0.34), 1.4, true)
+		draw_polyline(channel_points, Color(0.86, 0.98, 1.0, 0.52), 1.4, true)
 		return
 	var radius := minf(size.y * 0.5, size.x / HEX_HORIZONTAL_FACTOR) * _hex_fill_ratio
 	var texture_size := Vector2(HEX_HORIZONTAL_FACTOR * radius, radius * 2.0)

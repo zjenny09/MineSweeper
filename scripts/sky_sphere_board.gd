@@ -49,9 +49,12 @@ const STORM_EYE_RING_PERIOD := 4.0
 const STORM_EYE_LIGHTNING_PERIOD := 2.6
 const STORM_EYE_LIGHTNING_DURATION := 0.22
 
-const OUTLINE_COLOR := Color("667b85")
+const OUTLINE_COLOR := Color("4a6578")
 const HOVER_COLOR := Color("fff0a8")
 const FOCUS_COLOR := Color("ffc857")
+const HIDDEN_FACE_TINT := Color(1.0, 0.985, 0.94, 1.0)
+const REVEALED_HEX_TINT := Color(0.45, 0.67, 0.90, 1.0)
+const REVEALED_PENT_TINT := Color(0.42, 0.67, 0.90, 1.0)
 const SKY_FLAG_NORMAL_TEXTURE := preload(
 	"res://assets/art/sky_v2/markers/sky_marker.png"
 )
@@ -207,6 +210,15 @@ func _board_rect() -> Rect2:
 		Vector2(50.0, 6.0),
 		Vector2(maxf(1.0, size.x - 100.0), maxf(1.0, size.y - 96.0))
 	)
+
+
+func get_mechanic_demo_context(_guide_id: StringName) -> Dictionary:
+	var rect := _board_rect()
+	return {
+		"board_control": self,
+		"sphere_center_local": rect.get_center(),
+		"sphere_radius_local": minf(rect.size.x, rect.size.y) * 0.40,
+	}
 
 
 func _projection_scale() -> float:
@@ -517,7 +529,10 @@ func configure_level(
 	breeze_chance: float = 0.0,
 	storm_guard_uses: int = 0,
 	storm_guard_chance: float = 0.0,
-	boss_eye_count: int = 0
+	boss_eye_count: int = 0,
+	first_click_safe: bool = true,
+	boss_eye_start_progress: float = 0.0,
+	boss_eye_end_progress: float = 0.0
 ) -> void:
 	if maxi(BASE_FACE_COUNT, face_count) != _active_face_count:
 		_rebuild_sphere(face_count)
@@ -536,9 +551,23 @@ func configure_level(
 		clampf(breeze_chance, 0.0, 1.0),
 		storm_guard_uses if storm_guard_uses < 0 else maxi(0, storm_guard_uses),
 		clampf(storm_guard_chance, 0.0, 1.0),
-		maxi(0, boss_eye_count)
+		maxi(0, boss_eye_count),
+		first_click_safe,
+		clampf(boss_eye_start_progress, 0.0, 0.95),
+		clampf(boss_eye_end_progress, 0.0, 0.95)
 	)
 	new_game()
+
+
+func set_first_click_safe(enabled: bool) -> void:
+	if is_instance_valid(_model):
+		_model.call("set_first_click_safe", enabled)
+
+
+func get_reveal_action_count() -> int:
+	if not is_instance_valid(_model):
+		return 0
+	return int(_model.get("reveal_action_count"))
 
 
 func get_core_count() -> int:
@@ -659,10 +688,11 @@ func _draw_projected_board() -> void:
 		var face_index: int = record["index"]
 		var polygon: PackedVector2Array = record["polygon"]
 		var texture := _face_texture(face_index, revealed, flagged, mines)
+		var tint := _face_tint(texture)
 		var brightness := _face_brightness(face_index)
 		draw_colored_polygon(
 			polygon,
-			Color(brightness, brightness, brightness, 1.0),
+			Color(tint.r * brightness, tint.g * brightness, tint.b * brightness, 1.0),
 			_faces[face_index]["uvs"],
 			texture
 		)
@@ -1013,6 +1043,16 @@ func _face_texture(
 	if revealed[face_index] == 0:
 		return PENTAGON_HIDDEN_TEXTURE if is_pentagon else HEXAGON_HIDDEN_TEXTURE
 	return PENTAGON_REVEALED_TEXTURE if is_pentagon else HEXAGON_REVEALED_TEXTURE
+
+
+func _face_tint(texture: Texture2D) -> Color:
+	if texture == HEXAGON_REVEALED_TEXTURE:
+		return REVEALED_HEX_TINT
+	if texture == PENTAGON_REVEALED_TEXTURE:
+		return REVEALED_PENT_TINT
+	if texture == HEXAGON_HIDDEN_TEXTURE or texture == PENTAGON_HIDDEN_TEXTURE:
+		return HIDDEN_FACE_TINT
+	return Color.WHITE
 
 
 func _draw_material_gloss(

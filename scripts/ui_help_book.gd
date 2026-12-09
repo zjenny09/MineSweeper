@@ -48,10 +48,17 @@ func _ready() -> void:
 	refresh_language()
 
 
-func open_for(section: StringName, keyboard_mode: bool) -> void:
+func open_for(section: StringName, keyboard_mode: bool, initial_page_id: StringName = &"") -> void:
 	_section = section if Catalog.PAGES.has(section) else StringName(Catalog.SECTION_ORDER[0])
 	_keyboard_mode = keyboard_mode
 	_page_index = 0
+	if not initial_page_id.is_empty():
+		var pages: Array = Catalog.PAGES[_section]
+		for idx in range(pages.size()):
+			var page: Dictionary = pages[idx]
+			if StringName(str(page.get("id", ""))) == initial_page_id:
+				_page_index = idx
+				break
 	refresh_language()
 	element_index.grab_focus()
 
@@ -92,7 +99,7 @@ func _render_page() -> void:
 	previous_button.disabled = _page_index == 0
 	next_button.disabled = _page_index == pages.size() - 1
 	var preview_spec: Dictionary = page["preview"]
-	_preview.call("show_element", preview_spec, _section)
+	_preview.call("show_element", preview_spec, _section, _keyboard_mode)
 	_apply_locale_style()
 	# Font changes can alter row heights after a language switch.
 	element_index.call_deferred("ensure_current_is_visible")

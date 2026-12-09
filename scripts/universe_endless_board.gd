@@ -153,6 +153,49 @@ func get_mechanic_guide_target_global_position(
 	return get_global_transform_with_canvas() * local_target
 
 
+func get_mechanic_demo_context(guide_id: StringName) -> Dictionary:
+	var ctx: Dictionary = {"board_control": self}
+	var region_offset := Vector2(float(model.region_index) * REGION_SPACING, 0.0)
+	if model.positions.is_empty():
+		return ctx
+	if guide_id == &"universe_wormholes" and not model.wormhole_edges.is_empty():
+		var w_edge := model.wormhole_edges[0]
+		if w_edge.x >= 0 and w_edge.y >= 0 and w_edge.x < model.positions.size() and w_edge.y < model.positions.size():
+			ctx["wormhole_a"] = _world_to_screen(region_offset + model.positions[w_edge.x])
+			ctx["wormhole_b"] = _world_to_screen(region_offset + model.positions[w_edge.y])
+		return ctx
+
+	var adjacency: Dictionary = {}
+	for edge in model.edges:
+		var a_list: Array = adjacency.get(edge.x, [])
+		a_list.append(edge.y)
+		adjacency[edge.x] = a_list
+		var b_list: Array = adjacency.get(edge.y, [])
+		b_list.append(edge.x)
+		adjacency[edge.y] = b_list
+	var best_node := 0
+	var best_deg := -1
+	for node_idx in range(model.positions.size()):
+		var deg := (adjacency.get(node_idx, []) as Array).size()
+		if deg > best_deg:
+			best_deg = deg
+			best_node = node_idx
+	ctx["center_screen"] = _world_to_screen(region_offset + model.positions[best_node])
+	var linked: Array = []
+	var connected_set: Dictionary = {best_node: true}
+	for n_val in (adjacency.get(best_node, []) as Array):
+		var n_idx := int(n_val)
+		connected_set[n_idx] = true
+		if n_idx >= 0 and n_idx < model.positions.size() and linked.size() < 4:
+			linked.append(_world_to_screen(region_offset + model.positions[n_idx]))
+	ctx["linked_screens"] = linked
+	for candidate in range(model.positions.size()):
+		if not connected_set.has(candidate):
+			ctx["unlinked_screen"] = _world_to_screen(region_offset + model.positions[candidate])
+			break
+	return ctx
+
+
 func _gui_input(event: InputEvent) -> void:
 	if not _interaction_enabled:
 		return

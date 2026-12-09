@@ -17,35 +17,36 @@ const SKY_SPHERE_BOARD_SCRIPT := preload("res://scripts/sky_sphere_board.gd")
 const BADGE_CELEBRATION_SCENE := preload("res://scenes/badge_celebration.tscn")
 const LEVELS := preload("res://scripts/level_data.gd")
 const ART := preload("res://scripts/art_catalog.gd")
+const TOP_SCAN_EMBLEM_SCRIPT := preload("res://scripts/top_scan_emblem.gd")
 const SKY_INTERFACE_DESIGN_SIZE := Vector2(1280.0, 720.0)
 
 const SKY_MECHANIC_GUIDES := {
 	15: {
 		"id": &"sky_sphere",
 		"pages": [
-			{"title": "TXT_0299", "text": "TXT_0300", "hint": "TXT_0301"},
-			{"title": "TXT_0302", "text": "TXT_0303", "keyboard_text": "TXT_0957", "hint": "TXT_0304"},
+			{"title": "TXT_0299", "text": "TXT_0300", "hint": "TXT_0301", "demo": &"sky_sphere", "demo_theme": &"sky"},
+			{"title": "TXT_0302", "text": "TXT_0303", "keyboard_text": "TXT_0957", "hint": "TXT_0304", "demo": &"reading_numbers", "demo_theme": &"sky"},
 		],
 	},
 	17: {
 		"id": &"sky_breeze",
 		"pages": [
-			{"title": "TXT_0305", "text": "TXT_0306", "hint": "TXT_0307"},
-			{"title": "TXT_0308", "text": "TXT_0309", "hint": "TXT_0310"},
+			{"title": "TXT_0305", "text": "TXT_0306", "hint": "TXT_0307", "demo": &"sky_breeze", "demo_theme": &"sky"},
+			{"title": "TXT_0308", "text": "TXT_0309", "hint": "TXT_0310", "demo": &"sky_breeze", "demo_theme": &"sky"},
 		],
 	},
 	19: {
 		"id": &"storm_shield",
 		"pages": [
-			{"title": "TXT_0311", "text": "TXT_0312", "hint": "TXT_0313"},
-			{"title": "TXT_0314", "text": "TXT_0315", "hint": "TXT_0316"},
+			{"title": "TXT_0311", "text": "TXT_0312", "hint": "TXT_0313", "demo": &"sky_shield", "demo_theme": &"sky"},
+			{"title": "TXT_0314", "text": "TXT_0315", "hint": "TXT_0316", "demo": &"sky_shield", "demo_theme": &"sky"},
 		],
 	},
 	20: {
 		"id": &"storm_eyes",
 		"pages": [
-			{"title": "TXT_0317", "text": "TXT_0318", "hint": "TXT_0319"},
-			{"title": "TXT_0320", "text": "TXT_0321", "hint": "TXT_0322"},
+			{"title": "TXT_0317", "text": "TXT_0318", "hint": "TXT_0319", "demo": &"sky_storm_eye", "demo_theme": &"sky"},
+			{"title": "TXT_0320", "text": "TXT_0321", "hint": "TXT_0322", "demo": &"sky_storm_eye", "demo_theme": &"sky"},
 		],
 	},
 }
@@ -94,15 +95,22 @@ enum ScanPhase {
 @onready var tabletop_actors := find_child("LandTabletopActors", true, false) as Control
 @onready var first_move_guide := find_child("FirstMoveGuide", true, false) as FirstMoveGuide
 
+const FIRST_CLICK_MINE_STREAK_THRESHOLD := 2
+
 var difficulty: int = LEVELS.Difficulty.HARD:
 	set(value):
 		difficulty = value
-		_scan_energy = mini(_scan_energy, LEVELS.scan_capacity(value))
+		_scan_energy = mini(
+			_scan_energy,
+			LEVELS.scan_capacity_for_level(value, current_level_index + 1)
+		)
 var _round_difficulty: int = LEVELS.Difficulty.HARD
 var _scan_threshold: int:
 	get:
-		return LEVELS.scan_capacity(difficulty)
+		return LEVELS.scan_capacity_for_level(difficulty, current_level_index + 1)
 var current_level_index := 14
+var _first_click_mine_streaks: Dictionary = {}
+var _pending_first_click_safe := false
 var _sky_board: Control
 var _elapsed_before_segment_ms := 0
 var _segment_started_ms := 0
@@ -126,6 +134,7 @@ var _pause_menu_index := 0
 var _pause_menu_primary_style: StyleBox
 var _pause_menu_secondary_style: StyleBox
 var _badge_celebration: BadgeCelebration
+var _sky_top_scan_emblem: Control
 
 
 func _optional_label(path: NodePath) -> Label:
@@ -163,6 +172,7 @@ func _ready() -> void:
 	tabletop_actors.visible = true
 	tabletop_actors.call("configure_for_sky")
 	tabletop_actors.connect("scan_activation_requested", _request_scan_mode)
+	_setup_sky_top_scan_emblem()
 	first_move_guide.dialogue_completed.connect(_on_mechanic_dialogue_completed)
 	_initialize_scan_ability()
 	pause_button.pressed.connect(_set_paused.bind(true))
@@ -268,6 +278,20 @@ func _apply_interface_transform() -> void:
 	for stage_control in [sky_stage, page_margin]:
 		stage_control.scale = Vector2.ONE * interface_scale
 		stage_control.position = interface_offset
+
+
+func _setup_sky_top_scan_emblem() -> void:
+	var top_hud := find_child("SkyTopHud", true, false) as Control
+	var emblem_node := top_hud.get_node_or_null("RobotEmblem") as Control if top_hud != null else null
+	_sky_top_scan_emblem = TOP_SCAN_EMBLEM_SCRIPT.new() as Control
+	_sky_top_scan_emblem.name = "SkyTopScanEmblem"
+	_sky_top_scan_emblem.configure_theme(&"sky", load(ART.SKY_V2_ROBOT_EMBLEM) as Texture2D)
+	if emblem_node != null:
+		_sky_top_scan_emblem.attach_over_emblem(emblem_node)
+	elif top_hud != null:
+		top_hud.add_child(_sky_top_scan_emblem)
+	_sky_top_scan_emblem.scan_activation_requested.connect(_request_scan_mode)
+	_sky_top_scan_emblem.scan_cancel_requested.connect(_cancel_scan_targeting)
 
 
 func _prepare_copied_interface() -> void:
@@ -411,6 +435,8 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	_reset_timer()
 	if initial_scan_energy >= 0:
 		_scan_energy = clampi(initial_scan_energy, 0, _scan_threshold)
+	else:
+		_scan_energy = clampi(_scan_energy, 0, _scan_threshold)
 	_configure_board(level)
 	subtitle_label.text = tr("TXT_0095") % [level_number, tr(str(level["name"]))]
 	level_summary_label.text = tr("TXT_0100") % [
@@ -440,7 +466,44 @@ func start_level(level_index: int, initial_scan_energy: int = -1) -> void:
 	call_deferred("_show_level_mechanic_guide")
 
 
+func _take_first_click_safe(level_index: int) -> bool:
+	if difficulty == LEVELS.Difficulty.NORMAL:
+		return true
+	return (
+		int(_first_click_mine_streaks.get(level_index, 0))
+		>= FIRST_CLICK_MINE_STREAK_THRESHOLD
+	)
+
+
+func _record_first_click_attempt_result(state: int) -> void:
+	if state == 1:
+		if _pending_first_click_safe and difficulty != LEVELS.Difficulty.NORMAL:
+			_first_click_mine_streaks[current_level_index] = 0
+		_pending_first_click_safe = false
+		return
+	if state == 2:
+		_first_click_mine_streaks[current_level_index] = 0
+		_pending_first_click_safe = false
+		return
+	if state != 3:
+		return
+	_pending_first_click_safe = false
+	if difficulty == LEVELS.Difficulty.NORMAL:
+		return
+	var lost_on_first_reveal := (
+		is_instance_valid(_sky_board)
+		and int(_sky_board.call("get_reveal_action_count")) == 1
+	)
+	if lost_on_first_reveal:
+		_first_click_mine_streaks[current_level_index] = int(
+			_first_click_mine_streaks.get(current_level_index, 0)
+		) + 1
+	else:
+		_first_click_mine_streaks[current_level_index] = 0
+
+
 func _configure_board(level: Dictionary) -> void:
+	_pending_first_click_safe = _take_first_click_safe(current_level_index)
 	_sky_board.call(
 		"configure_level",
 		int(level["core_count"]),
@@ -449,7 +512,10 @@ func _configure_board(level: Dictionary) -> void:
 		float(level.get("breeze_trigger_chance", 0.0)),
 		int(level.get("storm_guard_assists", 0)),
 		float(level.get("storm_guard_trigger_chance", 0.0)),
-		int(level.get("boss_eye_count", 0))
+		int(level.get("boss_eye_count", 0)),
+		_pending_first_click_safe,
+		float(level.get("boss_eye_start_progress", 0.0)),
+		float(level.get("boss_eye_end_progress", 0.0))
 	)
 
 
@@ -508,6 +574,8 @@ func refresh_localized_interface() -> void:
 	_refresh_scan_ui()
 	if is_instance_valid(_badge_celebration):
 		_badge_celebration.refresh_language()
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.refresh_localized_text()
 	first_move_guide.refresh_localized_text()
 	if is_instance_valid(_sky_board) \
 			and _sky_board.has_method("refresh_localized_text"):
@@ -558,14 +626,20 @@ func _show_level_mechanic_guide() -> void:
 		return
 	_active_mechanic_guide_id = guide_id
 	tabletop_actors.call("set_scan_paused", true)
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.set_hesitation_eligible(false)
 	pause_button.disabled = false
 	restart_button.disabled = false
 	pause_restart_button.disabled = false
+	var demo_ctx: Dictionary = {}
+	if is_instance_valid(_sky_board) and _sky_board.has_method("get_mechanic_demo_context"):
+		demo_ctx = _sky_board.call("get_mechanic_demo_context", guide_id) as Dictionary
 	first_move_guide.show_dialogue(
 		guide_id,
 		pages,
 		_operation_mode == 1,
-		_sky_guide_target_global_position(guide_id)
+		_sky_guide_target_global_position(guide_id),
+		demo_ctx
 	)
 
 
@@ -583,6 +657,8 @@ func _sky_guide_target_global_position(guide_id: StringName) -> Vector2:
 
 
 func _on_board_interacted() -> void:
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.notify_player_activity()
 	if _active_mechanic_guide_id.is_empty() \
 			or not first_move_guide.is_dialogue_mode():
 		return
@@ -605,6 +681,7 @@ func _on_mechanic_dialogue_completed(guide_id: StringName) -> void:
 		_sky_board.call_deferred("_restore_keyboard_focus")
 		tabletop_actors.call("set_scan_paused", false)
 		_resume_timer()
+	_refresh_scan_ui()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -648,6 +725,7 @@ func _on_boss_eye_hit(
 
 func _on_gameplay_state_changed(state: int) -> void:
 	_gameplay_state = state
+	_record_first_click_attempt_result(state)
 	_round_finished = state >= 2
 	if not _round_finished:
 		return
@@ -745,6 +823,15 @@ func _set_paused(value: bool) -> void:
 		else Node.PROCESS_MODE_INHERIT
 	)
 	tabletop_actors.call("set_scan_paused", value or guide_active)
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.set_paused(value)
+		_sky_top_scan_emblem.set_hesitation_eligible(
+			_scan_phase == ScanPhase.READY
+			and _round_started
+			and not value
+			and not _round_finished
+			and _active_mechanic_guide_id.is_empty()
+		)
 	if value:
 		_pause_timer()
 		_pause_menu_index = 0
@@ -757,6 +844,8 @@ func _set_paused(value: bool) -> void:
 
 
 func _on_first_reveal() -> void:
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.notify_player_activity()
 	_start_timer()
 	if _scan_phase == ScanPhase.LOCKED_FIRST_REVEAL:
 		_scan_phase = (
@@ -778,6 +867,8 @@ func _initialize_scan_ability() -> void:
 
 
 func _award_scan_energy() -> void:
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.notify_player_activity()
 	if _scan_phase in [ScanPhase.FINISHED, ScanPhase.RESOLVING]:
 		return
 	_scan_energy = mini(_scan_threshold, _scan_energy + 1)
@@ -885,6 +976,22 @@ func _refresh_scan_ui() -> void:
 		ScanPhase.FINISHED:
 			tooltip = tr("TXT_0192")
 	tabletop_actors.call("set_scan_activation_enabled", enabled, tooltip)
+	if is_instance_valid(_sky_top_scan_emblem):
+		_sky_top_scan_emblem.set_paused(_paused)
+		_sky_top_scan_emblem.set_scan_state(
+			_scan_energy,
+			_scan_threshold,
+			locked,
+			enabled,
+			_scan_phase == ScanPhase.TARGETING,
+			finished
+		)
+		_sky_top_scan_emblem.set_tooltip_copy(tooltip)
+		_sky_top_scan_emblem.set_hesitation_eligible(
+			enabled
+			and _round_started
+			and _active_mechanic_guide_id.is_empty()
+		)
 	_refresh_instructions()
 
 

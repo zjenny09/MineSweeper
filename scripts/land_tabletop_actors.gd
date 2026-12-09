@@ -209,6 +209,8 @@ var _healthy_ecology_path := ""
 var _wilted_ecology_path := ""
 var _ecology_max_size := LAND_ECOLOGY_MAX_SIZE
 var _victory_dot_bases: Array[Vector2] = VICTORY_DOT_BASES.duplicate()
+static var _visible_rect_cache: Dictionary = {}
+
 var _reaction_mode := ReactionMode.READY
 var _reaction_time := 0.0
 var _reaction_processing := false
@@ -275,6 +277,7 @@ func _ready() -> void:
 	_land_monster_random.randomize()
 	_land_robot_random.randomize()
 	resized.connect(_update_design_transform)
+	visibility_changed.connect(_refresh_processing)
 	robot_hotspot.pressed.connect(_on_robot_hotspot_pressed)
 	scan_hint_button.pressed.connect(_on_robot_hotspot_pressed)
 	_setup_scan_tutorial_backlight()
@@ -293,11 +296,11 @@ func _ready() -> void:
 	_update_design_transform()
 	_reset_reaction()
 	set_scan_meter(0, 1, true, false)
-	set_scan_activation_enabled(false, tr("TXT_0203"))
+	set_scan_activation_enabled(false, "")
 
 
 func _process(delta: float) -> void:
-	if _scan_paused:
+	if _scan_paused or not is_visible_in_tree():
 		return
 	var step := maxf(0.0, delta)
 	if _uses_sky_actors:
@@ -685,33 +688,21 @@ func set_scan_meter(
 	_refresh_processing()
 
 
-func set_scan_activation_enabled(enabled: bool, tooltip: String) -> void:
-	_scan_available = enabled
-	_scan_tooltip = tooltip
+func set_scan_activation_enabled(enabled: bool, _tooltip: String) -> void:
+	_scan_available = false
+	_scan_tooltip = ""
 	robot_hotspot.disabled = not enabled
-	robot_hotspot.tooltip_text = "" if _scan_paused else _scan_tooltip
-	scan_hint_button.disabled = not enabled
-	scan_hint_button.tooltip_text = "" if _scan_paused else _scan_tooltip
-	var targeting := _scan_animation == ScanAnimation.TARGETING
-	var ready_prompt := (
-		enabled
-		and _reaction_mode == ReactionMode.READY
-		and not _scan_used
-	)
-	scan_hint_button.visible = targeting or ready_prompt
-	if targeting:
-		scan_hint_button.text = tr("TXT_0202")
-	elif ready_prompt:
-		scan_hint_button.text = _scan_tooltip
-	else:
-		scan_hint_button.text = ""
+	robot_hotspot.tooltip_text = ""
+	robot_hotspot.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	scan_hint_button.disabled = true
+	scan_hint_button.tooltip_text = ""
+	scan_hint_button.visible = false
+	scan_hint_button.text = ""
 	_refresh_processing()
 
 
-func set_scan_tutorial_focus(enabled: bool) -> void:
-	_scan_tutorial_backlight.visible = enabled
-	if enabled:
-		_update_scan_tutorial_backlight()
+func set_scan_tutorial_focus(_enabled: bool) -> void:
+	_scan_tutorial_backlight.visible = false
 
 
 func _setup_scan_tutorial_backlight() -> void:
@@ -761,8 +752,8 @@ func begin_scan_targeting() -> void:
 		return
 	_scan_animation = ScanAnimation.TARGETING
 	_scan_time = 0.0
-	scan_hint_button.visible = true
-	scan_hint_button.text = tr("TXT_0202")
+	scan_hint_button.visible = false
+	scan_hint_button.text = ""
 	scan_beam.visible = false
 	_refresh_processing()
 
@@ -799,8 +790,8 @@ func finish_scan_visuals() -> void:
 
 func set_scan_paused(paused: bool) -> void:
 	_scan_paused = paused
-	robot_hotspot.tooltip_text = "" if paused else _scan_tooltip
-	scan_hint_button.tooltip_text = "" if paused else _scan_tooltip
+	robot_hotspot.tooltip_text = ""
+	scan_hint_button.tooltip_text = ""
 	_refresh_processing()
 
 
@@ -1333,11 +1324,7 @@ func _update_scan_visuals(delta: float) -> void:
 	else:
 		robot_scan_motion.position = Vector2.ZERO
 		robot_scan_motion.rotation = 0.0
-		robot_scan_motion.scale = (
-			Vector2.ONE * (1.0 + sin(_scan_time * 3.0) * 0.012)
-			if _scan_available
-			else Vector2.ONE
-		)
+		robot_scan_motion.scale = Vector2.ONE
 		_scan_time += delta
 		_update_monster_idle()
 
@@ -1355,10 +1342,7 @@ func _update_scan_visuals(delta: float) -> void:
 func _update_robot_charge_wave() -> void:
 	if _reaction_mode != ReactionMode.READY:
 		return
-	var show_articulated_pose := (
-		_greeting_waving
-		or (_scan_available and not _scan_used)
-	)
+	var show_articulated_pose := _greeting_waving
 	if show_articulated_pose and robot_failure_motion.visible:
 		if _uses_ocean_ecology:
 			_setup_ocean_robot_rig()
@@ -1432,7 +1416,7 @@ func _update_sky_robot_plane_flight() -> void:
 func _update_ocean_robot_idle(delta: float) -> void:
 	if _uses_sky_actors:
 		return
-	var charge_pose := _scan_available and not _scan_used
+	var charge_pose := false
 	if _scan_animation != ScanAnimation.NONE or charge_pose:
 		robot_failure_motion.position = Vector2.ZERO
 		robot_failure_motion.scale = Vector2.ONE
@@ -1560,7 +1544,7 @@ func _update_scan_dot_positions() -> void:
 func _apply_scan_meter_visuals() -> void:
 	if not is_instance_valid(victory_dots) or _reaction_mode != ReactionMode.READY:
 		return
-	victory_dots.visible = true
+	victory_dots.visible = false
 	for dot_index in dot_nodes.size():
 		var dot := dot_nodes[dot_index]
 		dot.position = _victory_dot_bases[dot_index]
@@ -1582,8 +1566,8 @@ func _reset_scan_animation() -> void:
 	_scan_time = 0.0
 	scan_beam.visible = false
 	scan_beam.modulate = Color.WHITE
-	scan_hint_button.visible = _scan_available
-	scan_hint_button.text = _scan_tooltip
+	scan_hint_button.visible = false
+	scan_hint_button.text = ""
 	robot_scan_motion.position = Vector2.ZERO
 	robot_scan_motion.scale = Vector2.ONE
 	robot_scan_motion.rotation = 0.0
@@ -1616,7 +1600,8 @@ func _refresh_processing() -> void:
 	)
 	var idle_processing := _reaction_mode == ReactionMode.READY
 	set_process(
-		not _scan_paused
+		is_visible_in_tree()
+		and not _scan_paused
 		and (_reaction_processing or scan_processing or idle_processing)
 	)
 
@@ -1815,22 +1800,86 @@ func _setup_actor(sprite: Sprite2D, path: String, maximum_size: Vector2) -> void
 
 
 func _get_visible_rect(texture: Texture2D) -> Rect2i:
+	if texture == null:
+		return Rect2i()
+	var cache_key: Variant = (
+		texture.resource_path
+		if not texture.resource_path.is_empty()
+		else texture.get_instance_id()
+	)
+	if _visible_rect_cache.has(cache_key):
+		return _visible_rect_cache[cache_key] as Rect2i
+
+	var fallback := Rect2i(Vector2i.ZERO, Vector2i(texture.get_size()))
 	var image := texture.get_image()
 	if image == null or image.is_empty():
-		return Rect2i(Vector2i.ZERO, Vector2i(texture.get_size()))
-	var minimum := Vector2i(image.get_width(), image.get_height())
-	var maximum := Vector2i(-1, -1)
-	for y in range(image.get_height()):
-		for x in range(image.get_width()):
-			if image.get_pixel(x, y).a <= 0.02:
-				continue
-			minimum.x = mini(minimum.x, x)
-			minimum.y = mini(minimum.y, y)
-			maximum.x = maxi(maximum.x, x)
-			maximum.y = maxi(maximum.y, y)
-	if maximum.x < minimum.x or maximum.y < minimum.y:
-		return Rect2i(Vector2i.ZERO, Vector2i(texture.get_size()))
-	return Rect2i(minimum, maximum - minimum + Vector2i.ONE)
+		_visible_rect_cache[cache_key] = fallback
+		return fallback
+	if image.is_compressed():
+		image.decompress()
+
+	# Narrow the scan with native C++ get_used_rect(), then trim to alpha > 0.02.
+	var used := image.get_used_rect()
+	if used.size.x <= 0 or used.size.y <= 0:
+		_visible_rect_cache[cache_key] = fallback
+		return fallback
+
+	var x_start := used.position.x
+	var x_end := used.position.x + used.size.x
+	var y_start := used.position.y
+	var y_end := used.position.y + used.size.y
+
+	var min_y := -1
+	for y in range(y_start, y_end):
+		for x in range(x_start, x_end):
+			if image.get_pixel(x, y).a > 0.02:
+				min_y = y
+				break
+		if min_y >= 0:
+			break
+	if min_y < 0:
+		_visible_rect_cache[cache_key] = fallback
+		return fallback
+
+	var max_y := min_y
+	for y in range(y_end - 1, min_y - 1, -1):
+		var found := false
+		for x in range(x_start, x_end):
+			if image.get_pixel(x, y).a > 0.02:
+				max_y = y
+				found = true
+				break
+		if found:
+			break
+
+	var min_x := x_end
+	for x in range(x_start, x_end):
+		var found := false
+		for y in range(min_y, max_y + 1):
+			if image.get_pixel(x, y).a > 0.02:
+				min_x = x
+				found = true
+				break
+		if found:
+			break
+
+	var max_x := min_x
+	for x in range(x_end - 1, min_x - 1, -1):
+		var found := false
+		for y in range(min_y, max_y + 1):
+			if image.get_pixel(x, y).a > 0.02:
+				max_x = x
+				found = true
+				break
+		if found:
+			break
+
+	var result := Rect2i(
+		Vector2i(min_x, min_y),
+		Vector2i(max_x - min_x + 1, max_y - min_y + 1)
+	)
+	_visible_rect_cache[cache_key] = result
+	return result
 
 
 func _land_slot_scale_for(sprite: Sprite2D, target_size: Vector2) -> Vector2:
