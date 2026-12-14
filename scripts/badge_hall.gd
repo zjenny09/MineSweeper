@@ -101,12 +101,22 @@ const UNIVERSE_LAYOUT_SPACING := 5.0
 @onready var universe_trophy: TextureRect = %UniverseTrophy
 @onready var universe_title := get_node_or_null("%UniverseTitle") as Label
 @onready var universe_total_value: Label = %UniverseTotalValue
+@onready var hall_stage: Control = %HallStage
 @onready var hall_title: Label = %HallTitle
-@onready var showcase_stages: Array[TextureRect] = [
-	land_stage_initial,
-	ocean_stage_initial,
-	sky_stage_initial,
-	universe_stage,
+@onready var back_button: Button = %BackButton
+@onready var land_hall_section: Control = %LandHallSection
+@onready var ocean_hall_section: Control = %OceanHallSection
+@onready var sky_hall_section: Control = %SkyHallSection
+@onready var universe_hall_section: Control = %UniverseHallSection
+@onready var land_window_hit_button: Button = %LandWindowHitButton
+@onready var ocean_window_hit_button: Button = %OceanWindowHitButton
+@onready var sky_window_hit_button: Button = %SkyWindowHitButton
+@onready var universe_milestone_banner: Label = %UniverseMilestoneBanner
+@onready var showcase_stages: Array[Control] = [
+	land_hall_section,
+	ocean_hall_section,
+	sky_hall_section,
+	universe_hall_section,
 ]
 
 var _completed_levels: Dictionary = {}
@@ -134,10 +144,16 @@ func _ready() -> void:
 		set_process(false)
 		return
 	visibility_changed.connect(_update_process_state)
+	resized.connect(_update_stage_transform)
+	_update_stage_transform()
 	_store_universe_layout()
+	back_button.pressed.connect(func() -> void: exit_requested.emit())
 	land_book_button.pressed.connect(_on_chapter_book_pressed.bind(&"land"))
 	ocean_book_button.pressed.connect(_on_chapter_book_pressed.bind(&"ocean"))
 	sky_book_button.pressed.connect(_on_chapter_book_pressed.bind(&"sky"))
+	land_window_hit_button.pressed.connect(_on_chapter_book_pressed.bind(&"land"))
+	ocean_window_hit_button.pressed.connect(_on_chapter_book_pressed.bind(&"ocean"))
+	sky_window_hit_button.pressed.connect(_on_chapter_book_pressed.bind(&"sky"))
 	refresh_language()
 	_refresh_visuals()
 
@@ -158,23 +174,30 @@ func _input(event: InputEvent) -> void:
 	exit_requested.emit()
 
 
+func _update_stage_transform() -> void:
+	if not is_instance_valid(hall_stage):
+		return
+	var stage_size := Vector2(1280.0, 720.0)
+	var scale_factor := minf(size.x / stage_size.x, size.y / stage_size.y)
+	if scale_factor <= 0.0:
+		scale_factor = 1.0
+	hall_stage.size = stage_size
+	hall_stage.scale = Vector2(scale_factor, scale_factor)
+	hall_stage.position = (size - stage_size * scale_factor) * 0.5
+
+
 func _is_point_inside_showcase(global_point: Vector2) -> bool:
 	for stage in showcase_stages:
 		if stage.visible and stage.get_global_rect().has_point(global_point):
 			return true
-	for element_group in [
-		land_ecology_elements,
-		ocean_ecology_elements,
-		sky_ecology_elements,
-		universe_asteroids,
-		universe_planets,
-		universe_clusters,
+	for control in [
+		back_button,
+		land_book_button,
+		ocean_book_button,
+		sky_book_button,
+		universe_total_value,
 	]:
-		for element in element_group:
-			if element.visible and element.get_global_rect().has_point(global_point):
-				return true
-	for book_button in [land_book_button, ocean_book_button, sky_book_button]:
-		if book_button.visible and book_button.get_global_rect().has_point(global_point):
+		if is_instance_valid(control) and control.visible and control.get_global_rect().has_point(global_point):
 			return true
 	return false
 
@@ -187,15 +210,15 @@ func _process(delta: float) -> void:
 	_glow_time += maxf(0.0, delta)
 	if is_instance_valid(land_completion_glow) and land_completion_glow.visible:
 		var land_pulse := sin(_glow_time * 1.15) * 0.5 + 0.5
-		land_completion_glow.modulate.a = lerpf(0.76, 0.96, land_pulse)
+		land_completion_glow.modulate.a = lerpf(0.55, 0.85, land_pulse)
 		has_visible_animation = true
 	if is_instance_valid(ocean_completion_glow) and ocean_completion_glow.visible:
 		var ocean_pulse := sin(_glow_time * 1.08 + 0.8) * 0.5 + 0.5
-		ocean_completion_glow.modulate.a = lerpf(0.76, 0.96, ocean_pulse)
+		ocean_completion_glow.modulate.a = lerpf(0.55, 0.85, ocean_pulse)
 		has_visible_animation = true
 	if is_instance_valid(sky_completion_glow) and sky_completion_glow.visible:
 		var sky_pulse := sin(_glow_time * 1.04 + 1.6) * 0.5 + 0.5
-		sky_completion_glow.modulate.a = lerpf(0.76, 0.96, sky_pulse)
+		sky_completion_glow.modulate.a = lerpf(0.55, 0.85, sky_pulse)
 		has_visible_animation = true
 	if is_instance_valid(universe_galaxy_outer) and universe_galaxy_outer.visible:
 		if is_instance_valid(_universe_galaxy_outer_material):
@@ -254,7 +277,9 @@ func play_universe_trophy_placement() -> void:
 	):
 		return
 	_universe_trophy_placement_played = true
-	universe_total_value.text = tr("TXT_0479")
+	if is_instance_valid(universe_milestone_banner):
+		universe_milestone_banner.text = tr("TXT_0479")
+		universe_milestone_banner.visible = true
 	if is_instance_valid(_universe_trophy_tween):
 		_universe_trophy_tween.kill()
 
@@ -290,7 +315,9 @@ func play_universe_trophy_placement() -> void:
 	_universe_trophy_tween.tween_interval(1.8)
 	_universe_trophy_tween.tween_callback(
 		func() -> void:
-			universe_total_value.text = tr("TXT_0475") % _universe_progress
+			if is_instance_valid(universe_milestone_banner):
+				universe_milestone_banner.visible = false
+			universe_total_value.text = _format_universe_counter_text()
 	)
 
 
@@ -311,10 +338,33 @@ func focus_chapter(chapter: StringName) -> void:
 func refresh_language() -> void:
 	if not is_node_ready():
 		return
+	var is_english := TranslationServer.get_locale().begins_with("en")
 	hall_title.text = tr("TXT_0473")
+	back_button.text = tr("TXT_0452")
+	land_book_button.text = "Land Book" if is_english else "陆地图鉴"
+	ocean_book_button.text = "Ocean Book" if is_english else "海洋图鉴"
+	sky_book_button.text = "Sky Book" if is_english else "天空图鉴"
 	if universe_title != null:
 		universe_title.text = tr("TXT_0474")
-	universe_total_value.text = tr("TXT_0475") % _universe_progress
+	if is_instance_valid(universe_milestone_banner):
+		universe_milestone_banner.text = tr("TXT_0479")
+	universe_total_value.text = _format_universe_counter_text()
+	universe_total_value.tooltip_text = tr("TXT_0475") % _universe_progress
+
+
+func _format_universe_counter_text() -> String:
+	var is_english := TranslationServer.get_locale().begins_with("en")
+	if _universe_completed:
+		return (
+			("Cosmos %d" % _universe_progress)
+			if is_english
+			else ("宇宙 %d" % _universe_progress)
+		)
+	return (
+		("Cosmos %d / %d" % [_universe_progress, UNIVERSE_COMPLETION_PROGRESS])
+		if is_english
+		else ("宇宙 %d / %d" % [_universe_progress, UNIVERSE_COMPLETION_PROGRESS])
+	)
 
 
 func _queue_visual_refresh() -> void:
@@ -339,9 +389,9 @@ func _refresh_visuals() -> void:
 	_refresh_universe_visuals()
 
 	_glow_time = 0.0
-	land_completion_glow.modulate.a = 0.86
-	ocean_completion_glow.modulate.a = 0.86
-	sky_completion_glow.modulate.a = 0.86
+	land_completion_glow.modulate.a = 0.72
+	ocean_completion_glow.modulate.a = 0.72
+	sky_completion_glow.modulate.a = 0.72
 	_update_process_state()
 
 
@@ -396,7 +446,8 @@ func _create_galaxy_rotation_material(layer: TextureRect) -> ShaderMaterial:
 
 
 func _refresh_universe_visuals() -> void:
-	universe_total_value.text = tr("TXT_0475") % _universe_progress
+	universe_total_value.text = _format_universe_counter_text()
+	universe_total_value.tooltip_text = tr("TXT_0475") % _universe_progress
 	if _universe_completed:
 		_set_visible_count(universe_asteroids, 0)
 		_set_visible_count(universe_planets, 0)
@@ -460,8 +511,8 @@ func _layout_universe_progress_elements(
 		_universe_open_spans_cache.clear()
 		var cache_tex_size := Vector2(stage_image.get_width(), stage_image.get_height())
 		for image_y in range(
-			int(cache_tex_size.y * 0.31),
-			int(cache_tex_size.y * 0.62) + 1
+			int(cache_tex_size.y * 0.15),
+			int(cache_tex_size.y * 0.85) + 1
 		):
 			var span := _universe_open_span_at_y(stage_image, image_y)
 			if span.x >= 0.0:
