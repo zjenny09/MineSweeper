@@ -1,7 +1,7 @@
 class_name GreenSweeperLocalizationStyle
 extends RefCounted
 
-const ENGLISH_FONT_PATH := "res://assets/fonts/PatrickHand-Regular.ttf"
+const ENGLISH_FONT_PATH := "res://assets/fonts/Fredoka-SemiBold.ttf"
 const ENGLISH_SIZE_SCALE := 0.78
 const META_INITIALIZED := &"localization_style_initialized"
 const META_HAD_FONT := &"localization_style_had_font"

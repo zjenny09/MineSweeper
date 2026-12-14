@@ -4,7 +4,7 @@ extends Control
 
 const ART := preload("res://scripts/art_catalog.gd")
 const UI_FONT: Font = preload(ART.UI_FONT)
-const ENGLISH_FONT: Font = preload("res://assets/fonts/PatrickHand-Regular.ttf")
+const ENGLISH_FONT: Font = preload("res://assets/fonts/Fredoka-SemiBold.ttf")
 
 const SKY_HIDDEN_FACE := "res://assets/art/sky_levels/board/pentagon_hidden_surface.png"
 const SKY_REVEALED_FACE := "res://assets/art/sky_levels/board/pentagon_revealed_surface.png"

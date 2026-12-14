@@ -9,12 +9,14 @@ const SAVE_STORE_SCRIPT: Script = preload("res://scripts/save_store.gd")
 const OCEAN_ROUTE_SCRIPT: Script = preload("res://scripts/ocean_level_route.gd")
 const ART := preload("res://scripts/art_catalog.gd")
 const LOCALIZATION_STYLE := preload("res://scripts/localization_style.gd")
-const MENU_PRIMARY_PATH := ART.MENU_PRIMARY_NORMAL
-const MENU_PRIMARY_SELECTED_PATH := ART.MENU_PRIMARY_HOVER
-const MENU_PRIMARY_PRESSED_PATH := ART.MENU_PRIMARY_PRESSED
-const MENU_PAPER_PATH := ART.MENU_SECONDARY_NORMAL
-const MENU_PAPER_SELECTED_PATH := ART.MENU_SECONDARY_HOVER
-const MENU_PAPER_PRESSED_PATH := ART.MENU_SECONDARY_PRESSED
+const MENU_PRIMARY_PATH := ART.WELCOME_MENU_PRIMARY_NORMAL
+const MENU_PRIMARY_SELECTED_PATH := ART.WELCOME_MENU_PRIMARY_HOVER
+const MENU_PRIMARY_PRESSED_PATH := ART.WELCOME_MENU_PRIMARY_PRESSED
+const MENU_PAPER_PATH := ART.WELCOME_MENU_SECONDARY_NORMAL
+const MENU_PAPER_SELECTED_PATH := ART.WELCOME_MENU_SECONDARY_HOVER
+const MENU_PAPER_PRESSED_PATH := ART.WELCOME_MENU_SECONDARY_PRESSED
+const WELCOME_TITLE_LOGO_ZH_PATH := ART.WELCOME_TITLE_LOGO_ZH
+const WELCOME_TITLE_LOGO_EN_PATH := ART.WELCOME_TITLE_LOGO_EN
 const MENU_FONT_PATH := ART.UI_FONT
 const LANGUAGE_CHINESE := "zh_CN"
 const LANGUAGE_ENGLISH := "en"
@@ -83,6 +85,7 @@ const MECHANIC_GUIDE_FIRST_LEVELS := {
 @onready var choose_level_button: Button = %ChooseLevelButton
 @onready var settings_button: Button = %SettingsButton
 @onready var exit_button: Button = %ExitButton
+@onready var title_logo: TextureRect = %TitleLogo
 @onready var menu_title: Label = \
 		$MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/Title
 @onready var menu_chinese_title: Label = \
@@ -181,6 +184,7 @@ func _ready() -> void:
 	_refresh_audio_toggle_buttons()
 	_on_volume_changed(volume_slider.value)
 	LOCALIZATION_STYLE.apply(self, save_store.get_language())
+	_refresh_menu_logo(save_store.get_language())
 	_apply_display_mode(display_mode_option.selected)
 	_connect_controls()
 
@@ -197,6 +201,26 @@ func _ready() -> void:
 		show_main_menu()
 
 
+func _refresh_menu_logo(language: String) -> void:
+	if not is_instance_valid(title_logo):
+		return
+	var logo_path := (
+		WELCOME_TITLE_LOGO_EN_PATH
+		if language.begins_with("en")
+		else WELCOME_TITLE_LOGO_ZH_PATH
+	)
+	var logo_tex := _load_runtime_texture(logo_path)
+	if logo_tex != null:
+		title_logo.texture = logo_tex
+		title_logo.visible = true
+		menu_title.visible = false
+		menu_chinese_title.visible = false
+	else:
+		title_logo.visible = false
+		menu_title.visible = true
+		menu_chinese_title.visible = true
+
+
 func _apply_menu_typography() -> void:
 	var menu_font := load(MENU_FONT_PATH) as FontFile
 	if menu_font == null:
@@ -207,12 +231,12 @@ func _apply_menu_typography() -> void:
 
 
 func _apply_menu_button_art() -> void:
-	var primary_normal := _load_menu_style(MENU_PRIMARY_PATH)
-	var primary_selected := _load_menu_style(MENU_PRIMARY_SELECTED_PATH)
-	var primary_pressed := _load_menu_style(MENU_PRIMARY_PRESSED_PATH)
-	var paper_normal := _load_menu_style(MENU_PAPER_PATH)
-	var paper_selected := _load_menu_style(MENU_PAPER_SELECTED_PATH)
-	var paper_pressed := _load_menu_style(MENU_PAPER_PRESSED_PATH)
+	var primary_normal := _load_menu_style(MENU_PRIMARY_PATH, true)
+	var primary_selected := _load_menu_style(MENU_PRIMARY_SELECTED_PATH, true)
+	var primary_pressed := _load_menu_style(MENU_PRIMARY_PRESSED_PATH, true)
+	var paper_normal := _load_menu_style(MENU_PAPER_PATH, false)
+	var paper_selected := _load_menu_style(MENU_PAPER_SELECTED_PATH, false)
+	var paper_pressed := _load_menu_style(MENU_PAPER_PRESSED_PATH, false)
 	if primary_normal == null or primary_selected == null \
 			or primary_pressed == null or paper_normal == null \
 			or paper_selected == null or paper_pressed == null:
@@ -223,8 +247,9 @@ func _apply_menu_button_art() -> void:
 		primary_selected,
 		primary_pressed,
 		Color(1.0, 1.0, 1.0),
-		Color(0.04, 0.16, 0.08, 0.72),
-		18
+		Color(0.07, 0.23, 0.11, 0.88),
+		20,
+		2
 	)
 	_apply_button_styles(
 		continue_button,
@@ -232,8 +257,9 @@ func _apply_menu_button_art() -> void:
 		primary_selected,
 		primary_pressed,
 		Color(1.0, 1.0, 1.0),
-		Color(0.04, 0.16, 0.08, 0.72),
-		18
+		Color(0.07, 0.23, 0.11, 0.88),
+		20,
+		2
 	)
 	for button in [choose_level_button, settings_button, exit_button]:
 		_apply_button_styles(
@@ -241,9 +267,10 @@ func _apply_menu_button_art() -> void:
 			paper_normal,
 			paper_selected,
 			paper_pressed,
-			Color(0.1059, 0.302, 0.176),
-			Color(1.0, 0.98, 0.87, 0.88),
-			17
+			Color(0.07, 0.24, 0.13),
+			Color(1.0, 0.985, 0.92, 0.86),
+			19,
+			1
 		)
 
 
@@ -383,21 +410,21 @@ func _load_runtime_texture(path: String) -> Texture2D:
 	return texture
 
 
-func _load_menu_style(path: String) -> StyleBoxTexture:
+func _load_menu_style(path: String, is_primary: bool = false) -> StyleBoxTexture:
 	var texture := _load_runtime_texture(path)
 	if texture == null:
 		push_error("Menu paper artwork could not be loaded: %s" % path)
 		return null
 	var style := StyleBoxTexture.new()
 	style.texture = texture
-	style.content_margin_left = 18.0
-	style.content_margin_top = 8.0
-	style.content_margin_right = 18.0
-	style.content_margin_bottom = 8.0
-	style.expand_margin_left = 3.0
-	style.expand_margin_top = 3.0
-	style.expand_margin_right = 3.0
-	style.expand_margin_bottom = 5.0
+	style.content_margin_left = 38.0 if is_primary else 16.0
+	style.content_margin_top = 4.0
+	style.content_margin_right = 12.0 if is_primary else 16.0
+	style.content_margin_bottom = 10.0
+	style.expand_margin_left = 6.0
+	style.expand_margin_top = 4.0
+	style.expand_margin_right = 6.0
+	style.expand_margin_bottom = 8.0
 	return style
 
 
@@ -408,7 +435,8 @@ func _apply_button_styles(
 	pressed_style: StyleBoxTexture,
 	focus_font_color: Color,
 	outline_color: Color,
-	font_size: int
+	font_size: int,
+	outline_size: int = 1
 ) -> void:
 	button.add_theme_stylebox_override("normal", normal_style)
 	button.add_theme_stylebox_override("hover", hover_style)
@@ -416,7 +444,7 @@ func _apply_button_styles(
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	button.add_theme_color_override("font_focus_color", focus_font_color)
 	button.add_theme_color_override("font_outline_color", outline_color)
-	button.add_theme_constant_override("outline_size", 1)
+	button.add_theme_constant_override("outline_size", outline_size)
 	button.add_theme_font_size_override("font_size", font_size)
 
 
@@ -1335,10 +1363,10 @@ func _create_level_marker(level: Dictionary) -> void:
 	var marker_english: bool = save_store.get_language() == LANGUAGE_ENGLISH
 	if marker_english:
 		button.add_theme_font_override(
-			"font", load("res://assets/fonts/PatrickHand-Regular.ttf")
+			"font", load("res://assets/fonts/Fredoka-SemiBold.ttf")
 		)
 	button.add_theme_font_size_override(
-		"font_size", 20 if marker_english else 13
+		"font_size", 17 if marker_english else 13
 	)
 	button.add_theme_constant_override("outline_size", 1)
 	button.pressed.connect(_on_level_marker_pressed.bind(level_number))
@@ -1654,6 +1682,7 @@ func _on_language_selected(index: int) -> void:
 		badge_hall.refresh_language()
 	help_page.call("refresh_language")
 	LOCALIZATION_STYLE.apply(self, language)
+	_refresh_menu_logo(language)
 
 
 func _toggle_display_mode() -> void:

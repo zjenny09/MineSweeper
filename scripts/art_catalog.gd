@@ -24,6 +24,21 @@ const MENU_SECONDARY_NORMAL := "res://assets/art/common/buttons/menu_secondary_n
 const MENU_SECONDARY_HOVER := "res://assets/art/common/buttons/menu_secondary_hover.svg"
 const MENU_SECONDARY_PRESSED := "res://assets/art/common/buttons/menu_secondary_pressed.svg"
 
+const WELCOME_TITLE_LOGO_ZH := "res://assets/art/welcome/ui/title_logo_zh.png"
+const WELCOME_TITLE_LOGO_EN := "res://assets/art/welcome/ui/title_logo_en.png"
+const WELCOME_MENU_PRIMARY_NORMAL := \
+		"res://assets/art/welcome/ui/menu_kraft_primary_normal.png"
+const WELCOME_MENU_PRIMARY_HOVER := \
+		"res://assets/art/welcome/ui/menu_kraft_primary_hover.png"
+const WELCOME_MENU_PRIMARY_PRESSED := \
+		"res://assets/art/welcome/ui/menu_kraft_primary_pressed.png"
+const WELCOME_MENU_SECONDARY_NORMAL := \
+		"res://assets/art/welcome/ui/menu_kraft_secondary_normal.png"
+const WELCOME_MENU_SECONDARY_HOVER := \
+		"res://assets/art/welcome/ui/menu_kraft_secondary_hover.png"
+const WELCOME_MENU_SECONDARY_PRESSED := \
+		"res://assets/art/welcome/ui/menu_kraft_secondary_pressed.png"
+
 const TUTORIAL_GUIDE_ROBOT_AVATAR := \
 		"res://assets/art/tutorial/first_move_guide_robot_avatar.png"
 const TUTORIAL_GUIDE_FRAME := \

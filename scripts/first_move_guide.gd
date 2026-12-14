@@ -13,7 +13,7 @@ const INK := Color("1b2d22")
 const PANEL_PADDING := 16.0
 const TARGET_GAP := 12.0
 const UI_FONT: Font = preload(ART.UI_FONT)
-const ENGLISH_FONT := preload("res://assets/fonts/PatrickHand-Regular.ttf")
+const ENGLISH_FONT := preload("res://assets/fonts/Fredoka-SemiBold.ttf")
 
 @export var editor_preview := true
 

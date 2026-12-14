@@ -290,6 +290,9 @@ func _setup_sky_top_scan_emblem() -> void:
 		_sky_top_scan_emblem.attach_over_emblem(emblem_node)
 	elif top_hud != null:
 		top_hud.add_child(_sky_top_scan_emblem)
+	var board_area := find_child("SkyBoardArea", true, false)
+	if top_hud != null and board_area != null and top_hud.get_parent() == board_area.get_parent():
+		top_hud.get_parent().move_child(top_hud, board_area.get_index() + 1)
 	_sky_top_scan_emblem.scan_activation_requested.connect(_request_scan_mode)
 	_sky_top_scan_emblem.scan_cancel_requested.connect(_cancel_scan_targeting)
 

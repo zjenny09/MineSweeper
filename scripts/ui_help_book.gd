@@ -7,7 +7,7 @@ const Preview := preload("res://scripts/ui_help_preview.gd")
 const LocalizationStyle := preload("res://scripts/localization_style.gd")
 const ART := preload("res://scripts/art_catalog.gd")
 const CHINESE_FONT: Font = preload(ART.UI_FONT)
-const ENGLISH_FONT: Font = preload("res://assets/fonts/PatrickHand-Regular.ttf")
+const ENGLISH_FONT: Font = preload("res://assets/fonts/Fredoka-SemiBold.ttf")
 const INDEX_FONT_SIZE := 20
 const POPUP_FONT_SIZE := 22
 

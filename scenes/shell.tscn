@@ -67,8 +67,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 50
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 24
 
@@ -78,22 +78,32 @@ theme_override_constants/separation = 28
 
 [node name="MenuPanel" type="PanelContainer" parent="MainMenu/PageMargin/Columns" unique_id=63313648]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(392, 0)
+custom_minimum_size = Vector2(408, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_menu_overlay")
 
 [node name="Margin" type="MarginContainer" parent="MainMenu/PageMargin/Columns/MenuPanel" unique_id=1997386716]
 layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 26
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 12
 
 [node name="VBox" type="VBoxContainer" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin" unique_id=448309048]
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 8
+
+[node name="TitleLogo" type="TextureRect" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=1948102201]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(388, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Title" type="Label" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=576533454]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.18, 0.46, 0.24, 1)
 theme_override_colors/font_shadow_color = Color(0.055, 0.22, 0.11, 0.52)
@@ -107,6 +117,7 @@ text = "TXT_0001"
 horizontal_alignment = 1
 
 [node name="ChineseTitle" type="Label" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=1872142772]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.122, 0.384, 0.208, 1)
 theme_override_colors/font_shadow_color = Color(0.055, 0.22, 0.11, 0.22)
@@ -120,102 +131,107 @@ horizontal_alignment = 1
 
 [node name="Tagline" type="Label" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=1723744849]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.145, 0.349, 0.216, 0.95)
-theme_override_colors/font_shadow_color = Color(1, 0.961, 0.725, 0.48)
+theme_override_colors/font_color = Color(0.125, 0.34, 0.196, 1)
+theme_override_colors/font_shadow_color = Color(0.99, 0.965, 0.84, 0.72)
+theme_override_colors/font_outline_color = Color(0.99, 0.97, 0.9, 0.94)
 theme_override_constants/line_spacing = 5
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 17
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
 text = "TXT_0455"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=605113442]
-custom_minimum_size = Vector2(0, 28)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="ButtonGrid" type="GridContainer" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=499649273]
-custom_minimum_size = Vector2(312, 98)
+custom_minimum_size = Vector2(396, 122)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
 columns = 2
 
 [node name="StartButton" type="Button" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/ButtonGrid" unique_id=192730423]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 43)
+custom_minimum_size = Vector2(190, 54)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.996, 0.953, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.08, 0.72)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0.07, 0.23, 0.11, 0.88)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
 text = "TXT_0002"
 
 [node name="ChooseLevelButton" type="Button" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/ButtonGrid" unique_id=1496495546]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 43)
+custom_minimum_size = Vector2(190, 54)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.176, 0.431, 0.259, 1)
-theme_override_colors/font_focus_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_pressed_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_hover_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_outline_color = Color(1, 0.98, 0.87, 0.88)
+theme_override_colors/font_color = Color(0.11, 0.33, 0.18, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_outline_color = Color(1, 0.985, 0.92, 0.86)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 19
 text = "TXT_0470"
 
 [node name="SettingsButton" type="Button" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/ButtonGrid" unique_id=1049129057]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 43)
+custom_minimum_size = Vector2(190, 54)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.176, 0.431, 0.259, 1)
-theme_override_colors/font_focus_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_pressed_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_hover_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_outline_color = Color(1, 0.98, 0.87, 0.88)
+theme_override_colors/font_color = Color(0.11, 0.33, 0.18, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_outline_color = Color(1, 0.985, 0.92, 0.86)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 19
 text = "TXT_0006"
 
 [node name="ExitButton" type="Button" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/ButtonGrid" unique_id=762039636]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 43)
+custom_minimum_size = Vector2(190, 54)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.298, 0.439, 0.329, 0.9)
-theme_override_colors/font_focus_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_pressed_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_hover_color = Color(0.1059, 0.302, 0.176, 1)
-theme_override_colors/font_outline_color = Color(1, 0.98, 0.87, 0.88)
+theme_override_colors/font_color = Color(0.16, 0.36, 0.22, 0.96)
+theme_override_colors/font_focus_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.24, 0.13, 1)
+theme_override_colors/font_outline_color = Color(1, 0.985, 0.92, 0.86)
 theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 19
 text = "TXT_0009"
 
 [node name="ContinueButton" type="Button" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=1598797164]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(0, 46)
+custom_minimum_size = Vector2(394, 48)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.996, 0.953, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.08, 0.72)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_outline_color = Color(0.07, 0.23, 0.11, 0.88)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
 text = "TXT_0003"
 
 [node name="VersionLabel" type="Label" parent="MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox" unique_id=935715025]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2745, 0.5157, 0.3561, 0.66)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.18, 0.44, 0.26, 0.85)
+theme_override_colors/font_outline_color = Color(0.99, 0.97, 0.9, 0.85)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 13
 text = "TXT_0012"
 horizontal_alignment = 1
 

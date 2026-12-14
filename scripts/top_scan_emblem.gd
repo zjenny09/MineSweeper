@@ -7,7 +7,7 @@ signal scan_cancel_requested
 
 const ART := preload("res://scripts/art_catalog.gd")
 const UI_FONT: Font = preload(ART.UI_FONT)
-const ENGLISH_FONT: Font = preload("res://assets/fonts/PatrickHand-Regular.ttf")
+const ENGLISH_FONT: Font = preload("res://assets/fonts/Fredoka-SemiBold.ttf")
 
 const RING_CENTER := Vector2(62.0, 56.0)
 const EMBLEM_HALF_SIZE := 44.0

@@ -562,6 +562,7 @@ offset_left = 330.0
 offset_top = 26.0
 offset_right = 950.0
 offset_bottom = 694.0
+mouse_filter = 2
 
 [node name="BoardCenter" type="CenterContainer" parent="SkyStage/SkyBoardArea" unique_id=946514675]
 z_index = 1
@@ -575,6 +576,7 @@ offset_right = -14.0
 offset_bottom = -33.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Board" type="Control" parent="SkyStage/SkyBoardArea/BoardCenter" unique_id=1576281263]
 unique_name_in_owner = true
