@@ -7,6 +7,7 @@ const BADGE_BOOK_SCENE_PATH := "res://scenes/badge_book.tscn"
 const BADGE_HALL_SCENE_PATH := "res://scenes/badge_hall.tscn"
 const SAVE_STORE_SCRIPT: Script = preload("res://scripts/save_store.gd")
 const OCEAN_ROUTE_SCRIPT: Script = preload("res://scripts/ocean_level_route.gd")
+const DEMO_CONFIG := preload("res://scripts/demo_config.gd")
 const ART := preload("res://scripts/art_catalog.gd")
 const LOCALIZATION_STYLE := preload("res://scripts/localization_style.gd")
 const MENU_PRIMARY_PATH := ART.WELCOME_MENU_PRIMARY_NORMAL
@@ -121,6 +122,8 @@ const MECHANIC_GUIDE_FIRST_LEVELS := {
 @onready var settings_badge_book_button: Button = %SettingsBadgeBookButton
 @onready var settings_back_button: Button = %SettingsBackButton
 @onready var help_page: Control = %Help
+@onready var version_label: Label = \
+		$MainMenu/PageMargin/Columns/MenuPanel/Margin/VBox/VersionLabel
 
 var save_store
 var active_game: Control
@@ -158,6 +161,20 @@ var _level_select_ui_initialized := false
 var _save_dirty := false
 var _save_debounce_timer: Timer
 var _last_scan_capacity := 0
+var _is_demo := false
+var _demo_badge_panel: PanelContainer
+var _demo_badge_label: Label
+var _demo_modal_overlay: Control
+var _demo_modal_card: PanelContainer
+var _demo_modal_title: Label
+var _demo_modal_body: Label
+var _demo_modal_highlights: Label
+var _demo_modal_notice: Label
+var _demo_modal_wishlist_button: Button
+var _demo_modal_secondary_button: Button
+var _demo_modal_menu_button: Button
+var _demo_modal_mode := &""
+var _demo_modal_level_number := 0
 
 
 func _ready() -> void:
@@ -165,13 +182,22 @@ func _ready() -> void:
 	_apply_menu_button_art()
 	if Engine.is_editor_hint():
 		return
+	_is_demo = DEMO_CONFIG.is_demo_build()
 	_save_debounce_timer = Timer.new()
 	_save_debounce_timer.one_shot = true
 	_save_debounce_timer.wait_time = 1.5
 	_save_debounce_timer.timeout.connect(_flush_pending_save)
 	add_child(_save_debounce_timer)
-	save_store = SAVE_STORE_SCRIPT.new(save_path)
+	var effective_save_path := (
+		DEMO_CONFIG.DEMO_SAVE_PATH
+		if _is_demo and save_path == SAVE_STORE_SCRIPT.DEFAULT_SAVE_PATH
+		else save_path
+	)
+	save_store = SAVE_STORE_SCRIPT.new(effective_save_path)
 	save_store.load_data()
+	if _is_demo and save_store.get_difficulty() != GreenSweeperLevels.Difficulty.NORMAL:
+		save_store.set_difficulty(GreenSweeperLevels.Difficulty.NORMAL)
+		save_store.save_data()
 	_last_scan_capacity = GreenSweeperLevels.scan_capacity_for_level(
 		save_store.get_difficulty(),
 		maxi(1, save_store.get_last_played_level())
@@ -185,16 +211,27 @@ func _ready() -> void:
 	_on_volume_changed(volume_slider.value)
 	LOCALIZATION_STYLE.apply(self, save_store.get_language())
 	_refresh_menu_logo(save_store.get_language())
+	if _is_demo:
+		_ensure_demo_main_menu_badge()
+		_ensure_demo_modal()
+		_refresh_demo_localized_ui()
 	_apply_display_mode(display_mode_option.selected)
 	_connect_controls()
 
 	var user_arguments := OS.get_cmdline_user_args()
 	if user_arguments.has("--universe"):
-		_start_universe_mode(false)
+		if _is_demo:
+			show_main_menu()
+			_show_demo_teaser_modal(&"universe")
+		else:
+			_start_universe_mode(false)
 		return
 	var requested_level := parse_level_argument(user_arguments)
 	if requested_level > 0:
-		start_cli_level(requested_level)
+		if _is_demo and not DEMO_CONFIG.is_level_in_demo(requested_level):
+			show_main_menu()
+		else:
+			start_cli_level(requested_level)
 	else:
 		if requested_level < 0:
 			push_error(tr("TXT_0414"))
@@ -465,7 +502,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 	if not event.is_action_pressed("ui_cancel"):
 		return
-	if is_instance_valid(badge_book) and badge_book.visible:
+	if is_instance_valid(_demo_modal_overlay) and _demo_modal_overlay.visible:
+		_close_demo_modal()
+		get_viewport().set_input_as_handled()
+	elif is_instance_valid(badge_book) and badge_book.visible:
 		badge_book.request_close()
 		get_viewport().set_input_as_handled()
 	elif is_instance_valid(badge_hall) and badge_hall.visible:
@@ -756,6 +796,9 @@ func start_cli_level(level_number: int) -> void:
 
 
 func _start_universe_mode(persist_guides: bool = true) -> void:
+	if _is_demo:
+		_show_demo_teaser_modal(&"universe")
+		return
 	_destroy_active_game()
 	AudioManager.play_universe_bgm()
 	_record_progress = false
@@ -895,7 +938,9 @@ func _start_level_number(
 ) -> void:
 	if not GreenSweeperLevels.is_valid_level_number(level_number):
 		return
-	if record_progress and not save_store.is_level_unlocked(level_number):
+	if _is_demo and not DEMO_CONFIG.is_level_in_demo(level_number):
+		return
+	if record_progress and not _is_select_level_unlocked(level_number):
 		return
 
 	_destroy_active_game()
@@ -908,7 +953,11 @@ func _start_level_number(
 	) as PackedScene
 	active_game = game_scene.instantiate() as Control
 	active_game.set("auto_start", false)
-	active_game.set("difficulty", save_store.get_difficulty())
+	active_game.set("demo_mode", _is_demo)
+	active_game.set(
+		"difficulty",
+		GreenSweeperLevels.Difficulty.NORMAL if _is_demo else save_store.get_difficulty()
+	)
 	game_host.add_child(active_game)
 	active_game.level_started.connect(_on_game_level_started)
 	active_game.level_completed.connect(_on_game_level_completed)
@@ -972,7 +1021,7 @@ func _on_start_journey_pressed() -> void:
 
 func _on_continue_pressed() -> void:
 	var level_number: int = save_store.get_last_played_level()
-	if level_number > 0 and save_store.is_level_unlocked(level_number):
+	if level_number > 0 and _is_select_level_unlocked(level_number):
 		start_normal_level(level_number)
 
 
@@ -1009,8 +1058,8 @@ func _transition_to_ocean_chapter() -> void:
 		_chapter_transition_running = false
 		return
 
-	_selected_land_level_number = 7
-	_selected_level_number = 7
+	_selected_land_level_number = 5 if _is_demo else 7
+	_selected_level_number = _selected_land_level_number
 	_level_select_chapter = &"land"
 	_destroy_active_game()
 	_apply_level_select_chapter_art()
@@ -1054,8 +1103,8 @@ func _transition_to_sky_chapter() -> void:
 		_chapter_transition_running = false
 		return
 
-	_selected_ocean_level_number = 14
-	_selected_level_number = 14
+	_selected_ocean_level_number = 11 if _is_demo else 14
+	_selected_level_number = _selected_ocean_level_number
 	_level_select_chapter = &"ocean"
 	_destroy_active_game()
 	_apply_level_select_chapter_art()
@@ -1167,6 +1216,19 @@ func _on_game_chapter_advance_requested() -> void:
 	if not is_instance_valid(active_game):
 		return
 	var level_number := int(active_game.get("current_level_index")) + 1
+	if _is_demo:
+		match level_number:
+			1:
+				call_deferred("start_normal_level", 5)
+			5:
+				call_deferred("_transition_to_ocean_chapter")
+			8:
+				call_deferred("start_normal_level", 11)
+			11:
+				call_deferred("_transition_to_sky_chapter")
+			15:
+				call_deferred("_show_demo_complete_modal")
+		return
 	if level_number == 7 \
 			and (not _record_progress or save_store.is_level_completed(7)):
 		call_deferred("_transition_to_ocean_chapter")
@@ -1214,28 +1276,54 @@ func _rebuild_level_cards() -> void:
 		if _is_select_level_completed(int(level.number)):
 			completed_count += 1
 
-	if not _is_level_in_current_chapter(_selected_level_number) \
-			or not _is_select_level_unlocked(_selected_level_number):
-		match _level_select_chapter:
-			&"sky":
-				_selected_level_number = 15
-			&"ocean":
-				_selected_level_number = 8
-			_:
-				var last_played: int = save_store.get_last_played_level()
-				_selected_level_number = (
-					last_played
-					if last_played >= 1 and last_played <= 7 \
-							and save_store.is_level_unlocked(last_played)
-					else 1
+	if _is_demo:
+		var chapter_demo_levels := DEMO_CONFIG.demo_levels_for_chapter(_level_select_chapter)
+		var demo_completed_count := 0
+		for demo_level_number in chapter_demo_levels:
+			if _is_select_level_completed(demo_level_number):
+				demo_completed_count += 1
+		if not _is_level_in_current_chapter(_selected_level_number) \
+				or not _is_select_level_unlocked(_selected_level_number):
+			var last_played_demo: int = save_store.get_last_played_level()
+			if _is_level_in_current_chapter(last_played_demo) \
+					and DEMO_CONFIG.is_level_in_demo(last_played_demo):
+				_selected_level_number = last_played_demo
+			else:
+				_selected_level_number = DEMO_CONFIG.first_demo_level_for_chapter(
+					_level_select_chapter
 				)
+		for level in chapter_levels:
+			_create_level_marker(level)
+		progress_label.text = tr("TXT_1007") % [
+			demo_completed_count,
+			chapter_demo_levels.size(),
+			chapter_levels.size(),
+		]
+		if _level_select_chapter == &"sky":
+			level_next_chapter_button.tooltip_text = tr("TXT_1021")
+	else:
+		if not _is_level_in_current_chapter(_selected_level_number) \
+				or not _is_select_level_unlocked(_selected_level_number):
+			match _level_select_chapter:
+				&"sky":
+					_selected_level_number = 15
+				&"ocean":
+					_selected_level_number = 8
+				_:
+					var last_played: int = save_store.get_last_played_level()
+					_selected_level_number = (
+						last_played
+						if last_played >= 1 and last_played <= 7 \
+								and save_store.is_level_unlocked(last_played)
+						else 1
+					)
 
-	for level in chapter_levels:
-		_create_level_marker(level)
-	progress_label.text = tr("TXT_0062") % [
-		completed_count,
-		chapter_levels.size(),
-	]
+		for level in chapter_levels:
+			_create_level_marker(level)
+		progress_label.text = tr("TXT_0062") % [
+			completed_count,
+			chapter_levels.size(),
+		]
 	_refresh_level_marker_states()
 	_update_level_selection_info()
 	if save_store != null:
@@ -1270,6 +1358,8 @@ func _is_level_in_current_chapter(level_number: int) -> bool:
 
 
 func _is_select_level_unlocked(level_number: int) -> bool:
+	if _is_demo:
+		return DEMO_CONFIG.is_level_in_demo(level_number)
 	return save_store.is_level_unlocked(level_number)
 
 
@@ -1371,6 +1461,8 @@ func _create_level_marker(level: Dictionary) -> void:
 	button.add_theme_constant_override("outline_size", 1)
 	button.pressed.connect(_on_level_marker_pressed.bind(level_number))
 	marker_root.add_child(button)
+	if _is_demo and not DEMO_CONFIG.is_level_in_demo(level_number):
+		_attach_demo_lock_tag(marker_root)
 	_level_marker_buttons[level_number] = {
 		"root": marker_root,
 		"button": button,
@@ -1393,12 +1485,19 @@ func _refresh_level_marker_states() -> void:
 			level_number == last_played
 			and not completed
 		)
-		button.disabled = not unlocked
+		button.disabled = (not unlocked) if not _is_demo else false
 		glow.visible = selected
 		root_control.scale = Vector2.ONE * (1.10 if selected else 1.0)
 		if not unlocked:
-			button.modulate = Color(0.47, 0.45, 0.40, 0.82)
-			button.add_theme_color_override("font_color", Color("756f63"))
+			button.modulate = (
+				Color(0.68, 0.63, 0.54, 0.92)
+				if (_is_demo and selected)
+				else Color(0.47, 0.45, 0.40, 0.82)
+			)
+			button.add_theme_color_override(
+				"font_color",
+				Color("4e463a") if (_is_demo and selected) else Color("756f63")
+			)
 			button.add_theme_color_override("font_disabled_color", Color("756f63"))
 		elif selected:
 			button.modulate = Color(1.0, 0.91, 0.48, 1.0)
@@ -1423,6 +1522,20 @@ func _refresh_level_marker_states() -> void:
 
 
 func _on_level_marker_pressed(level_number: int) -> void:
+	if _is_demo and not DEMO_CONFIG.is_level_in_demo(level_number):
+		if _selected_level_number == level_number:
+			_show_demo_teaser_modal(&"locked_level", level_number)
+			return
+		_selected_level_number = level_number
+		if _level_select_chapter == &"sky":
+			_selected_sky_level_number = level_number
+		elif _level_select_chapter == &"ocean":
+			_selected_ocean_level_number = level_number
+		else:
+			_selected_land_level_number = level_number
+		_refresh_level_marker_states()
+		_update_level_selection_info()
+		return
 	if not _is_select_level_unlocked(level_number):
 		return
 	if _selected_level_number == level_number:
@@ -1465,12 +1578,18 @@ func _update_level_selection_info() -> void:
 		and not completed
 	)
 	var status: String = tr("TXT_0066")
-	if completed:
-		status = tr("TXT_0069")
-	elif in_progress:
-		status = tr("TXT_0068")
-	elif unlocked:
-		status = tr("TXT_0067")
+	if _is_demo and not unlocked:
+		status = tr("TXT_1005")
+		level_back_button.text = tr("TXT_1020")
+	else:
+		if _is_demo:
+			level_back_button.text = tr("TXT_0495")
+		if completed:
+			status = tr("TXT_0069")
+		elif in_progress:
+			status = tr("TXT_0068")
+		elif unlocked:
+			status = tr("TXT_0067")
 	selected_level_status_label.text = tr("TXT_0064") % status
 	var best_time: int = save_store.get_best_time_ms(_selected_level_number)
 	selected_best_time_label.text = (
@@ -1503,6 +1622,9 @@ func _on_previous_chapter_pressed() -> void:
 func _on_next_chapter_pressed() -> void:
 	match _level_select_chapter:
 		&"sky":
+			if _is_demo:
+				_show_demo_teaser_modal(&"universe")
+				return
 			_selected_sky_level_number = _selected_level_number
 			_start_universe_mode()
 			return
@@ -1520,6 +1642,9 @@ func _on_next_chapter_pressed() -> void:
 
 
 func _on_level_back_pressed() -> void:
+	if _is_demo and not DEMO_CONFIG.is_level_in_demo(_selected_level_number):
+		_show_demo_teaser_modal(&"locked_level", _selected_level_number)
+		return
 	if _is_select_level_unlocked(_selected_level_number):
 		_start_level_number(
 			_selected_level_number,
@@ -1530,7 +1655,7 @@ func _on_level_back_pressed() -> void:
 
 func _refresh_continue_button() -> void:
 	var last_level: int = save_store.get_last_played_level()
-	var can_continue: bool = last_level > 0 and save_store.is_level_unlocked(last_level)
+	var can_continue: bool = last_level > 0 and _is_select_level_unlocked(last_level)
 	continue_button.disabled = not can_continue
 	if can_continue:
 		var level: Dictionary = GreenSweeperLevels.get_level_by_number(last_level)
@@ -1633,6 +1758,14 @@ func _is_round_live() -> bool:
 
 
 func _refresh_difficulty_option() -> void:
+	if _is_demo:
+		difficulty_option.select(
+			difficulty_option.get_item_index(GreenSweeperLevels.Difficulty.NORMAL)
+		)
+		difficulty_option.disabled = true
+		difficulty_option.tooltip_text = tr("TXT_1008")
+		difficulty_option.accessibility_name = tr("TXT_0959")
+		return
 	difficulty_option.select(difficulty_option.get_item_index(save_store.get_difficulty()))
 	difficulty_option.disabled = _is_round_live()
 	difficulty_option.tooltip_text = tr("TXT_0963") if difficulty_option.disabled else ""
@@ -1640,6 +1773,9 @@ func _refresh_difficulty_option() -> void:
 
 
 func _on_difficulty_selected(index: int) -> void:
+	if _is_demo:
+		_refresh_difficulty_option()
+		return
 	if _is_round_live():
 		_refresh_difficulty_option()
 		return
@@ -1683,6 +1819,8 @@ func _on_language_selected(index: int) -> void:
 	help_page.call("refresh_language")
 	LOCALIZATION_STYLE.apply(self, language)
 	_refresh_menu_logo(language)
+	if _is_demo:
+		_refresh_demo_localized_ui()
 
 
 func _toggle_display_mode() -> void:
@@ -1747,3 +1885,354 @@ func _format_time(elapsed_ms: int) -> String:
 	var seconds := int(elapsed_ms / 1000) % 60
 	var tenths := int(elapsed_ms / 100) % 10
 	return "%02d:%02d.%d" % [minutes, seconds, tenths]
+
+
+func _ensure_demo_main_menu_badge() -> void:
+	if is_instance_valid(_demo_badge_panel) or not is_instance_valid(version_label):
+		return
+	var menu_vbox := version_label.get_parent() as VBoxContainer
+	if menu_vbox == null:
+		return
+	_demo_badge_panel = PanelContainer.new()
+	_demo_badge_panel.name = "DemoBadgePanel"
+	_demo_badge_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_demo_badge_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var badge_style := StyleBoxFlat.new()
+	badge_style.bg_color = Color("24633a")
+	badge_style.border_color = Color("f6edd4")
+	badge_style.set_border_width_all(2)
+	badge_style.set_corner_radius_all(14)
+	badge_style.content_margin_left = 14.0
+	badge_style.content_margin_right = 14.0
+	badge_style.content_margin_top = 4.0
+	badge_style.content_margin_bottom = 4.0
+	badge_style.shadow_color = Color(0.08, 0.19, 0.11, 0.24)
+	badge_style.shadow_size = 6
+	_demo_badge_panel.add_theme_stylebox_override("panel", badge_style)
+
+	_demo_badge_label = Label.new()
+	_demo_badge_label.name = "DemoBadgeLabel"
+	_demo_badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_demo_badge_label.add_theme_color_override("font_color", Color("fff9e8"))
+	_demo_badge_label.add_theme_font_size_override("font_size", 14)
+	var menu_font := load(MENU_FONT_PATH) as FontFile
+	if menu_font != null:
+		_demo_badge_label.add_theme_font_override("font", menu_font)
+	_demo_badge_panel.add_child(_demo_badge_label)
+	menu_vbox.add_child(_demo_badge_panel)
+	menu_vbox.move_child(_demo_badge_panel, version_label.get_index())
+
+
+func _attach_demo_lock_tag(marker_root: Control) -> void:
+	var tag := PanelContainer.new()
+	tag.name = "DemoLockTag"
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.position = Vector2(10.0, 74.0)
+	tag.custom_minimum_size = Vector2(68.0, 20.0)
+	tag.size = Vector2(68.0, 20.0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("3f3529")
+	style.border_color = Color("dfd1b4")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(9)
+	style.content_margin_left = 5.0
+	style.content_margin_right = 5.0
+	style.content_margin_top = 1.0
+	style.content_margin_bottom = 1.0
+	tag.add_theme_stylebox_override("panel", style)
+
+	var label := Label.new()
+	label.name = "DemoLockLabel"
+	label.set_meta(&"localization_style_skip", true)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.text = tr("TXT_1004")
+	label.add_theme_color_override("font_color", Color("f7edd4"))
+	var english: bool = save_store != null and save_store.get_language() == LANGUAGE_ENGLISH
+	if english:
+		var en_font := load("res://assets/fonts/Fredoka-SemiBold.ttf") as Font
+		if en_font != null:
+			label.add_theme_font_override("font", en_font)
+	else:
+		var zh_font := load(MENU_FONT_PATH) as FontFile
+		if zh_font != null:
+			label.add_theme_font_override("font", zh_font)
+	label.add_theme_font_size_override("font_size", 10 if english else 11)
+	tag.add_child(label)
+	marker_root.add_child(tag)
+
+
+func _ensure_demo_modal() -> void:
+	if is_instance_valid(_demo_modal_overlay):
+		return
+	var overlay := ColorRect.new()
+	overlay.name = "DemoModalOverlay"
+	overlay.visible = false
+	overlay.z_index = 40
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.color = Color(0.08, 0.11, 0.09, 0.64)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(overlay)
+	_demo_modal_overlay = overlay
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(center)
+
+	var card := PanelContainer.new()
+	card.name = "DemoModalCard"
+	card.custom_minimum_size = Vector2(620.0, 0.0)
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color("f6eedb")
+	card_style.border_color = Color("5a4b37")
+	card_style.set_border_width_all(3)
+	card_style.set_corner_radius_all(24)
+	card_style.shadow_color = Color(0.06, 0.08, 0.06, 0.38)
+	card_style.shadow_size = 18
+	card_style.content_margin_left = 34.0
+	card_style.content_margin_right = 34.0
+	card_style.content_margin_top = 28.0
+	card_style.content_margin_bottom = 26.0
+	card.add_theme_stylebox_override("panel", card_style)
+	center.add_child(card)
+	_demo_modal_card = card
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 14)
+	card.add_child(vbox)
+
+	var menu_font := load(MENU_FONT_PATH) as FontFile
+
+	var title := Label.new()
+	title.name = "DemoModalTitle"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_color_override("font_color", Color("1c5432"))
+	title.add_theme_font_size_override("font_size", 28)
+	if menu_font != null:
+		title.add_theme_font_override("font", menu_font)
+	vbox.add_child(title)
+	_demo_modal_title = title
+
+	var body := Label.new()
+	body.name = "DemoModalBody"
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_color_override("font_color", Color("40372b"))
+	body.add_theme_font_size_override("font_size", 16)
+	body.add_theme_constant_override("line_spacing", 5)
+	if menu_font != null:
+		body.add_theme_font_override("font", menu_font)
+	vbox.add_child(body)
+	_demo_modal_body = body
+
+	var highlights_box := PanelContainer.new()
+	var highlights_style := StyleBoxFlat.new()
+	highlights_style.bg_color = Color("ede2c9")
+	highlights_style.border_color = Color(0.35, 0.29, 0.22, 0.28)
+	highlights_style.set_border_width_all(1)
+	highlights_style.set_corner_radius_all(14)
+	highlights_style.content_margin_left = 18.0
+	highlights_style.content_margin_right = 18.0
+	highlights_style.content_margin_top = 14.0
+	highlights_style.content_margin_bottom = 14.0
+	highlights_box.add_theme_stylebox_override("panel", highlights_style)
+	vbox.add_child(highlights_box)
+
+	var highlights := Label.new()
+	highlights.name = "DemoModalHighlights"
+	highlights.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	highlights.add_theme_color_override("font_color", Color("2d4734"))
+	highlights.add_theme_font_size_override("font_size", 15)
+	highlights.add_theme_constant_override("line_spacing", 6)
+	if menu_font != null:
+		highlights.add_theme_font_override("font", menu_font)
+	highlights_box.add_child(highlights)
+	_demo_modal_highlights = highlights
+
+	var notice := Label.new()
+	notice.name = "DemoModalNotice"
+	notice.visible = false
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.add_theme_color_override("font_color", Color("8a4d19"))
+	notice.add_theme_font_size_override("font_size", 14)
+	if menu_font != null:
+		notice.add_theme_font_override("font", menu_font)
+	vbox.add_child(notice)
+	_demo_modal_notice = notice
+
+	var primary_normal := _load_menu_style(MENU_PRIMARY_PATH, true)
+	var primary_selected := _load_menu_style(MENU_PRIMARY_SELECTED_PATH, true)
+	var primary_pressed := _load_menu_style(MENU_PRIMARY_PRESSED_PATH, true)
+	var paper_normal := _load_menu_style(MENU_PAPER_PATH, false)
+	var paper_selected := _load_menu_style(MENU_PAPER_SELECTED_PATH, false)
+	var paper_pressed := _load_menu_style(MENU_PAPER_PRESSED_PATH, false)
+
+	var wishlist_btn := Button.new()
+	wishlist_btn.name = "DemoWishlistButton"
+	wishlist_btn.custom_minimum_size = Vector2(360.0, 52.0)
+	wishlist_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	wishlist_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if menu_font != null:
+		wishlist_btn.add_theme_font_override("font", menu_font)
+	if primary_normal != null and primary_selected != null and primary_pressed != null:
+		_apply_button_styles(
+			wishlist_btn,
+			primary_normal,
+			primary_selected,
+			primary_pressed,
+			Color(1.0, 1.0, 1.0),
+			Color(0.07, 0.23, 0.11, 0.88),
+			18,
+			2
+		)
+	wishlist_btn.add_theme_color_override("font_color", Color("fffef3"))
+	wishlist_btn.pressed.connect(_on_demo_wishlist_pressed)
+	vbox.add_child(wishlist_btn)
+	_demo_modal_wishlist_button = wishlist_btn
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	vbox.add_child(row)
+
+	var secondary_btn := Button.new()
+	secondary_btn.name = "DemoSecondaryButton"
+	secondary_btn.custom_minimum_size = Vector2(210.0, 44.0)
+	secondary_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if menu_font != null:
+		secondary_btn.add_theme_font_override("font", menu_font)
+	if paper_normal != null and paper_selected != null and paper_pressed != null:
+		_apply_button_styles(
+			secondary_btn,
+			paper_normal,
+			paper_selected,
+			paper_pressed,
+			Color(0.07, 0.24, 0.13),
+			Color(1.0, 0.985, 0.92, 0.86),
+			16,
+			1
+		)
+	secondary_btn.add_theme_color_override("font_color", Color("1c5432"))
+	secondary_btn.pressed.connect(_close_demo_modal)
+	row.add_child(secondary_btn)
+	_demo_modal_secondary_button = secondary_btn
+
+	var menu_btn := Button.new()
+	menu_btn.name = "DemoMainMenuButton"
+	menu_btn.custom_minimum_size = Vector2(180.0, 44.0)
+	menu_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if menu_font != null:
+		menu_btn.add_theme_font_override("font", menu_font)
+	if paper_normal != null and paper_selected != null and paper_pressed != null:
+		_apply_button_styles(
+			menu_btn,
+			paper_normal,
+			paper_selected,
+			paper_pressed,
+			Color(0.07, 0.24, 0.13),
+			Color(1.0, 0.985, 0.92, 0.86),
+			16,
+			1
+		)
+	menu_btn.add_theme_color_override("font_color", Color("1c5432"))
+	menu_btn.pressed.connect(_on_demo_modal_main_menu_pressed)
+	row.add_child(menu_btn)
+	_demo_modal_menu_button = menu_btn
+
+
+func _refresh_demo_localized_ui() -> void:
+	if not _is_demo:
+		return
+	if is_instance_valid(_demo_badge_label):
+		_demo_badge_label.text = tr("TXT_1002")
+		_demo_badge_label.set_meta(&"localization_style_skip", true)
+		var english: bool = save_store != null and save_store.get_language() == LANGUAGE_ENGLISH
+		if english:
+			var en_font := load("res://assets/fonts/Fredoka-SemiBold.ttf") as Font
+			if en_font != null:
+				_demo_badge_label.add_theme_font_override("font", en_font)
+			_demo_badge_label.add_theme_font_size_override("font_size", 12)
+		else:
+			var zh_font := load(MENU_FONT_PATH) as FontFile
+			if zh_font != null:
+				_demo_badge_label.add_theme_font_override("font", zh_font)
+			_demo_badge_label.add_theme_font_size_override("font_size", 14)
+	if is_instance_valid(version_label):
+		version_label.visible = false
+	if is_instance_valid(_demo_modal_overlay) and _demo_modal_overlay.visible:
+		_refresh_demo_modal_copy()
+
+
+func _refresh_demo_modal_copy() -> void:
+	if not is_instance_valid(_demo_modal_overlay):
+		return
+	if _demo_modal_mode == &"complete":
+		_demo_modal_title.text = tr("TXT_1009")
+		_demo_modal_body.text = tr("TXT_1010")
+		_demo_modal_secondary_button.text = tr("TXT_1016")
+	elif _demo_modal_mode == &"universe":
+		_demo_modal_title.text = tr("TXT_1011")
+		_demo_modal_body.text = tr("TXT_1013")
+		_demo_modal_secondary_button.text = tr("TXT_1017")
+	else:
+		_demo_modal_title.text = tr("TXT_1011")
+		var level := GreenSweeperLevels.get_level_by_number(_demo_modal_level_number)
+		var level_name := tr(str(level.get("name", ""))) if not level.is_empty() else ""
+		_demo_modal_body.text = tr("TXT_1012") % [_demo_modal_level_number, level_name]
+		_demo_modal_secondary_button.text = tr("TXT_1017")
+	_demo_modal_highlights.text = tr("TXT_1014")
+	_demo_modal_wishlist_button.text = tr("TXT_1015")
+	_demo_modal_menu_button.text = tr("TXT_1018")
+	_demo_modal_notice.text = tr("TXT_1019")
+	if save_store != null:
+		LOCALIZATION_STYLE.apply(_demo_modal_overlay, save_store.get_language())
+
+
+func _show_demo_teaser_modal(mode: StringName, level_number: int = 0) -> void:
+	_ensure_demo_modal()
+	_demo_modal_mode = mode
+	_demo_modal_level_number = level_number
+	_demo_modal_notice.visible = false
+	_refresh_demo_modal_copy()
+	_demo_modal_overlay.visible = true
+	_demo_modal_overlay.move_to_front()
+	_demo_modal_secondary_button.grab_focus()
+
+
+func _show_demo_complete_modal() -> void:
+	if is_instance_valid(active_game):
+		_selected_sky_level_number = 15
+		_selected_level_number = 15
+		_level_select_chapter = &"sky"
+		_destroy_active_game()
+		_apply_level_select_chapter_art()
+		_rebuild_level_cards()
+		_show_only(level_select)
+		AudioManager.play_menu_bgm()
+	_show_demo_teaser_modal(&"complete")
+
+
+func _close_demo_modal() -> void:
+	if is_instance_valid(_demo_modal_overlay):
+		_demo_modal_overlay.visible = false
+	if level_select.visible and is_instance_valid(level_back_button):
+		level_back_button.grab_focus()
+
+
+func _on_demo_modal_main_menu_pressed() -> void:
+	_close_demo_modal()
+	show_main_menu()
+
+
+func _on_demo_wishlist_pressed() -> void:
+	var store_url := DEMO_CONFIG.get_steam_store_url()
+	if not store_url.is_empty():
+		OS.shell_open(store_url)
+		return
+	if is_instance_valid(_demo_modal_notice):
+		_demo_modal_notice.text = tr("TXT_1019")
+		_demo_modal_notice.visible = true

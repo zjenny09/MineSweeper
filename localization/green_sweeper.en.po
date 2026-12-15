@@ -3837,3 +3837,88 @@ msgstr "RMB"
 #. 动态演示说明 | 运行
 msgid "TXT_1001"
 msgstr "2×"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1002"
+msgstr "FREE DEMO · v0.8.2 · 5 LEVELS"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1003"
+msgstr "v0.8.2 · Free Demo"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1004"
+msgstr "Full"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1005"
+msgstr "Full Game Only"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1006"
+msgstr "Finish\nDemo"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1007"
+msgstr "Demo: %d / %d (%d in full chapter)"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1008"
+msgstr "Demo uses Normal difficulty. Hard & Hell unlock in the full game."
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1009"
+msgstr "Thanks for Playing the Green Sweeper Demo!"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1010"
+msgstr "You've cleared all 5 curated Demo levels across Land, Ocean, and Sky.\nOver 75% of the game awaits in the full version:"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1011"
+msgstr "Available in the Full Game"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1012"
+msgstr "\"%02d %s\" unlocks in the full game.\nThe full version includes:"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1013"
+msgstr "Endless Universe (Wormhole Star-Chains & the 1,000-board Galaxy Trophy) unlocks in the full game!\nThe full version also includes:"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1014"
+msgstr "• 21 campaign levels (16 more layouts & escalating puzzles)\n• 2 Ecology Bosses: Ancient Mother Tree & Howling Storm Eye\n• Ocean Tidal Zones, Sky Breeze Aid & Hard / Hell difficulties\n• Endless Universe Wormhole mode & full Conservatory Badge Hall"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1015"
+msgstr "Wishlist on Steam"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1016"
+msgstr "Keep Playing Demo"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1017"
+msgstr "Back to Map"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1018"
+msgstr "Main Menu"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1019"
+msgstr "Our Steam store page is in review — once live, this button opens it directly!"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1020"
+msgstr "Full Game Info"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1021"
+msgstr "Full Game Only · Endless Wormhole Mode"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1022"
+msgstr "Demo complete! Thanks for playing Green Sweeper"
+

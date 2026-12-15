@@ -3837,3 +3837,88 @@ msgstr "右键"
 #. 动态演示说明 | 运行
 msgid "TXT_1001"
 msgstr "双击"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1002"
+msgstr "免费试玩版 · v0.8.2 · 5 关精选"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1003"
+msgstr "v0.8.2 · 免费试玩版"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1004"
+msgstr "正式版"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1005"
+msgstr "正式版解锁"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1006"
+msgstr "完成\n试玩"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1007"
+msgstr "试玩进度：%d / %d（本篇共 %d 关）"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1008"
+msgstr "试玩版固定为普通难度；困难与地狱难度将在正式版开放"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1009"
+msgstr "感谢试玩《绿色扫雷》Demo！"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1010"
+msgstr "你已完成全部 5 关精选试玩，体验了陆地、海洋与天空的第一口惊喜。\n正式版还有 75% 以上的全新内容等着你："
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1011"
+msgstr "正式版解锁内容"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1012"
+msgstr "「%02d %s」将在正式版中开放体验。\n完整正式版包含："
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1013"
+msgstr "「无尽宇宙 · 虫洞星图」将在正式版中开放，包含无限拓扑星链与 1000 局银河奖杯！\n完整正式版还包含："
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1014"
+msgstr "· 21 个完整战役关卡（还有 16 关全新地形与进阶谜题）\n· 两大生态 Boss 战：古林母树三根系 & 云端呼啸暴风眼\n· 海洋「潮汐涨退」、天空「微风相助」与困难 / 地狱难度\n· 无尽「宇宙虫洞星图」模式与完整温室徽章大殿收集"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1015"
+msgstr "前往 Steam 加入愿望单"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1016"
+msgstr "继续探索试玩关卡"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1017"
+msgstr "返回地图"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1018"
+msgstr "返回主菜单"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1019"
+msgstr "Steam 商店页正在审核筹备中，上线后点击即可一键直达愿望单！"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1020"
+msgstr "查看正式版内容"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1021"
+msgstr "正式版解锁 · 含无尽虫洞星图"
+
+#. 试玩版 Demo | 运行
+msgid "TXT_1022"
+msgstr "试玩全部完成！感谢体验《绿色扫雷》Demo"
+

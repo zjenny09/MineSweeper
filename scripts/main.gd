@@ -297,6 +297,7 @@ var difficulty: int = GreenSweeperLevels.Difficulty.HARD:
 				current_level_index + 1
 			)
 		)
+var demo_mode := false
 var _round_difficulty: int = GreenSweeperLevels.Difficulty.HARD
 var current_level_index := 0
 var _first_click_mine_streaks: Dictionary = {}
@@ -1051,7 +1052,17 @@ func _refresh_localized_state_copy() -> void:
 			pause_button_label.text = tr("TXT_0147")
 		MinesweeperBoard.GameState.WON:
 			pause_button_label.text = tr("TXT_0148")
-			if board.level_number == 7:
+			if demo_mode:
+				if board.level_number == 5:
+					status_label.text = tr("TXT_0138")
+					restart_button_label.text = tr("TXT_0051")
+				elif board.level_number == 11:
+					status_label.text = tr("TXT_0139")
+					restart_button_label.text = tr("TXT_0053")
+				else:
+					status_label.text = tr("TXT_0136")
+					restart_button_label.text = tr("TXT_0052")
+			elif board.level_number == 7:
 				status_label.text = tr("TXT_0138")
 				restart_button_label.text = tr("TXT_0051")
 			elif board.level_number == 14:
@@ -1988,7 +1999,18 @@ func _on_state_changed(state: int) -> void:
 			_pause_timer()
 			pause_button_label.text = tr("TXT_0148")
 			pause_button.disabled = false
-			if board.level_number == 7:
+			if demo_mode:
+				if board.level_number == 5:
+					status_label.text = tr("TXT_0138")
+					restart_button_label.text = tr("TXT_0051")
+				elif board.level_number == 11:
+					status_label.text = tr("TXT_0139")
+					restart_button_label.text = tr("TXT_0053")
+				else:
+					status_label.text = tr("TXT_0136")
+					restart_button_label.text = tr("TXT_0052")
+				_chapter_advance_available = true
+			elif board.level_number == 7:
 				status_label.text = tr("TXT_0138")
 				restart_button_label.text = tr("TXT_0051")
 				_chapter_advance_available = true

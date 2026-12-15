@@ -104,6 +104,7 @@ var difficulty: int = LEVELS.Difficulty.HARD:
 			_scan_energy,
 			LEVELS.scan_capacity_for_level(value, current_level_index + 1)
 		)
+var demo_mode := false
 var _round_difficulty: int = LEVELS.Difficulty.HARD
 var _scan_threshold: int:
 	get:
@@ -562,11 +563,15 @@ func refresh_localized_interface() -> void:
 	sky_mine_counter_label.text = "%d/%d" % [_used_flags, _maximum_flags]
 	if _round_finished:
 		if _gameplay_state == 2:
-			restart_button_label.text = (
-				tr("TXT_0052")
-				if current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1
-				else tr("TXT_0041")
-			)
+			if demo_mode:
+				status_label.text = tr("TXT_1022")
+				restart_button_label.text = tr("TXT_1006")
+			else:
+				restart_button_label.text = (
+					tr("TXT_0052")
+					if current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1
+					else tr("TXT_0041")
+				)
 		else:
 			restart_button_label.text = tr("TXT_0142")
 	elif not _round_started:
@@ -739,11 +744,15 @@ func _on_gameplay_state_changed(state: int) -> void:
 		AudioManager.play_level_win(current_level_index + 1)
 		level_completed.emit(current_level_index + 1, _elapsed_before_segment_ms)
 		call_deferred("_show_badge_celebration", current_level_index + 1)
-		restart_button_label.text = (
-			tr("TXT_0052")
-			if current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1
-			else tr("TXT_0041")
-		)
+		if demo_mode:
+			status_label.text = tr("TXT_1022")
+			restart_button_label.text = tr("TXT_1006")
+		else:
+			restart_button_label.text = (
+				tr("TXT_0052")
+				if current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1
+				else tr("TXT_0041")
+			)
 	else:
 		AudioManager.play_fail()
 		restart_button_label.text = tr("TXT_0142")
@@ -766,7 +775,9 @@ func continue_after_badge_book() -> void:
 
 func _on_primary_button_pressed() -> void:
 	if _gameplay_state == 2:
-		if current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1:
+		if demo_mode:
+			chapter_advance_requested.emit()
+		elif current_level_index < LEVELS.PLAYABLE_LEVELS.size() - 1:
 			start_level(current_level_index + 1, _scan_energy)
 		else:
 			chapter_advance_requested.emit()
